@@ -1804,5 +1804,425 @@
     "title": "[Feature/Tools]: Recursive-Descent JSON Structural Diff Tree and Query Path Evaluator Workbench",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1815",
     "published_at": "2026-11-27T17:14:14.297Z"
+  },
+  {
+    "number": 1822,
+    "title": "[New Game]: 'Signal Forge' — Logic Gate Circuit Routing & Timing Diagram Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1822",
+    "published_at": "2026-11-28T11:38:58.559Z"
+  },
+  {
+    "number": 1823,
+    "title": "[New Game]: 'Tide Sculptor' — Coastal Wave-Breaker & Erosion Defense Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1823",
+    "published_at": "2026-11-28T11:39:04.342Z"
+  },
+  {
+    "number": 1824,
+    "title": "[New Game]: 'Magnetic Drift' — Polarity-Switching Orbital Slingshot Racer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1824",
+    "published_at": "2026-11-28T11:39:09.829Z"
+  },
+  {
+    "number": 1825,
+    "title": "[New Game]: 'Glyph Weaver' — Turn-Based Runic Spell-Grid & Combo Chain Tactics",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1825",
+    "published_at": "2026-11-28T11:39:15.317Z"
+  },
+  {
+    "number": 1826,
+    "title": "[New Game]: 'Thermal Updraft' — Glider Soaring & Ridge-Lift Endurance Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1826",
+    "published_at": "2026-11-28T11:39:20.914Z"
+  },
+  {
+    "number": 1827,
+    "title": "[New Game]: 'Vault Cracker' — Acoustic Pin-Tumbler & Stethoscope Lockpicking Challenge",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1827",
+    "published_at": "2026-11-28T11:39:26.587Z"
+  },
+  {
+    "number": 1828,
+    "title": "[New Game]: 'Borehole Miner' — Subterranean Drill Rig, Heat-Sink & Ore Vein Strategy",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1828",
+    "published_at": "2026-11-28T11:39:32.484Z"
+  },
+  {
+    "number": 1829,
+    "title": "[New Game]: 'Relay Rush' — High-Speed Laser-Link Satellite Constellation Networker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1829",
+    "published_at": "2026-11-28T11:39:37.959Z"
+  },
+  {
+    "number": 1830,
+    "title": "[New Game]: 'Timber Truss' — Load-Bearing Bridge Stress & Buckling Physics Builder",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1830",
+    "published_at": "2026-11-28T11:39:43.671Z"
+  },
+  {
+    "number": 1831,
+    "title": "[New Game]: 'Echo Cavern' — Blind Echolocation Stealth & Acoustic Pulse Navigator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1831",
+    "published_at": "2026-11-28T11:39:49.303Z"
+  },
+  {
+    "number": 1832,
+    "title": "[New Game]: 'Clockwork Escapement' — Gear Ratio & Mainspring Pendulum Timing Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1832",
+    "published_at": "2026-11-28T12:58:30.694Z"
+  },
+  {
+    "number": 1833,
+    "title": "[New Game]: 'Vector Interceptor' — Ballistic Lead-Prediction & Radar Turret Defense",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1833",
+    "published_at": "2026-11-28T12:58:36.445Z"
+  },
+  {
+    "number": 1834,
+    "title": "[New Game]: 'Mycelium Web' — Nutrient-Network Bio-Expansion & Territory Strategy",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1834",
+    "published_at": "2026-11-28T12:58:42.122Z"
+  },
+  {
+    "number": 1835,
+    "title": "[New Game]: 'Gyro Courier' — Two-Wheeled Self-Balancing Cargo Delivery Platformer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1835",
+    "published_at": "2026-11-28T12:58:47.781Z"
+  },
+  {
+    "number": 1836,
+    "title": "[New Game]: 'Prism Foundry' — Dichroic Beam Splitting & Additive Color Mixing Lab Game",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1836",
+    "published_at": "2026-11-28T12:58:53.457Z"
+  },
+  {
+    "number": 1837,
+    "title": "[Feature/Audio]: Karplus-Strong Plucked String Physical Modeling Synthesizer Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1837",
+    "published_at": "2026-11-28T12:58:59.080Z"
+  },
+  {
+    "number": 1838,
+    "title": "[Feature/Audio]: Biquad Parametric EQ & Pole-Zero Z-Plane Filter Topology Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1838",
+    "published_at": "2026-11-28T12:59:04.664Z"
+  },
+  {
+    "number": 1839,
+    "title": "[Feature/Audio]: Real-Time LPC Formant Vocal Tract & Vowel Formant Synthesizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1839",
+    "published_at": "2026-11-28T12:59:10.322Z"
+  },
+  {
+    "number": 1840,
+    "title": "[Feature/Audio]: Euclidean Polyrhythm Matrix & Bjorklund Rhythm Generator Sequencer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1840",
+    "published_at": "2026-11-28T12:59:15.939Z"
+  },
+  {
+    "number": 1841,
+    "title": "[Feature/Graphics]: Marching Squares Isoline Contour & Procedural Metaballs Renderer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1841",
+    "published_at": "2026-11-28T12:59:21.474Z"
+  },
+  {
+    "number": 1842,
+    "title": "[Feature/Graphics]: Floyd-Steinberg & Bayer Ordered-Dithering Retro Palette Quantizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1842",
+    "published_at": "2026-11-28T13:03:47.886Z"
+  },
+  {
+    "number": 1843,
+    "title": "[Feature/Graphics]: Reaction-Diffusion Gray-Scott Morphogenesis Pattern Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1843",
+    "published_at": "2026-11-28T13:03:53.404Z"
+  },
+  {
+    "number": 1844,
+    "title": "[Feature/Graphics]: 2D Visibility Polygon & Dynamic Hard/Soft Shadow Raycaster Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1844",
+    "published_at": "2026-11-28T13:03:59.010Z"
+  },
+  {
+    "number": 1845,
+    "title": "[Feature/Graphics]: Wave Function Collapse (WFC) Adjacency Tilemap & Backtracking Generator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1845",
+    "published_at": "2026-11-28T13:04:04.633Z"
+  },
+  {
+    "number": 1846,
+    "title": "[Feature/Graphics]: Catmull-Rom & Cubic Bezier Arc-Length Parameterized Spline Camera Editor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1846",
+    "published_at": "2026-11-28T13:04:10.260Z"
+  },
+  {
+    "number": 1847,
+    "title": "[Feature/Physics]: 2D Rigid-Body Separating Axis Theorem (SAT) & Impulse Manifold Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1847",
+    "published_at": "2026-11-28T13:04:15.890Z"
+  },
+  {
+    "number": 1848,
+    "title": "[Feature/Physics]: FABRIK Inverse Kinematics (IK) Multi-Jointed Tentacle & Limb Solver",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1848",
+    "published_at": "2026-11-28T13:04:21.369Z"
+  },
+  {
+    "number": 1849,
+    "title": "[Feature/Physics]: Eulerian Grid Smoke & Ink Advection Fluid Solver (Jos Stam Stable Fluids)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1849",
+    "published_at": "2026-11-28T13:04:26.873Z"
+  },
+  {
+    "number": 1850,
+    "title": "[Feature/Physics]: Barnes-Hut Quadtree N-Body Gravitational Galaxy & Tidal Merger Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1850",
+    "published_at": "2026-11-28T13:04:32.456Z"
+  },
+  {
+    "number": 1851,
+    "title": "[Feature/Physics]: Cloth & Tearable Mesh PBD (Position Based Dynamics) Wind-Tunnel Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1851",
+    "published_at": "2026-11-28T13:04:38.045Z"
+  },
+  {
+    "number": 1862,
+    "title": "[Feature/Algorithms]: Interactive Red-Black Self-Balancing Binary Search Tree Rotator Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1862",
+    "published_at": "2026-11-28T13:14:21.065Z"
+  },
+  {
+    "number": 1863,
+    "title": "[Feature/Algorithms]: Interactive Suffix Automaton & Aho-Corasick Multi-Pattern Matcher Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1863",
+    "published_at": "2026-11-28T13:14:26.720Z"
+  },
+  {
+    "number": 1864,
+    "title": "[Feature/Algorithms]: Minimax Alpha-Beta Pruning & Zobrist Transposition Table Tree Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1864",
+    "published_at": "2026-11-28T13:14:32.358Z"
+  },
+  {
+    "number": 1865,
+    "title": "[Feature/Algorithms]: Lock-Free Ring Buffer & Raft Consensus State-Machine Cluster Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1865",
+    "published_at": "2026-11-28T13:14:37.930Z"
+  },
+  {
+    "number": 1866,
+    "title": "[Feature/Algorithms]: Voronoi Lloyd Relaxation & Centroidal Stipple Territory Generator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1866",
+    "published_at": "2026-11-28T13:14:43.550Z"
+  },
+  {
+    "number": 1867,
+    "title": "[Feature/Emulator]: 6502 Assembly Mini-Computer, Live Zero-Page Memory & 32x32 Pixel Bus",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1867",
+    "published_at": "2026-11-28T13:14:49.161Z"
+  },
+  {
+    "number": 1868,
+    "title": "[Feature/Emulator]: Deterministic Brainfuck & Tape-Machine Optimizing JIT Step Debugger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1868",
+    "published_at": "2026-11-28T13:14:54.668Z"
+  },
+  {
+    "number": 1869,
+    "title": "[Feature/Tools]: Deterministic L-System Lindenmayer Fractal & Turtle Graphics Grammar Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1869",
+    "published_at": "2026-11-28T13:15:00.278Z"
+  },
+  {
+    "number": 1870,
+    "title": "[Feature/Tools]: Client-Side IEEE-754 Float32/Float64 Bit-Layout & Rounding Error Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1870",
+    "published_at": "2026-11-28T13:15:05.787Z"
+  },
+  {
+    "number": 1871,
+    "title": "[Feature/Tools]: Regex NFA/DFA Thompson Construction & State-Transition Graph Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1871",
+    "published_at": "2026-11-28T13:15:11.418Z"
+  },
+  {
+    "number": 1937,
+    "title": "[New Game]: 'Windward Tack' — Sailboat Apparent-Wind Polar Vector & Regatta Racing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1937",
+    "published_at": "2026-11-30T11:05:19.665Z"
+  },
+  {
+    "number": 1938,
+    "title": "[New Game]: 'Switchyard Boss' — Railway Turnout Routing & Timetable Deadlock Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1938",
+    "published_at": "2026-11-30T11:05:25.320Z"
+  },
+  {
+    "number": 1939,
+    "title": "[New Game]: 'Acoustic Echo' — Delay-Line Rhythm Looping & Harmonic Resonance Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1939",
+    "published_at": "2026-11-30T11:05:31.032Z"
+  },
+  {
+    "number": 1940,
+    "title": "[New Game]: 'Bellows & Anvil' — Crucible Alloy Quenching & Hammer Rhythm Smithing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1940",
+    "published_at": "2026-11-30T11:05:36.700Z"
+  },
+  {
+    "number": 1941,
+    "title": "[New Game]: 'Periscope Hunt' — Hydrophone Bearing Triangulation & Depth-Charge Tactics",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1941",
+    "published_at": "2026-11-30T11:05:42.273Z"
+  },
+  {
+    "number": 1942,
+    "title": "[New Game]: 'Microgrid Balance' — Solar, Wind & Pumped-Hydro Power Grid Dispatcher",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1942",
+    "published_at": "2026-11-30T11:05:48.066Z"
+  },
+  {
+    "number": 1943,
+    "title": "[New Game]: 'Tethered Rover' — Dual-Anchor Winch & Cliff-Face Planetary Exploration",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1943",
+    "published_at": "2026-11-30T11:05:53.750Z"
+  },
+  {
+    "number": 1944,
+    "title": "[New Game]: 'Cipher Signal' — Frequency-Hopping Jammer Evasion & Morse Burst Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1944",
+    "published_at": "2026-11-30T11:05:59.714Z"
+  },
+  {
+    "number": 1945,
+    "title": "[New Game]: 'Glassblower Loop' — Centrifugal Molten-Parison Shaping & Annealing Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1945",
+    "published_at": "2026-11-30T11:06:05.382Z"
+  },
+  {
+    "number": 1946,
+    "title": "[New Game]: 'Boid Shepherd' — Acoustic Dog-Whistle Flocking & Predator-Exclusion Herding",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1946",
+    "published_at": "2026-11-30T11:06:11.247Z"
+  },
+  {
+    "number": 1957,
+    "title": "[Feature/Audio]: Wavetable Morphing Synthesizer & Harmonic Partial Editor Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1957",
+    "published_at": "2026-11-30T11:13:13.816Z"
+  },
+  {
+    "number": 1958,
+    "title": "[Feature/Audio]: 4-Operator FM Synthesis Algorithm Matrix & ADSR Envelope Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1958",
+    "published_at": "2026-11-30T11:13:19.539Z"
+  },
+  {
+    "number": 1959,
+    "title": "[Feature/Audio]: Bitcrusher, Sample-Rate Decimator & Quantization Noise Floor Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1959",
+    "published_at": "2026-11-30T11:13:25.319Z"
+  },
+  {
+    "number": 1960,
+    "title": "[Feature/Graphics]: Catmull-Clark Subdivision Surface & Loop-Subdivision 2D/3D Cage Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1960",
+    "published_at": "2026-11-30T11:13:30.939Z"
+  },
+  {
+    "number": 1961,
+    "title": "[Feature/Graphics]: Software Rasterizer Scanline Triangle Filler & Perspective-Correct UV Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1961",
+    "published_at": "2026-11-30T11:13:36.710Z"
+  },
+  {
+    "number": 1963,
+    "title": "[Feature/Graphics]: Cellular Automata Elementary Rules (1D Rule 30/90/110) & 2D Wireworld",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1963",
+    "published_at": "2026-11-30T11:24:34.269Z"
+  },
+  {
+    "number": 1964,
+    "title": "[Feature/Graphics]: Bresenham Line, Midpoint Circle & Xiaolin Wu Anti-Aliased Raster Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1964",
+    "published_at": "2026-11-30T11:24:39.805Z"
+  },
+  {
+    "number": 1965,
+    "title": "[Feature/Graphics]: Quadtree Image Compression & Variance-Threshold Adaptive Mosaic Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1965",
+    "published_at": "2026-11-30T11:24:45.444Z"
+  },
+  {
+    "number": 1966,
+    "title": "[Feature/Physics]: RK4 Orbital Three-Body Problem & Lagrange Point Trajectory Integrator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1966",
+    "published_at": "2026-11-30T11:24:51.591Z"
+  },
+  {
+    "number": 1967,
+    "title": "[Feature/Physics]: 2D Ray-Optics Snell Refraction, Total Internal Reflection & Dispersion Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1967",
+    "published_at": "2026-11-30T11:24:57.451Z"
+  },
+  {
+    "number": 1968,
+    "title": "[Feature/Physics]: Double Pendulum Phase-Space Poincare Map & Lyapunov Chaos Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1968",
+    "published_at": "2026-11-30T11:25:03.175Z"
+  },
+  {
+    "number": 1969,
+    "title": "[Feature/Algorithms]: Interactive Dijkstra, A* & Bidirectional A* Weighted Terrain Explorer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1969",
+    "published_at": "2026-11-30T11:25:08.875Z"
+  },
+  {
+    "number": 1970,
+    "title": "[Feature/Algorithms]: Interactive Topological Sort (Kahn's Algorithm) & Critical Path CPM DAG Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1970",
+    "published_at": "2026-11-30T11:25:14.566Z"
+  },
+  {
+    "number": 1971,
+    "title": "[Feature/Algorithms]: Interactive Bloom Filter, HyperLogLog & Count-Min Sketch Streaming Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1971",
+    "published_at": "2026-11-30T11:25:20.091Z"
+  },
+  {
+    "number": 1972,
+    "title": "[Feature/Algorithms]: Interactive Skip List Probabilistic Multi-Layer Pointer Search Debugger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1972",
+    "published_at": "2026-11-30T11:25:25.723Z"
+  },
+  {
+    "number": 1975,
+    "title": "[Feature/Algorithms]: Dinic's Max-Flow & Min-Cut Residual Graph Level-Network Animator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1975",
+    "published_at": "2026-11-30T11:31:33.034Z"
+  },
+  {
+    "number": 1976,
+    "title": "[Feature/Tools]: Interactive QR Code Matrix Encoder (Byte Mode, Reed-Solomon ECC & Masking)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1976",
+    "published_at": "2026-11-30T11:31:39.074Z"
+  },
+  {
+    "number": 1977,
+    "title": "[Feature/Tools]: Deterministic LZ77 Sliding-Window Compression & Token Stream Visualizer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1977",
+    "published_at": "2026-11-30T11:31:44.857Z"
+  },
+  {
+    "number": 1978,
+    "title": "[Feature/Tools]: Interactive Recursive-Descent Arithmetic & AST Expression Compiler Sandbox",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1978",
+    "published_at": "2026-11-30T11:31:50.464Z"
+  },
+  {
+    "number": 1979,
+    "title": "[Feature/Tools]: Deterministic Color-Space Converter & WCAG APCA/2.1 Contrast Matrix Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/1979",
+    "published_at": "2026-11-30T11:31:56.092Z"
   }
 ]
