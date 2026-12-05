@@ -46,7 +46,7 @@
   /**
    * Evaluates a point against all segments of a corridor polyline.
    */
-  function evaluateCorridor(px, py, points, halfWidth) {
+  function evaluateCorridor(px, py, points, halfWidth, apertures = []) {
     let bestDist = Infinity;
     let bestSegIdx = 0;
     let bestT = 0;
@@ -66,8 +66,26 @@
       }
     }
 
-    const ratio = halfWidth > 0 ? bestDist / halfWidth : 1;
-    const clearancePx = Math.max(0, halfWidth - bestDist);
+    let effectiveHalfWidth = halfWidth;
+    let effectiveDist = bestDist;
+    if (Array.isArray(apertures)) {
+      for (let k = 0; k < apertures.length; k++) {
+        const ap = apertures[k];
+        const hubRadius = ap.ringRadius + 10;
+        const dCenter = hypot(px - ap.cx, py - ap.cy);
+        if (dCenter < hubRadius) {
+          const chamberClearance = hubRadius - dCenter;
+          const baseClearance = effectiveHalfWidth - effectiveDist;
+          if (chamberClearance > baseClearance) {
+            effectiveHalfWidth = hubRadius;
+            effectiveDist = dCenter;
+          }
+        }
+      }
+    }
+
+    const ratio = effectiveHalfWidth > 0 ? effectiveDist / effectiveHalfWidth : 1;
+    const clearancePx = Math.max(0, effectiveHalfWidth - effectiveDist);
     return {
       dist: bestDist,
       ratio,
@@ -80,6 +98,22 @@
       isGrazing: clearancePx <= 4.5 && ratio < 1.0,
       isBreached: ratio >= 1.0
     };
+  }
+
+  /**
+   * Checks whether a laser focal point (bx, by) intersects an active full-width Plasma Shutter bar.
+   */
+  function isShutterBlocked(bx, by, shutter, halfWidth) {
+    if (!shutter || !shutter.isClosed) return false;
+    const perpX = -Math.sin(shutter.ang);
+    const perpY = Math.cos(shutter.ang);
+    const span = Math.max(10, halfWidth);
+    const ax = shutter.x - perpX * span;
+    const ay = shutter.y - perpY * span;
+    const tx = shutter.x + perpX * span;
+    const ty = shutter.y + perpY * span;
+    const res = pointToSegmentDistance(bx, by, ax, ay, tx, ty);
+    return res.dist <= 6.5;
   }
 
   /**
@@ -933,7 +967,7 @@
       this.sectorHadBreach = false;
       this.beamActive = false;
       this.beamLocked = false;
-      this.currentEval = evaluateCorridor(startPt.x, startPt.y, this.sector.points, this.sector.halfWidth);
+      this.currentEval = evaluateCorridor(startPt.x, startPt.y, this.sector.points, this.sector.halfWidth, this.sector.apertures);
 
       this.audio.updateProximityHum(false, 0, false);
       this.setStatus("ALIGN WITH CYAN START PAD & CLICK OR PRESS SPACE TO IGNITE", false);
@@ -1154,7 +1188,7 @@
       }
 
       // Distance-field corridor check
-      const ev = evaluateCorridor(this.beamPos.x, this.beamPos.y, this.sector.points, this.sector.halfWidth);
+      const ev = evaluateCorridor(this.beamPos.x, this.beamPos.y, this.sector.points, this.sector.halfWidth, this.sector.apertures);
       this.currentEval = ev;
       this.totalSamples++;
       if (ev.isCenterline) this.centerSamples++;
@@ -1195,7 +1229,7 @@
 
       if (!hitHazard) {
         for (const sh of hazards.shutters) {
-          if (sh.isClosed && hypot(this.beamPos.x - sh.x, this.beamPos.y - sh.y) <= 13) {
+          if (isShutterBlocked(this.beamPos.x, this.beamPos.y, sh, this.sector.halfWidth)) {
             hitHazard = true;
             hazardReason = "Beam severed by active Plasma Shutter Gate.";
             break;
@@ -1424,7 +1458,7 @@
       const pts = this.sector.points;
       const hw = this.sector.halfWidth;
 
-      // 2. Energized Outer Copper Walls
+      // 2. Energized Outer Copper Walls (+ circular aperture junction hubs)
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
@@ -1434,12 +1468,26 @@
       pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
       ctx.stroke();
 
+      for (const ap of this.sector.apertures) {
+        ctx.beginPath();
+        ctx.arc(ap.cx, ap.cy, ap.ringRadius + 14, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 51, 102, 0.55)";
+        ctx.fill();
+      }
+
       // 3. Carved Corridor Interior Channel
       ctx.strokeStyle = "#0b1224";
       ctx.lineWidth = hw * 2;
       ctx.beginPath();
       pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
       ctx.stroke();
+
+      for (const ap of this.sector.apertures) {
+        ctx.beginPath();
+        ctx.arc(ap.cx, ap.cy, ap.ringRadius + 10, 0, Math.PI * 2);
+        ctx.fillStyle = "#0b1224";
+        ctx.fill();
+      }
 
       // 4. Centerline Perfection Spine Guide
       ctx.save();
@@ -1653,7 +1701,10 @@
   const exported = {
     pointToSegmentDistance,
     evaluateCorridor,
+    isShutterBlocked,
     generateProceduralSector,
+    normAngle,
+    angleDiff,
     CAMPAIGN_SECTORS,
     MicroSculptorGame
   };
