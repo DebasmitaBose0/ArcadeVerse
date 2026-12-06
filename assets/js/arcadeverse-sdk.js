@@ -6230,6 +6230,729 @@
           );
         },
       };
+    },
+
+    /**
+     * Cancellable Web Worker Job Pool with Backpressure & Session-Safe Teardown (#2025)
+     */
+    createWorkerJobPool: function (options) {
+      var opts = options || {};
+      var maxConcurrency =
+        typeof opts.maxConcurrency === "number" && opts.maxConcurrency >= 1
+          ? Math.floor(opts.maxConcurrency)
+          : 2;
+      var maxQueueSize =
+        typeof opts.maxQueueSize === "number" && opts.maxQueueSize >= 0
+          ? Math.floor(opts.maxQueueSize)
+          : 32;
+      var defaultTimeoutMs =
+        typeof opts.timeoutMs === "number" && opts.timeoutMs > 0 ? opts.timeoutMs : 10000;
+      var maxRetries =
+        typeof opts.maxRetries === "number" && opts.maxRetries >= 0
+          ? Math.floor(opts.maxRetries)
+          : 1;
+      var starvationLimit =
+        typeof opts.starvationLimit === "number" && opts.starvationLimit >= 1
+          ? Math.floor(opts.starvationLimit)
+          : 4;
+      var workerUrl = opts.workerUrl || null;
+      var workerFactory = typeof opts.workerFactory === "function" ? opts.workerFactory : null;
+      var fallbackHandler =
+        typeof opts.fallbackHandler === "function" ? opts.fallbackHandler : null;
+
+      var destroyed = false;
+      var nextTaskSeq = 1;
+      var consecutiveHighDispatches = 0;
+      var activeSessionEpoch = 1;
+      var cancelledSessions = new Set();
+      var queue = [];
+      var activeTasks = new Map(); // taskId -> task
+      var workers = []; // { worker, busy, currentTaskId, listeners }
+
+      function makeStructuredError(code, message, extra) {
+        var err = new Error(message);
+        err.code = code;
+        if (extra && typeof extra === "object") {
+          Object.keys(extra).forEach(function (k) {
+            err[k] = extra[k];
+          });
+        }
+        return err;
+      }
+
+      function settleTaskOnce(task, ok, valueOrErr) {
+        if (task.settled) return;
+        task.settled = true;
+        if (task.timerId) {
+          clearTimeout(task.timerId);
+          task.timerId = null;
+        }
+        if (task.signal && task.abortListener) {
+          try {
+            task.signal.removeEventListener("abort", task.abortListener);
+          } catch (_) {}
+        }
+        activeTasks.delete(task.id);
+        if (ok) {
+          task.resolve(valueOrErr);
+        } else {
+          task.reject(valueOrErr);
+        }
+      }
+
+      function attachWorkerListeners(slot) {
+        var w = slot.worker;
+        var onMessage = function (event) {
+          var data = event && event.data ? event.data : event;
+          if (!data || typeof data.taskId !== "number") return;
+          var task = activeTasks.get(data.taskId);
+          if (!task || task.settled) return;
+
+          // Reject stale responses from cancelled or expired sessions
+          if (
+            cancelledSessions.has(task.sessionId) ||
+            task.sessionEpoch !== activeSessionEpoch
+          ) {
+            settleTaskOnce(
+              task,
+              false,
+              makeStructuredError("SESSION_CANCELLED", "Task session cancelled before completion"),
+            );
+            slot.busy = false;
+            slot.currentTaskId = null;
+            pump();
+            return;
+          }
+
+          slot.busy = false;
+          slot.currentTaskId = null;
+          if (data.error) {
+            settleTaskOnce(
+              task,
+              false,
+              makeStructuredError("WORKER_TASK_ERROR", String(data.error)),
+            );
+          } else {
+            settleTaskOnce(task, true, data.result);
+          }
+          pump();
+        };
+
+        var onError = function (errEvent) {
+          var taskId = slot.currentTaskId;
+          slot.busy = false;
+          slot.currentTaskId = null;
+          try {
+            w.terminate();
+          } catch (_) {}
+          var idx = workers.indexOf(slot);
+          if (idx !== -1) workers.splice(idx, 1);
+
+          if (taskId !== null) {
+            var task = activeTasks.get(taskId);
+            if (task && !task.settled) {
+              if (task.retriesLeft > 0 && !destroyed && !cancelledSessions.has(task.sessionId)) {
+                task.retriesLeft--;
+                activeTasks.delete(task.id);
+                queue.unshift(task);
+              } else {
+                var msg =
+                  (errEvent && errEvent.message) || "Worker crashed while executing task";
+                settleTaskOnce(task, false, makeStructuredError("WORKER_CRASH", msg));
+              }
+            }
+          }
+          pump();
+        };
+
+        slot.listeners = { onMessage: onMessage, onError: onError };
+        if (typeof w.addEventListener === "function") {
+          w.addEventListener("message", onMessage);
+          w.addEventListener("error", onError);
+        } else {
+          w.onmessage = onMessage;
+          w.onerror = onError;
+        }
+      }
+
+      function createWorkerSlot() {
+        var w = null;
+        if (workerFactory) {
+          w = workerFactory(workerUrl);
+        } else if (typeof Worker !== "undefined" && workerUrl) {
+          w = new Worker(workerUrl);
+        }
+        if (!w) return null;
+        var slot = { worker: w, busy: false, currentTaskId: null, listeners: null };
+        attachWorkerListeners(slot);
+        workers.push(slot);
+        return slot;
+      }
+
+      function pickNextTaskIndex() {
+        if (queue.length === 0) return -1;
+        // Starvation prevention: after `starvationLimit` consecutive high-priority jobs,
+        // pick the oldest waiting job (lowest seq) regardless of priority.
+        if (consecutiveHighDispatches >= starvationLimit) {
+          consecutiveHighDispatches = 0;
+          return 0;
+        }
+        var prioWeight = { high: 3, normal: 2, low: 1 };
+        var bestIdx = 0;
+        for (var i = 1; i < queue.length; i++) {
+          var a = queue[i];
+          var b = queue[bestIdx];
+          if (prioWeight[a.priority] > prioWeight[b.priority]) {
+            bestIdx = i;
+          }
+        }
+        if (queue[bestIdx].priority === "high") {
+          consecutiveHighDispatches++;
+        } else {
+          consecutiveHighDispatches = 0;
+        }
+        return bestIdx;
+      }
+
+      function dispatchViaFallback(task) {
+        activeTasks.set(task.id, task);
+        Promise.resolve()
+          .then(function () {
+            if (task.settled || destroyed || cancelledSessions.has(task.sessionId)) {
+              throw makeStructuredError("TASK_CANCELLED", "Task cancelled before fallback execution");
+            }
+            return fallbackHandler(task.type, task.payload, task.transfer);
+          })
+          .then(
+            function (result) {
+              if (
+                cancelledSessions.has(task.sessionId) ||
+                task.sessionEpoch !== activeSessionEpoch
+              ) {
+                settleTaskOnce(
+                  task,
+                  false,
+                  makeStructuredError("SESSION_CANCELLED", "Session cancelled"),
+                );
+              } else {
+                settleTaskOnce(task, true, result);
+              }
+              pump();
+            },
+            function (err) {
+              settleTaskOnce(
+                task,
+                false,
+                err && err.code ? err : makeStructuredError("FALLBACK_ERROR", String(err)),
+              );
+              pump();
+            },
+          );
+      }
+
+      function pump() {
+        if (destroyed) return;
+        while (queue.length > 0 && activeTasks.size < maxConcurrency) {
+          var nextIdx = pickNextTaskIndex();
+          if (nextIdx === -1) break;
+          var task = queue.splice(nextIdx, 1)[0];
+
+          if (
+            destroyed ||
+            cancelledSessions.has(task.sessionId) ||
+            (task.signal && task.signal.aborted)
+          ) {
+            settleTaskOnce(
+              task,
+              false,
+              makeStructuredError("TASK_CANCELLED", "Task cancelled before dispatch"),
+            );
+            continue;
+          }
+
+          // Timeout guard
+          if (task.timeoutMs > 0) {
+            (function (t) {
+              t.timerId = setTimeout(function () {
+                settleTaskOnce(
+                  t,
+                  false,
+                  makeStructuredError(
+                    "TASK_TIMEOUT",
+                    "Task " + t.id + " timed out after " + t.timeoutMs + "ms",
+                  ),
+                );
+              }, t.timeoutMs);
+            })(task);
+          }
+
+          var freeSlot = null;
+          for (var i = 0; i < workers.length; i++) {
+            if (!workers[i].busy) {
+              freeSlot = workers[i];
+              break;
+            }
+          }
+          if (!freeSlot && workers.length < maxConcurrency) {
+            freeSlot = createWorkerSlot();
+          }
+
+          if (freeSlot) {
+            freeSlot.busy = true;
+            freeSlot.currentTaskId = task.id;
+            activeTasks.set(task.id, task);
+            try {
+              freeSlot.worker.postMessage(
+                {
+                  taskId: task.id,
+                  type: task.type,
+                  payload: task.payload,
+                  sessionId: task.sessionId,
+                },
+                task.transfer || [],
+              );
+            } catch (postErr) {
+              freeSlot.busy = false;
+              freeSlot.currentTaskId = null;
+              settleTaskOnce(
+                task,
+                false,
+                makeStructuredError("POST_MESSAGE_ERROR", String(postErr)),
+              );
+            }
+          } else if (fallbackHandler) {
+            dispatchViaFallback(task);
+          } else {
+            settleTaskOnce(
+              task,
+              false,
+              makeStructuredError(
+                "WORKER_UNAVAILABLE",
+                "Web Worker unavailable and no fallbackHandler configured",
+              ),
+            );
+          }
+        }
+      }
+
+      return {
+        submit: function (type, payload, taskOpts) {
+          if (destroyed) {
+            return Promise.reject(
+              makeStructuredError("POOL_DESTROYED", "WorkerJobPool has been destroyed"),
+            );
+          }
+          var tOpts = taskOpts || {};
+          if (tOpts.signal && tOpts.signal.aborted) {
+            return Promise.reject(
+              makeStructuredError("TASK_CANCELLED", "Task aborted before submission"),
+            );
+          }
+          var sessionId = tOpts.sessionId !== undefined ? tOpts.sessionId : "default";
+          if (cancelledSessions.has(sessionId)) {
+            return Promise.reject(
+              makeStructuredError("SESSION_CANCELLED", "Session has been cancelled"),
+            );
+          }
+          if (queue.length >= maxQueueSize && activeTasks.size >= maxConcurrency) {
+            return Promise.reject(
+              makeStructuredError(
+                "QUEUE_SATURATED",
+                "Worker job queue saturated (maxQueueSize=" + maxQueueSize + ")",
+                { retryable: true },
+              ),
+            );
+          }
+
+          var priority = tOpts.priority || "normal";
+          if (priority !== "high" && priority !== "normal" && priority !== "low") {
+            priority = "normal";
+          }
+
+          var taskId = nextTaskSeq++;
+          var promise = new Promise(function (resolve, reject) {
+            var task = {
+              id: taskId,
+              type: type,
+              payload: payload,
+              priority: priority,
+              sessionId: sessionId,
+              sessionEpoch: activeSessionEpoch,
+              transfer: Array.isArray(tOpts.transfer) ? tOpts.transfer : [],
+              timeoutMs:
+                typeof tOpts.timeoutMs === "number" ? tOpts.timeoutMs : defaultTimeoutMs,
+              retriesLeft: maxRetries,
+              signal: tOpts.signal || null,
+              abortListener: null,
+              timerId: null,
+              settled: false,
+              resolve: resolve,
+              reject: reject,
+            };
+
+            if (task.signal) {
+              task.abortListener = function () {
+                var qIdx = queue.indexOf(task);
+                if (qIdx !== -1) queue.splice(qIdx, 1);
+                settleTaskOnce(
+                  task,
+                  false,
+                  makeStructuredError("TASK_CANCELLED", "Task aborted via AbortSignal"),
+                );
+                pump();
+              };
+              task.signal.addEventListener("abort", task.abortListener, { once: true });
+            }
+
+            queue.push(task);
+            pump();
+          });
+
+          return promise;
+        },
+
+        cancelSession: function (sessionId) {
+          cancelledSessions.add(sessionId);
+          var cancelled = 0;
+          for (var i = queue.length - 1; i >= 0; i--) {
+            if (queue[i].sessionId === sessionId) {
+              var qTask = queue.splice(i, 1)[0];
+              settleTaskOnce(
+                qTask,
+                false,
+                makeStructuredError("SESSION_CANCELLED", "Session cancelled"),
+              );
+              cancelled++;
+            }
+          }
+          activeTasks.forEach(function (aTask) {
+            if (aTask.sessionId === sessionId) {
+              settleTaskOnce(
+                aTask,
+                false,
+                makeStructuredError("SESSION_CANCELLED", "Session cancelled"),
+              );
+              cancelled++;
+            }
+          });
+          return cancelled;
+        },
+
+        resetSession: function () {
+          activeSessionEpoch++;
+          cancelledSessions.clear();
+        },
+
+        getStats: function () {
+          return {
+            activeCount: activeTasks.size,
+            queuedCount: queue.length,
+            workerCount: workers.length,
+            destroyed: destroyed,
+          };
+        },
+
+        destroy: function () {
+          if (destroyed) return;
+          destroyed = true;
+          activeSessionEpoch++;
+          while (queue.length > 0) {
+            var qTask = queue.shift();
+            settleTaskOnce(
+              qTask,
+              false,
+              makeStructuredError("POOL_DESTROYED", "WorkerJobPool destroyed"),
+            );
+          }
+          activeTasks.forEach(function (aTask) {
+            settleTaskOnce(
+              aTask,
+              false,
+              makeStructuredError("POOL_DESTROYED", "WorkerJobPool destroyed"),
+            );
+          });
+          workers.forEach(function (slot) {
+            try {
+              if (slot.listeners && typeof slot.worker.removeEventListener === "function") {
+                slot.worker.removeEventListener("message", slot.listeners.onMessage);
+                slot.worker.removeEventListener("error", slot.listeners.onError);
+              }
+              slot.worker.terminate();
+            } catch (_) {}
+          });
+          workers = [];
+        },
+      };
+    },
+
+    /**
+     * Deterministic Simulation-Tick Scheduler (#2024)
+     *
+     * Driven explicitly by advanceToTick(tick) with stable insertion-order tie-breaking,
+     * owner-scoped cancellation, reentrancy protection, and bounded catch-up.
+     */
+    createTickScheduler: function (options) {
+      var opts = options || {};
+      var currentTick =
+        typeof opts.initialTick === "number" && Number.isInteger(opts.initialTick) && opts.initialTick >= 0
+          ? opts.initialTick
+          : 0;
+      var maxCatchUpTicks =
+        typeof opts.maxCatchUpTicks === "number" && Number.isInteger(opts.maxCatchUpTicks) && opts.maxCatchUpTicks >= 1
+          ? opts.maxCatchUpTicks
+          : 60;
+      var onError = typeof opts.onError === "function" ? opts.onError : null;
+
+      var nextJobSeq = 1;
+      var jobs = new Map();
+      var paused = false;
+      var dispatching = false;
+      var destroyed = false;
+
+      function assertAlive() {
+        if (destroyed) {
+          throw new Error("TickScheduler has been destroyed");
+        }
+      }
+
+      function assertNonNegInt(val, label) {
+        if (typeof val !== "number" || !Number.isFinite(val) || !Number.isInteger(val) || val < 0) {
+          throw new TypeError(label + " must be a non-negative finite integer");
+        }
+      }
+
+      function addJob(dueTick, intervalTicks, callback, jobOpts) {
+        assertAlive();
+        if (typeof callback !== "function") {
+          throw new TypeError("callback must be a function");
+        }
+        var jOpts = jobOpts || {};
+        var seq = nextJobSeq++;
+        var policy = jOpts.catchUpPolicy || "bounded";
+        if (policy !== "skip" && policy !== "bounded" && policy !== "coalesce") {
+          throw new TypeError("catchUpPolicy must be 'skip', 'bounded', or 'coalesce'");
+        }
+        var job = {
+          id: seq,
+          seq: seq,
+          dueTick: dueTick,
+          intervalTicks: intervalTicks,
+          callback: callback,
+          owner: jOpts.owner !== undefined ? jOpts.owner : null,
+          catchUpPolicy: policy,
+          cancelled: false,
+        };
+        jobs.set(seq, job);
+        return {
+          id: seq,
+          cancel: function () {
+            if (job.cancelled || !jobs.has(seq)) return false;
+            job.cancelled = true;
+            jobs.delete(seq);
+            return true;
+          },
+        };
+      }
+
+      return {
+        scheduleOnce: function (delayTicks, callback, jobOpts) {
+          assertNonNegInt(delayTicks, "delayTicks");
+          // Tasks added during dispatch with delayTicks=0 run on the next advance
+          var effectiveDelay = dispatching && delayTicks === 0 ? 1 : delayTicks;
+          return addJob(currentTick + effectiveDelay, 0, callback, jobOpts);
+        },
+
+        scheduleRepeat: function (intervalTicks, callback, jobOpts) {
+          if (
+            typeof intervalTicks !== "number" ||
+            !Number.isFinite(intervalTicks) ||
+            !Number.isInteger(intervalTicks) ||
+            intervalTicks < 1
+          ) {
+            throw new TypeError("intervalTicks must be a positive finite integer >= 1");
+          }
+          var jOpts = jobOpts || {};
+          var initialDelay =
+            jOpts.initialDelayTicks !== undefined ? jOpts.initialDelayTicks : intervalTicks;
+          assertNonNegInt(initialDelay, "initialDelayTicks");
+          var effectiveDelay = dispatching && initialDelay === 0 ? 1 : initialDelay;
+          return addJob(currentTick + effectiveDelay, intervalTicks, callback, jOpts);
+        },
+
+        cancelByOwner: function (owner) {
+          var cancelledCount = 0;
+          jobs.forEach(function (job, id) {
+            if (job.owner === owner) {
+              job.cancelled = true;
+              jobs.delete(id);
+              cancelledCount++;
+            }
+          });
+          return cancelledCount;
+        },
+
+        pause: function () {
+          paused = true;
+        },
+
+        resume: function () {
+          paused = false;
+        },
+
+        isPaused: function () {
+          return paused;
+        },
+
+        getCurrentTick: function () {
+          return currentTick;
+        },
+
+        getPendingCount: function () {
+          return jobs.size;
+        },
+
+        advanceToTick: function (targetTick) {
+          assertAlive();
+          assertNonNegInt(targetTick, "targetTick");
+          if (targetTick < currentTick) {
+            throw new RangeError(
+              "targetTick (" + targetTick + ") cannot be less than currentTick (" + currentTick + ")",
+            );
+          }
+          if (dispatching) {
+            throw new Error("Reentrant advanceToTick() call is not allowed");
+          }
+          if (paused) {
+            return { advancedTicks: 0, executedCount: 0, errors: [], paused: true };
+          }
+
+          var delta = targetTick - currentTick;
+          var executedCount = 0;
+          var errors = [];
+          dispatching = true;
+
+          try {
+            // Snapshot jobs created before this advanceToTick call
+            var startBoundarySeq = nextJobSeq;
+            var effectiveStartTick = currentTick;
+            var catchUpStart =
+              delta > maxCatchUpTicks ? targetTick - maxCatchUpTicks + 1 : effectiveStartTick;
+
+            // Collect due jobs sorted deterministically by (dueTick asc, seq asc)
+            var dueList = [];
+            jobs.forEach(function (job) {
+              if (job.seq < startBoundarySeq && !job.cancelled && job.dueTick <= targetTick) {
+                dueList.push(job);
+              }
+            });
+
+            dueList.sort(function (a, b) {
+              if (a.dueTick !== b.dueTick) return a.dueTick - b.dueTick;
+              return a.seq - b.seq;
+            });
+
+            // Execute due events in deterministic order
+            var maxStepsPerJob = maxCatchUpTicks;
+            var pendingExecutions = [];
+
+            for (var i = 0; i < dueList.length; i++) {
+              var job = dueList[i];
+              if (job.cancelled || !jobs.has(job.id)) continue;
+
+              if (job.intervalTicks === 0) {
+                pendingExecutions.push({ tick: job.dueTick, seq: job.seq, job: job, oneShot: true });
+              } else {
+                var t = job.dueTick;
+                var firedForJob = 0;
+                if (job.catchUpPolicy === "skip") {
+                  // Only fire if the latest scheduled tick is within [catchUpStart, targetTick]
+                  var stepsSkipped = Math.floor((targetTick - t) / job.intervalTicks);
+                  var latestTick = t + stepsSkipped * job.intervalTicks;
+                  if (latestTick >= catchUpStart) {
+                    pendingExecutions.push({
+                      tick: latestTick,
+                      seq: job.seq,
+                      job: job,
+                      oneShot: false,
+                    });
+                  }
+                  job.dueTick = latestTick + job.intervalTicks;
+                } else if (job.catchUpPolicy === "coalesce") {
+                  pendingExecutions.push({
+                    tick: targetTick,
+                    seq: job.seq,
+                    job: job,
+                    oneShot: false,
+                  });
+                  var stepsCoalesce = Math.floor((targetTick - t) / job.intervalTicks) + 1;
+                  job.dueTick = t + stepsCoalesce * job.intervalTicks;
+                } else {
+                  // bounded catch-up
+                  if (t < catchUpStart) {
+                    var jump = Math.ceil((catchUpStart - t) / job.intervalTicks);
+                    t += jump * job.intervalTicks;
+                  }
+                  while (t <= targetTick && firedForJob < maxStepsPerJob) {
+                    pendingExecutions.push({ tick: t, seq: job.seq, job: job, oneShot: false });
+                    t += job.intervalTicks;
+                    firedForJob++;
+                  }
+                  if (t <= targetTick) {
+                    var rem = Math.floor((targetTick - t) / job.intervalTicks) + 1;
+                    t += rem * job.intervalTicks;
+                  }
+                  job.dueTick = t;
+                }
+              }
+            }
+
+            pendingExecutions.sort(function (a, b) {
+              if (a.tick !== b.tick) return a.tick - b.tick;
+              return a.seq - b.seq;
+            });
+
+            for (var k = 0; k < pendingExecutions.length; k++) {
+              var item = pendingExecutions[k];
+              if (item.job.cancelled || !jobs.has(item.job.id)) continue;
+              if (item.oneShot) {
+                item.job.cancelled = true;
+                jobs.delete(item.job.id);
+              }
+              try {
+                item.job.callback(item.tick);
+                executedCount++;
+              } catch (err) {
+                errors.push(err);
+                if (onError) {
+                  try {
+                    onError(err, item.job.id, item.tick);
+                  } catch (_) {}
+                }
+              }
+            }
+
+            currentTick = targetTick;
+            return {
+              advancedTicks: delta,
+              executedCount: executedCount,
+              errors: errors,
+              paused: false,
+            };
+          } finally {
+            dispatching = false;
+          }
+        },
+
+        destroy: function () {
+          if (destroyed) return;
+          destroyed = true;
+          jobs.forEach(function (job) {
+            job.cancelled = true;
+            job.callback = null;
+          });
+          jobs.clear();
+        },
+      };
     }
   };
 
