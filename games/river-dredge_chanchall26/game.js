@@ -251,6 +251,7 @@
   var W = 640, H = 400, DPR = 1, cs = 14, ox = 0, oy = 0, resizeTimer = 0, lastT = 0;
   var state = 'menu', cur = 0, sim = null, assay = false, bannerT = 0, lastWarn = '';
   var held = { left: false, right: false, boomL: false, boomR: false };
+  root.RiverDredge.peek = function () { return { sim: sim, state: state, cur: cur }; };
 
   function resize() {
     var r = stage.getBoundingClientRect(); DPR = Math.min(window.devicePixelRatio || 1, 2);
@@ -265,14 +266,19 @@
   var STAR = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"></polygon></svg>';
   function starsHtml(k) { var h = '<span class="stars" aria-label="' + k + ' of 3 stars">'; for (var i = 0; i < 3; i++) { h += i < k ? STAR : STAR.replace('<svg ', '<svg class="off" '); } return h + '</span>'; }
 
+  var guardUntil = 0;
   function overlay(title, desc, body, buttons, cls) {
+    var isResult = cls === 'good' || cls === 'bad';
+    guardUntil = isResult ? performance.now() + 700 : 0;
     $('ov-title').textContent = title; $('ov-title').className = 'overlay-title ' + (cls || ''); $('ov-desc').textContent = desc; $('ov-body').innerHTML = body || '';
     var row = $('ov-btns'); row.innerHTML = '';
     buttons.forEach(function (b, i) {
       var el = document.createElement('button'); el.type = 'button'; el.className = 'btn ' + (b.primary ? 'btn-primary' : 'btn-secondary'); el.textContent = b.label;
-      el.addEventListener('click', b.fn); row.appendChild(el); if (i === 0) { setTimeout(function () { el.focus(); }, 0); }
+      el.addEventListener('click', function (ev) { if (guardUntil && performance.now() < guardUntil && ev.detail === 0) { return; } b.fn(ev); }); row.appendChild(el);
+      if (i === 0 && !isResult) { setTimeout(function () { el.focus(); }, 0); }
     });
     $('overlay').classList.remove('hidden');
+    if (isResult) { var card = $('overlay').querySelector('.overlay-card'); card.setAttribute('tabindex', '-1'); setTimeout(function () { card.focus({ preventScroll: true }); $('overlay').scrollTop = 0; card.scrollTop = 0; }, 0); }
   }
   function closeOverlay() { $('overlay').classList.add('hidden'); }
 
@@ -321,7 +327,7 @@
     } else { btns.push({ label: 'Try again', primary: true, fn: function () { briefing(idx0); } }); }
     btns.push({ label: 'Claim list', fn: showMenu });
     overlay(res.win ? 'Quota filled' : 'Shift lost', res.reason + '. ' + c.name + '.', rows, btns, res.win ? 'good' : 'bad');
-    setStatus((res.win ? 'Quota filled. ' : 'Shift lost. ') + res.reason + '.');
+    setStatus((res.win ? 'Claim ' + (idx0 + 1) + ' cleared. ' : 'Shift lost. ') + res.reason + '.');
   }
 
   /* ---- input */
@@ -333,6 +339,7 @@
     var modal = !$('help-modal').classList.contains('hidden');
     if (e.code === 'Escape') { if (modal) { closeHelp(); } else if (state === 'play' || state === 'paused') { togglePause(); } return; }
     if (modal) { return; }
+    if (state === 'result' && e.code === 'Space') { e.preventDefault(); return; }
     if (state === 'play') {
       if (KEYS[e.code]) { e.preventDefault(); held[KEYS[e.code]] = true; return; }
       if (e.code === 'Space') { e.preventDefault(); stepSpud(sim, 1); return; }
@@ -347,7 +354,7 @@
     if (e.repeat) { return; }
     if (e.code === 'KeyP') { togglePause(); } else if (e.code === 'KeyR') { if (state !== 'menu') { briefing(cur); } } else if (e.code === 'KeyH') { openHelp(); } else if (e.code === 'KeyL') { showMenu(); }
   });
-  window.addEventListener('keyup', function (e) { if (KEYS[e.code]) { held[KEYS[e.code]] = false; } });
+  window.addEventListener('keyup', function (e) { if (KEYS[e.code]) { held[KEYS[e.code]] = false; } if (state === 'result' && e.code === 'Space') { e.preventDefault(); } });
   window.addEventListener('blur', function () { held.left = held.right = held.boomL = held.boomR = false; });
 
   Array.prototype.forEach.call(document.querySelectorAll('.pad-btn'), function (b) {
