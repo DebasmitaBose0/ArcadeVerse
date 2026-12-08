@@ -96,8 +96,9 @@
       </div>
       <button id="brakeBtn" class="act" type="button" aria-pressed="false" aria-label="Airbrakes (hold)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg> Airbrakes <kbd>B</kbd></button>
       <button id="releaseBtn" class="act" type="button" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M20 4v16M4 12h16"></path></svg> Release cable <kbd>Space</kbd></button>
+      <button id="ffBtn" class="act" type="button" aria-pressed="false" aria-label="Fast forward when high above the ground (F)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"></polygon><polygon points="13 4 23 12 13 20 13 4"></polygon></svg> Fast <kbd>F</kbd></button>
       <p id="pitchRow" class="readout">Hold pitch up to climb on the winch.</p>
-      <p class="hint">Keys: Up/Down pitch, Left/Right face direction, B or Space airbrakes, Space releases the cable on the tow, L toggles the lift overlay.</p>
+      <p class="hint">Keys: Up/Down pitch, Left/Right face direction, B or Space airbrakes, Space releases the cable on the tow, L toggles the lift overlay, F fast-forwards while you are high.</p>
     </section>
 
     <p id="status" class="sr-live" role="status" aria-live="polite"></p>
@@ -126,6 +127,7 @@
       <ul>
         <li>Hold <b>B</b> (or Space in flight) for airbrakes: they steepen the descent so you can burn extra height without gaining speed.</li>
         <li>Touch down gently (under about 3 m/s sink) on the field. Hard landings, rising slopes and out-landings fail the task. Closer to the flag scores more stars.</li>
+        <li><b>F</b> fast-forwards (2x) while you are more than 150 m above the ground, so long glides go quicker. Each task has a daylight time limit shown by the task difficulty; stay efficient.</li>
         <li><b>P</b> pause, <b>R</b> restart, <b>M</b> task select, <b>H</b> this help. 12 tasks, each unlocked by finishing the last.</li>
       </ul>
       <div class="row"><button id="helpClose" class="btn primary" type="button">Close</button></div>

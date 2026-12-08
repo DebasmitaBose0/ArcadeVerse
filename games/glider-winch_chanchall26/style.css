@@ -75,6 +75,8 @@ h1 span { color: var(--water); }
 .down, .ctl.down { background: #2a7fc0 !important; }
 .ctl:hover { background: #254569; }
 .act { margin-left: auto; }
+.act + .act { margin-left: 0; }
+.act[aria-pressed="true"] { background: #2a7fc0; }
 
 .act:disabled { opacity: 0.5; cursor: not-allowed; }
 kbd { font: inherit; font-size: 0.7rem; background: rgba(255,255,255,0.1); border-radius: 4px; padding: 1px 5px; color: var(--muted); }

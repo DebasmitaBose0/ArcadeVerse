@@ -8,21 +8,22 @@
   var SCALE = 0.4;              // pixels per metre
   var VNE = 55;                 // never-exceed airspeed (m/s)
   var START_X = 0;
+  var LIFTK = 1.0;              // ridge-lift strength per m/s of wind and unit slope
 
   /* ----------------------------------------------------------------- tasks */
   var LEVELS = [
-    { name: 'First Ridge',      ridges: [190],                                    wind: 7,  gap: 1500, cable: 800, zone: 150, gust: 0.05 },
-    { name: 'Twin Spurs',       ridges: [200, 230],                               wind: 8,  gap: 1450, cable: 800, zone: 140, gust: 0.06 },
-    { name: 'Saddle Run',       ridges: [190, 230, 270],                          wind: 8,  gap: 1400, cable: 780, zone: 130, gust: 0.07 },
-    { name: 'Cold Front',       ridges: [240, 290, 330],                          wind: 9,  gap: 1450, cable: 760, zone: 120, gust: 0.08 },
-    { name: 'Lee Rotor',        ridges: [220, 270, 320, 360],                     wind: 10, gap: 1450, cable: 740, zone: 110, gust: 0.09 },
-    { name: 'Needle Gap',       ridges: [240, 300, 280, 350],                     wind: 10, gap: 1550, cable: 720, zone: 100, gust: 0.10 },
-    { name: 'Long Valley',      ridges: [230, 290, 340, 310, 380],                wind: 11, gap: 1600, cable: 700, zone: 90,  gust: 0.11 },
-    { name: 'Crosswind Chain',  ridges: [250, 310, 360, 330, 400],                wind: 11, gap: 1550, cable: 700, zone: 85,  gust: 0.13 },
-    { name: 'Serrated Crest',   ridges: [240, 300, 350, 400, 360, 430],           wind: 12, gap: 1550, cable: 680, zone: 80,  gust: 0.14 },
-    { name: 'Storm Ridge',      ridges: [250, 320, 380, 340, 420, 460],           wind: 13, gap: 1600, cable: 680, zone: 70,  gust: 0.16 },
-    { name: 'Razor Edge',       ridges: [240, 300, 360, 420, 380, 450, 490],      wind: 13, gap: 1600, cable: 660, zone: 65,  gust: 0.17 },
-    { name: 'Grand Tour',       ridges: [250, 320, 390, 350, 440, 490, 520],      wind: 14, gap: 1650, cable: 660, zone: 60,  gust: 0.19 }
+    { name: 'First Ridge',      ridges: [190],                                    wind: 7,  gap: 1400, cable: 800, zone: 150, gust: 0.05, limit: 240 },
+    { name: 'Twin Spurs',       ridges: [200, 230],                               wind: 8,  gap: 1350, cable: 800, zone: 140, gust: 0.06, limit: 300 },
+    { name: 'Saddle Run',       ridges: [190, 230, 270],                          wind: 8,  gap: 1300, cable: 780, zone: 130, gust: 0.07, limit: 390 },
+    { name: 'Cold Front',       ridges: [240, 290, 330],                          wind: 9,  gap: 1250, cable: 760, zone: 120, gust: 0.08, limit: 420 },
+    { name: 'Lee Rotor',        ridges: [220, 270, 320, 360],                     wind: 9, gap: 1200, cable: 740, zone: 110, gust: 0.09, limit: 510 },
+    { name: 'Needle Gap',       ridges: [240, 300, 280, 350],                     wind: 10, gap: 1200, cable: 730, zone: 100, gust: 0.10, limit: 510 },
+    { name: 'Long Valley',      ridges: [230, 290, 340, 310, 380],                wind: 10, gap: 1150, cable: 720, zone: 90,  gust: 0.11, limit: 600 },
+    { name: 'Crosswind Chain',  ridges: [250, 310, 360, 330, 400],                wind: 11, gap: 1150, cable: 710, zone: 85,  gust: 0.13, limit: 630 },
+    { name: 'Serrated Crest',   ridges: [240, 300, 350, 400, 360, 430],           wind: 11, gap: 1100, cable: 700, zone: 80,  gust: 0.14, limit: 690 },
+    { name: 'Storm Ridge',      ridges: [250, 320, 380, 340, 420, 460],           wind: 12, gap: 1100, cable: 700, zone: 70,  gust: 0.16, limit: 720 },
+    { name: 'Razor Edge',       ridges: [230, 300, 360, 420, 380, 450, 490],      wind: 12, gap: 1100, cable: 700, zone: 65,  gust: 0.17, limit: 780 },
+    { name: 'Grand Tour',       ridges: [220, 320, 390, 350, 440, 490, 520],      wind: 13, gap: 1100, cable: 700, zone: 60,  gust: 0.19, limit: 840 }
   ];
 
 
@@ -76,8 +77,8 @@
     var slope = slopeAt(T, up);
     var s = clamp(slope, -0.75, 0.75);
     var decay = Math.exp(-agl / (200 + 0.55 * maxRidgeH(T)));
-    var w = -sim.L.wind * 0.8 * s * decay;       // slope < 0 on windward faces -> lift
-    if (w < 0) w *= 0.65 * sim.leeSink;
+    var w = -sim.L.wind * LIFTK * s * decay;       // slope < 0 on windward faces -> lift
+    if (w < 0) w *= 0.5 * sim.leeSink;
     return w;
   }
   function maxRidgeH(T) {
@@ -99,7 +100,7 @@
     var rnd = mulberry32(seed || 1);
     var gates = T.ridges.map(function (r) { return { x: r.x, floor: r.h + 90, passed: false }; });
     return {
-      L: L, level: levelIndex, T: T, rnd: rnd, t: 0, leeSink: 1 + levelIndex * 0.03,
+      L: L, level: levelIndex, T: T, rnd: rnd, t: 0, leeSink: 1 + levelIndex * 0.02,
       phase: 'launch', status: 'play', reason: '',
       x: START_X, y: 0, vx: 0, vy: 0, dir: 1, turn: null, airspeed: 0, vtarget: 27,
       theta: 0, vg: 0, cablePath: 0, tension: 0.2, snapT: 0, snapped: false, rolled: 0, groundRoll: true,
@@ -270,7 +271,7 @@
       else stepLaunch(sim, dt, inp);
     }
     if (sim.phase === 'flight') stepFlight(sim, dt, inp);
-    if (sim.t > 540 && sim.status === 'play') { sim.status = 'lost'; sim.reason = 'Daylight ran out before the task was finished.'; }
+    if (sim.t > (sim.L.limit || 540) && sim.status === 'play') { sim.status = 'lost'; sim.reason = 'Daylight ran out before the task was finished.'; }
   }
 
   var Engine = {
@@ -298,6 +299,7 @@
     return Math.min(n, LEVELS.length);
   }
 
+  var ffOn = false;
   var sim = null, levelIdx = 0, paused = true, soundOn = true, attempt = 0, running = false;
   var inp = { pitch: 0, brake: false, turn: 0, release: false };
   var held = {}, camX = 0, camB = 0, trail = [], lastHud = 0, showLift = true, bgFar = null;
@@ -551,7 +553,7 @@
     lastTs = ts;
     if (!paused && sim.status === 'play') {
       readInput();
-      acc += dt;
+      acc += dt * ((ffOn && sim.phase === 'flight' && sim.agl > 150) ? 2 : 1);
       while (acc >= 1 / 60) {
         step(sim, 1 / 60, inp);
         acc -= 1 / 60;
@@ -642,6 +644,10 @@
 
   /* ------------------------------------------------------------- input */
   var KEYMAP = { ArrowUp: 'up', w: 'up', ArrowDown: 'down', s: 'down', b: 'brake' };
+  function toggleFast() {
+    ffOn = !ffOn; $('ffBtn').setAttribute('aria-pressed', ffOn ? 'true' : 'false');
+    say(ffOn ? 'Fast forward on while you are high above the ground.' : 'Fast forward off.');
+  }
   function doRelease() { if (sim && !paused && sim.phase === 'launch' && !sim.groundRoll && sim.y > 5) release(sim, 'release'); handleEvents(); }
   function doTurn(d) { if (sim && !paused && sim.phase === 'flight') inp.turn = d; }
 
@@ -656,6 +662,7 @@
     if (k === 'r') { startRun(levelIdx); ev.preventDefault(); return; }
     if (k === 'm') { showMenu(); return; }
     if (k === 'l') { showLift = !showLift; return; }
+    if (k === 'f') { toggleFast(); return; }
     if (!onBody) return;
     if (k === ' ') {
       ev.preventDefault();
@@ -693,6 +700,7 @@
   $('turnL').addEventListener('click', function () { doTurn(-1); });
   $('turnR').addEventListener('click', function () { doTurn(1); });
   $('releaseBtn').addEventListener('click', doRelease);
+  $('ffBtn').addEventListener('click', toggleFast);
   $('pauseBtn').addEventListener('click', function () { setPaused(!paused); });
   $('resumeBtn').addEventListener('click', function () { setPaused(false); });
   $('soundBtn').addEventListener('click', function () {
