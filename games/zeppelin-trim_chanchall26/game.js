@@ -8,13 +8,13 @@
   var XC = [];                                  // cell centres along the hull, aft -1 .. fore +1
   for (var q0 = 0; q0 < NC; q0++) XC.push(-0.875 + 0.25 * q0);
   var DX = 0.25;
-  var LC = 0.125;                               // lift of one full cell at sea level
+  var LC = 0.15;                                // lift of one full cell at sea level
   var W_HULL = 0.52, FUEL0 = 0.12, TANK_CAP = 0.07;
   var SCALE_H = 28000;                          // density scale height, ft
-  var M_LIM = 0.045;                             // bending moment limit
+  var M_LIM = 0.035;                             // bending moment limit
   var M_MAX_V = 60;                             // top speed, knots
   var NM_PER_S = 0.5 / 60;                      // nm per second per knot (time compressed)
-  var MAST_H = 100, MAST_ZONE = 0.3;
+  var MAST_H = 100, MAST_ZONE = 0.4;
   var N_LEGS = 12, SHIPS = 3;
   var BEST_KEY = 'zeppelin_trim_best_v1';
 
@@ -120,10 +120,12 @@
     S.x = 0; S.alt = MAST_H + 30; S.vs = 0; S.pitch = 0; S.pitchRate = 0; S.V = 0; S.psi = 0;
     S.thr = 0.45; S.elev = 0; S.rud = 0; S.pump = 0; S.sel = 0; S.dT = 22; S.dmg = 0; S.dock = 0;
     S.payload = L.payload; S.fuel = FUEL0; S.wF = TANK_CAP * 0.9; S.wA = TANK_CAP * 0.9;
-    var w = totalWeight(), m0 = w / (NC * LC * 1.0726);
-    var sign = rnd() < 0.5 ? -1 : 1, c = L.imb * sign;
+    var w = totalWeight();
+    var sign = rnd() < 0.5 ? -1 : 1, c = L.imb * sign, sag = L.imb * 1.5 * (rnd() < 0.5 ? -1 : 1);
+    // Fill each cell to carry the weight above it, then add this leg's imbalance.
+    var base = loads().wgt;
     S.m = [];
-    for (i = 0; i < NC; i++) S.m.push(clamp(m0 * (1 + c * XC[i] / 0.875 + (rnd() - 0.5) * L.imb * 0.4), 0.3, 0.995));
+    for (i = 0; i < NC; i++) S.m.push(clamp(base[i] / (LC * 1.0726) * (1 + c * XC[i] / 0.875 + sag * (XC[i] * XC[i] / 0.38 - 1) + (rnd() - 0.5) * L.imb * 0.4), 0.3, 0.995));
     // Rebalance total lift so the ship is just a little light at the start.
     var sum = 0; for (i = 0; i < NC; i++) sum += S.m[i] * LC * 1.0726;
     var k = (w * 1.004) / sum; for (i = 0; i < NC; i++) S.m[i] = clamp(S.m[i] * k, 0.3, 0.995);
@@ -148,8 +150,8 @@
   function loads() {
     var lift = [], wgt = [], i;
     for (i = 0; i < NC; i++) { lift.push(cellLift(S.m[i], S.alt, S.dT)); wgt.push(W_HULL / NC); }
-    wgt[3] += S.payload * 0.5; wgt[4] += S.payload * 0.5;
-    wgt[3] += S.fuel * 0.5; wgt[4] += S.fuel * 0.5;
+    var k;
+    for (k = 2; k <= 5; k++) { wgt[k] += S.payload * 0.25; wgt[k] += S.fuel * 0.25; }
     wgt[0] += S.wA; wgt[NC - 1] += S.wF;
     return { lift: lift, wgt: wgt };
   }
@@ -305,7 +307,7 @@
     var inZone = Math.abs(S.x - L.len) <= MAST_ZONE;
     var hdgOk = Math.abs(S.psi - S.wFrom) <= 10;
     var altOk = Math.abs(S.alt - MAST_H) <= 40;
-    var ok = inZone && hdgOk && altOk && Math.abs(S.vs) <= 4 && Math.abs(S.pitch) <= 4 && Math.abs(S.gs) <= 8;
+    var ok = inZone && hdgOk && altOk && Math.abs(S.vs) <= 4 && Math.abs(S.pitch) <= 5 && Math.abs(S.gs) <= 8;
     S.inZone = inZone;
     if (ok) S.dock += dt / 2; else S.dock = Math.max(0, S.dock - dt / 1.5);
 
@@ -332,6 +334,12 @@
     if (S.x < -2) { failLeg('Blown back past the departure mast.'); return; }
     if (S.time > S.tLimit) failLeg('Out of time. The weather closed in.');
   }
+
+  // Handle for the test harness: lets a script fly the real simulation step by step.
+  window.ZeppelinSim = {
+    S: S, keys: keys, step: step, initLeg: initLeg, computeLoads: computeLoads, loads: loads,
+    LEGS: LEGS, TANK_CAP: TANK_CAP, FUEL0: FUEL0, MAST_H: MAST_H, MAST_ZONE: MAST_ZONE, M_MAX_V: M_MAX_V
+  };
 
   /* ------------------------------------------------------------------ *
    *  Rendering
