@@ -24,7 +24,8 @@
   let frameAccumulator = 0;
   const FIXED_STEP = 1 / 60;
   const MAX_FRAME_DELTA = 0.1;
-  const MAX_SUBSTEPS = 6;
+  const MAX_SUBSTEPS = 12;
+  let gameSpeedMultiplier = 1;
   let isPlaying = false;
   let score = 0;
   let ballsLeft = 3;
@@ -326,6 +327,30 @@
     if (isPlaying) animationId = requestAnimationFrame(gameLoop);
   }
 
+  function getGameSpeedMultiplier() {
+    const sdk = window.ArcadeVerse;
+    if (sdk && typeof sdk.getGameSpeed === 'function') {
+      const speed = Number(sdk.getGameSpeed());
+      if (Number.isFinite(speed) && speed > 0) {
+        return Math.max(0.25, Math.min(2, speed));
+      }
+    }
+    return gameSpeedMultiplier;
+  }
+
+  function handleGameSpeedMessage(event) {
+    const message = event.data;
+    if (!message || typeof message !== 'object') return;
+    if (message.type !== 'AV_SET_GAME_SPEED' && message.type !== 'ARCADEVERSE_SET_SPEED') return;
+
+    const speed = Number(message.speed ?? message.value ?? message.multiplier);
+    if (Number.isFinite(speed) && speed > 0) {
+      gameSpeedMultiplier = Math.max(0.25, Math.min(2, speed));
+      frameAccumulator = 0;
+      lastFrameTime = null;
+    }
+  }
+
   function gameLoop(timestamp) {
     animationId = null;
     if (!isPlaying) return;
@@ -333,7 +358,7 @@
     if (lastFrameTime === null) lastFrameTime = timestamp;
     const elapsed = Math.max(0, Math.min((timestamp - lastFrameTime) / 1000, MAX_FRAME_DELTA));
     lastFrameTime = timestamp;
-    frameAccumulator += elapsed;
+    frameAccumulator += elapsed * getGameSpeedMultiplier();
 
     let steps = 0;
     while (frameAccumulator >= FIXED_STEP && steps < MAX_SUBSTEPS && isPlaying) {
@@ -369,6 +394,7 @@
     lastFrameTime = null;
     frameAccumulator = 0;
   });
+  window.addEventListener('message', handleGameSpeedMessage);
 
   initInputs();
 })();
