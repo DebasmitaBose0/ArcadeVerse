@@ -4744,5 +4744,425 @@
     "title": "[Enhancement/Catalog]: Filter-Aware \"Random Match\" Picker Respecting Active Category & Tags",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2866",
     "published_at": "2026-12-08T16:48:30.937Z"
+  },
+  {
+    "number": 2963,
+    "title": "[New Game]: 'Autogyro Mail' — Pre-Rotator Rotor Spin & Rooftop Mail-Drop Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2963",
+    "published_at": "2026-12-09T12:56:43.436Z"
+  },
+  {
+    "number": 2964,
+    "title": "[New Game]: 'Bellows Carillon' — Pneumatic Windchest Pressure & Bell-Tower Rhythm Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2964",
+    "published_at": "2026-12-09T12:56:49.044Z"
+  },
+  {
+    "number": 2965,
+    "title": "[New Game]: 'Buon Fresco' — Wet Lime-Plaster Giornata Window & Mineral Pigment Craft",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2965",
+    "published_at": "2026-12-09T12:56:54.564Z"
+  },
+  {
+    "number": 2966,
+    "title": "[New Game]: 'Tilting Express' — Active Pendular Railcar Cant-Angle & Switchback Speed Sim",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2966",
+    "published_at": "2026-12-09T12:57:00.152Z"
+  },
+  {
+    "number": 2967,
+    "title": "[New Game]: 'Core Sampler' — Diamond-Bit Mud Circulation & Strata Torque Logging Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2967",
+    "published_at": "2026-12-09T12:57:05.657Z"
+  },
+  {
+    "number": 2968,
+    "title": "[New Game]: 'Channel Buoy' — Ice-Shifted Spar Relocation & Swell Crane Bridle Sim",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2968",
+    "published_at": "2026-12-09T12:57:11.174Z"
+  },
+  {
+    "number": 2969,
+    "title": "[New Game]: 'Pneumatic Caisson' — Compressed-Air Lock Excavation & Bridge-Pier Plumb Sim",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2969",
+    "published_at": "2026-12-09T12:57:16.789Z"
+  },
+  {
+    "number": 2970,
+    "title": "[New Game]: 'Capstan Warp' — Steam-Tug Bollard Friction Wraps & Tide-Slack Berth Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2970",
+    "published_at": "2026-12-09T12:57:22.558Z"
+  },
+  {
+    "number": 2971,
+    "title": "[New Game]: 'Cream Separator' — High-RPM Bowl Balance, Disc-Stack Flow & Density Skim Sim",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2971",
+    "published_at": "2026-12-09T12:57:28.129Z"
+  },
+  {
+    "number": 2972,
+    "title": "[New Game]: 'Solar Saltworks' — Coastal Concentrator-Pond Brine Salinity & Fractional Halite Sim",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2972",
+    "published_at": "2026-12-09T12:57:33.750Z"
+  },
+  {
+    "number": 2973,
+    "title": "[New Game]: 'Muon Chamber' — Vapor Cloud Track Condensation & Magnetic Deflection Classifier",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2973",
+    "published_at": "2026-12-09T13:07:20.181Z"
+  },
+  {
+    "number": 2974,
+    "title": "[New Game]: 'Apiary Frame' — Smoker Puff Timing, Hive-Gate Patrol & Capped Comb Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2974",
+    "published_at": "2026-12-09T13:07:25.748Z"
+  },
+  {
+    "number": 2975,
+    "title": "[New Game]: 'Cooperage Hoop' — Steam-Bent Oak Stave Croze Seating & Barrel Hooping Craft",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2975",
+    "published_at": "2026-12-09T13:07:31.511Z"
+  },
+  {
+    "number": 2976,
+    "title": "[New Game]: 'Cyanotype Press' — Ferric UV Exposure Timing & Negative Contact-Print Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2976",
+    "published_at": "2026-12-09T13:07:37.232Z"
+  },
+  {
+    "number": 2977,
+    "title": "[New Game]: 'Derrick Rig' — Lattice-Boom Luffing, Counterweight Radius & Blind-Signal Lift",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2977",
+    "published_at": "2026-12-09T13:07:43.028Z"
+  },
+  {
+    "number": 2978,
+    "title": "[New Game]: 'Drydock Blocks' — Keel-Bilge Crib Placement & Caisson Flood-Trim Stability Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2978",
+    "published_at": "2026-12-09T13:22:21.427Z"
+  },
+  {
+    "number": 2979,
+    "title": "[New Game]: 'Rotor Relay' — Stepped Notch-Wheel Permutation & Stecker Dispatch Cipher",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2979",
+    "published_at": "2026-12-09T13:22:27.265Z"
+  },
+  {
+    "number": 2980,
+    "title": "[New Game]: 'Clockwork Beacon' — Mercury-Float Weight Drive & Lighthouse Flash-Code Timing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2980",
+    "published_at": "2026-12-09T13:22:32.900Z"
+  },
+  {
+    "number": 2981,
+    "title": "[New Game]: 'Spreader Twist' — Ship-to-Shore Anti-Sway Trolley & Container Twistlock Loading",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2981",
+    "published_at": "2026-12-09T13:22:38.775Z"
+  },
+  {
+    "number": 2982,
+    "title": "[New Game]: 'Lehr Anneal' — Glory-Hole Molten Gather & Polariscope Stress-Relief Cooling",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2982",
+    "published_at": "2026-12-09T13:22:44.449Z"
+  },
+  {
+    "number": 2983,
+    "title": "[New Game]: 'Grain Auger' — Silo Aeration Moisture Front & Conveyor Chute Flow Control",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2983",
+    "published_at": "2026-12-09T13:22:50.238Z"
+  },
+  {
+    "number": 2984,
+    "title": "[New Game]: 'Double-Action Harp' — Seven-Pedal Flat/Natural/Sharp Notch Shifting & Sight-Read Rhythm",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2984",
+    "published_at": "2026-12-09T13:22:55.931Z"
+  },
+  {
+    "number": 2985,
+    "title": "[New Game]: 'Jacquard Cards' — Punched Pasteboard Needle Matrix & Shuttle Brocade Weaving",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2985",
+    "published_at": "2026-12-09T13:23:01.553Z"
+  },
+  {
+    "number": 2986,
+    "title": "[New Game]: 'Kelp Harvester' — Cold-Current Canopy Cut Depth & Surge-Drift Boat Arcade",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2986",
+    "published_at": "2026-12-09T13:23:07.105Z"
+  },
+  {
+    "number": 2987,
+    "title": "[New Game]: 'Karst Siphon' — Phreatic Cave Water-Table Tracing & Fluorescent Dye-Pulse Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2987",
+    "published_at": "2026-12-09T13:23:12.874Z"
+  },
+  {
+    "number": 2989,
+    "title": "[Feature/Audio]: Dolby-B/C Sliding-Band Pre-Emphasis & Tape Hiss Compander DSP Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2989",
+    "published_at": "2026-12-09T13:25:05.042Z"
+  },
+  {
+    "number": 2990,
+    "title": "[Feature/Audio]: Dual-Rotor Leslie Horn & Drum Acoustic Doppler/AM Cabinet Modulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2990",
+    "published_at": "2026-12-09T13:25:10.803Z"
+  },
+  {
+    "number": 2991,
+    "title": "[Feature/Audio]: Dispersive Helical Spring-Reverb Tank & Allpass Chirp Dispersion Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2991",
+    "published_at": "2026-12-09T13:25:16.421Z"
+  },
+  {
+    "number": 2993,
+    "title": "[Feature/Audio]: Bucket-Brigade Device (BBD) MN3007 Clock-Rate Delay & Dual-Phase Chorus Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2993",
+    "published_at": "2026-12-09T13:25:22.134Z"
+  },
+  {
+    "number": 2994,
+    "title": "[Feature/Audio]: Conical-Bore Double-Reed Oboe/Bassoon Kelly-Lochbaum Waveguide Synth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2994",
+    "published_at": "2026-12-09T13:25:27.688Z"
+  },
+  {
+    "number": 2995,
+    "title": "[Feature/Audio]: Coupled-Mode Lamellophone Kalimba/Mbira Non-Harmonic Tine & Gourd Synth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2995",
+    "published_at": "2026-12-09T13:25:33.227Z"
+  },
+  {
+    "number": 2996,
+    "title": "[Feature/Graphics]: Separable Screen-Space Subsurface Scattering (SSSS) Spectral Diffusion Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2996",
+    "published_at": "2026-12-09T13:25:38.925Z"
+  },
+  {
+    "number": 2997,
+    "title": "[Feature/Graphics]: P2 Kite-Dart & P3 Rhomb Penrose Aperiodic Subdivision & Ammann-Bar Tiling Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2997",
+    "published_at": "2026-12-09T13:25:44.631Z"
+  },
+  {
+    "number": 2998,
+    "title": "[Feature/Graphics]: Mean-Value Coordinates (MVC) 2D Harmonic Cage Mesh-Deformation Warper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2998",
+    "published_at": "2026-12-09T13:25:50.278Z"
+  },
+  {
+    "number": 2999,
+    "title": "[Feature/Graphics]: Steep Parallax-Occlusion & Relief Self-Shadow Heightmap Ray-Stepper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/2999",
+    "published_at": "2026-12-09T13:25:55.831Z"
+  },
+  {
+    "number": 3001,
+    "title": "[Feature/Graphics]: Planckian Blackbody Radiator & Filmic ACES / AgX Display Tone-Mapping Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3001",
+    "published_at": "2026-12-09T13:27:19.126Z"
+  },
+  {
+    "number": 3002,
+    "title": "[Feature/Graphics]: Linearly Transformed Cosines (LTC) Analytic Polygonal Area-Light BRDF Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3002",
+    "published_at": "2026-12-09T13:27:24.736Z"
+  },
+  {
+    "number": 3003,
+    "title": "[Feature/Physics]: Kapitza Inverted Pendulum High-Frequency Vertical Drive Stabilization Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3003",
+    "published_at": "2026-12-09T13:27:30.348Z"
+  },
+  {
+    "number": 3004,
+    "title": "[Feature/Physics]: 2D Cahn-Hilliard Fourth-Order Spinodal Decomposition & Alloy Coarsening Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3004",
+    "published_at": "2026-12-09T13:27:36.084Z"
+  },
+  {
+    "number": 3005,
+    "title": "[Feature/Physics]: 2D Material Point Method (MPM) Elastoplastic Snow & Mud Continuum Simulator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3005",
+    "published_at": "2026-12-09T13:27:41.821Z"
+  },
+  {
+    "number": 3007,
+    "title": "[Feature/Physics]: 2D Lagrangian Biot-Savart Vortex-Particle Aerofoil Wake & Circulation Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3007",
+    "published_at": "2026-12-09T13:27:47.509Z"
+  },
+  {
+    "number": 3008,
+    "title": "[Feature/Physics]: Relativistic Boris Charged-Particle Pusher in Magnetic Mirror Bottle & ExB Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3008",
+    "published_at": "2026-12-09T13:27:53.097Z"
+  },
+  {
+    "number": 3009,
+    "title": "[Feature/Physics]: Calculus of Variations Brachistochrone Cycloid, Tautochrone & Fermat Race Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3009",
+    "published_at": "2026-12-09T13:27:58.766Z"
+  },
+  {
+    "number": 3010,
+    "title": "[Feature/Algorithms]: Adaptive Arithmetic Range Coder & Asymmetric Numeral Systems (rANS) Entropy Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3010",
+    "published_at": "2026-12-09T13:28:04.468Z"
+  },
+  {
+    "number": 3011,
+    "title": "[Feature/Algorithms]: Miller-Rabin Witness Trace & Pollard's Rho Brent Cycle Integer Factorizer Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3011",
+    "published_at": "2026-12-09T13:28:10.060Z"
+  },
+  {
+    "number": 3014,
+    "title": "[Feature/Algorithms]: Fortune's O(N log N) Sweep-Line Parabolic Beachline & Circle-Event Voronoi Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3014",
+    "published_at": "2026-12-09T13:29:31.277Z"
+  },
+  {
+    "number": 3015,
+    "title": "[Feature/Algorithms]: Hidden Markov Model (HMM) Viterbi Path & Forward-Backward Baum-Welch Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3015",
+    "published_at": "2026-12-09T13:29:36.844Z"
+  },
+  {
+    "number": 3016,
+    "title": "[Feature/Algorithms]: Gale-Shapley Stable Marriage, Top Trading Cycles & Blocking-Pair Verifier Lab",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3016",
+    "published_at": "2026-12-09T13:29:42.630Z"
+  },
+  {
+    "number": 3017,
+    "title": "[Feature/Algorithms]: Untyped Lambda Calculus Normal-Order Beta-Reduction & De Bruijn Indexer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3017",
+    "published_at": "2026-12-09T13:29:48.196Z"
+  },
+  {
+    "number": 3018,
+    "title": "[Feature/Tools]: Pure-JS FLAC Audio STREAMINFO, Rice Residual Subframe & CRC-16 Frame Inspector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3018",
+    "published_at": "2026-12-09T13:29:53.818Z"
+  },
+  {
+    "number": 3019,
+    "title": "[Feature/Tools]: Pure-JS JPEG/APP1 EXIF & TIFF Endian Tag/IFD Directory Pointer Dissector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3019",
+    "published_at": "2026-12-09T13:29:59.388Z"
+  },
+  {
+    "number": 3020,
+    "title": "[Feature/Tools]: Pure-JS OpenType / TrueType SFNT Table Directory, cmap & glyf Contour Viewer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3020",
+    "published_at": "2026-12-09T13:30:04.979Z"
+  },
+  {
+    "number": 3021,
+    "title": "[Feature/Tools]: Pure-JS PCAP / PCAPNG Link-Layer Ethernet, IPv4 Checksum & TCP Flag Dissector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3021",
+    "published_at": "2026-12-09T13:30:10.885Z"
+  },
+  {
+    "number": 3022,
+    "title": "[Feature/Tools]: Pure-JS Git Loose Object Header, Tree Entry & Packfile OFS_DELTA Decoder",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3022",
+    "published_at": "2026-12-09T13:30:17.012Z"
+  },
+  {
+    "number": 3023,
+    "title": "[Feature/Tools]: Pure-JS GraphQL Query/Schema Lexer, Typed AST Explorer & Depth-Limit Auditor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3023",
+    "published_at": "2026-12-09T13:30:22.650Z"
+  },
+  {
+    "number": 3025,
+    "title": "[Enhancement/UI]: Scroll-Spy Active Section Underline & aria-current Navbar Tracker",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3025",
+    "published_at": "2026-12-09T13:33:36.097Z"
+  },
+  {
+    "number": 3026,
+    "title": "[Enhancement/UI]: Bounded Accessible Notification Toast Stacker with Pause-on-Hover",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3026",
+    "published_at": "2026-12-09T13:33:41.785Z"
+  },
+  {
+    "number": 3027,
+    "title": "[Enhancement/UI]: Contributor Leaderboard Filtered Roster CSV & JSON Snapshot Exporter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3027",
+    "published_at": "2026-12-09T13:33:47.535Z"
+  },
+  {
+    "number": 3028,
+    "title": "[Enhancement/UI]: Toggleable Freeform Corner-Drag Frame Resizer Inside Active Game Modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3028",
+    "published_at": "2026-12-09T13:33:53.202Z"
+  },
+  {
+    "number": 3029,
+    "title": "[Enhancement/UI]: Interactive Section Heading Anchor Permalink Copy Buttons on Docs Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3029",
+    "published_at": "2026-12-09T13:33:58.862Z"
+  },
+  {
+    "number": 3030,
+    "title": "[Enhancement/UX]: Catalog \"Resume Last Scroll Row\" Floating Pill After Modal Close or Reload",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3030",
+    "published_at": "2026-12-09T13:34:04.595Z"
+  },
+  {
+    "number": 3031,
+    "title": "[Enhancement/UX]: Structured Search Operators (`tag:`, `author:`, Quoted Phrase) Helper & Hint Pill",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3031",
+    "published_at": "2026-12-09T13:34:10.205Z"
+  },
+  {
+    "number": 3032,
+    "title": "[Enhancement/UX]: Mobile Portrait/Landscape Aspect Hint Banner Inside Active Game Modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3032",
+    "published_at": "2026-12-09T13:34:15.885Z"
+  },
+  {
+    "number": 3033,
+    "title": "[Enhancement/UX]: Instant Keyword Filter Input & Expand/Collapse-All Controls on FAQs Page",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3033",
+    "published_at": "2026-12-09T13:34:21.500Z"
+  },
+  {
+    "number": 3034,
+    "title": "[Enhancement/A11y]: Always-Underline Hyperlinks & High-Contrast Link Distinction Toggle (WCAG 1.4.1)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3034",
+    "published_at": "2026-12-09T13:34:27.215Z"
+  },
+  {
+    "number": 3036,
+    "title": "[Enhancement/A11y]: Adjustable Text, Letter & Word-Spacing Controls Compliance Suite (WCAG 1.4.12)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3036",
+    "published_at": "2026-12-09T13:36:59.922Z"
+  },
+  {
+    "number": 3037,
+    "title": "[Enhancement/A11y]: 44x44px Minimum Comfortable Touch & Motor Hit-Target Expander Toggle (WCAG 2.5.8)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3037",
+    "published_at": "2026-12-09T13:37:05.471Z"
+  },
+  {
+    "number": 3038,
+    "title": "[Enhancement/Catalog]: Multi-Select Category Union Filter Pill Mode (\"OR\" Multi-Genre Browsing)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3038",
+    "published_at": "2026-12-09T13:37:11.278Z"
+  },
+  {
+    "number": 3039,
+    "title": "[Enhancement/Catalog]: \"Similar Games You May Like\" Tag & Mechanics Similarity Recommender Strip",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3039",
+    "published_at": "2026-12-09T13:37:16.896Z"
+  },
+  {
+    "number": 3040,
+    "title": "[Enhancement/Catalog]: Per-Category Exploration Progress Pill (\"Played X / Y Games in Genre\")",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3040",
+    "published_at": "2026-12-09T13:37:22.523Z"
   }
 ]
