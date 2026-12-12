@@ -1,0 +1,10 @@
+{
+  "title": "Kelp Harvester",
+  "slug": "kelp-harvester",
+  "category": "arcade",
+  "description": "Steer a kelp-harvesting barge through coastal surge currents, set sickle cut depth, and harvest canopy without uprooting holdfasts.",
+  "controls": "A/D or Left/Right to steer barge; W/S for Cut Depth; Space to Harvest; R to Reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
