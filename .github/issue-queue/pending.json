@@ -1,45 +1,5 @@
 [
   {
-    "title": "[New Game]: 'Amber Fossil' — Resin Stratigraphy, UV Fluorescence & Inclusion Extraction Puzzle",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no paleontology extraction puzzle combining UV fluorescence scanning with delicate thermal micro-carving around prehistoric amber inclusions.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/amber-fossil_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Layered refractive resin depth view, UV lamp wavelength switch to reveal cracks, and steady stylus chisel heat control.\n   - 10+ Miocene & Cretaceous amber nodule specimens with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/amber-fossil_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Excavating along inclusion planes keeps brittle resin fractures below critical crack limits.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Blacksmith Tongs' — Incandescent Steel Tempering Color & Fuller Strike Arcade",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse lacks a blacksmithing timing arcade centered on blackbody glow-color forging windows and martensite oil quenching.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/blacksmith-tongs_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `action`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Thermal glow bar tracking cherry-red to straw-yellow forge heat, fuller hammer rhythm strikes, and quench bath splash cooling.\n   - 10+ medieval hinge, chisel & scrollwork forging orders with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/blacksmith-tongs_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Hammer strokes within active forging heat bands draw metal cleanly with minimal scale crack defects.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Flint Knapper' — Hertzian Cone Fracture Angle, Antler Billet & Pressure-Flaking Craft",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no lithic flint-knapping crafting puzzle modeling obsidian conchoidal fracture cones, striking platform beveling, and hammerstone impulse control.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/flint-knapper_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Conchoidal fracture cone propagation solver simulating strike vector, edge bevel angle, and detached flake thickness without snapping the biface core.\n   - 10+ Neolithic arrowhead, spear-point, and prismatic blade core puzzles with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/flint-knapper_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Accurate platform angle and controlled billet impulse detach target thinning flakes cleanly.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Torsion Skein' — Twisted Rope Energy Ballistics & Crosswind Siege Trajectory Sim",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse lacks a classical torsion-artillery ballistics game balancing twin sinew-skein twist equalization against gusty wind vectors.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/torsion-skein_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `action`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Asymmetric left/right skein twist tension meters causing lateral hook drift if unbalanced, coupled to elevation pin and aerodynamic projectile drop.\n   - 10+ coastal fort & cliffside beacon target ranges with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/torsion-skein_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Balancing twin skein turns eliminates lateral yaw while range scales accurately with twist torque.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
-    "title": "[New Game]: 'Basalt Columns' — Cooling Lava Contraction Fracture & Hexagonal Prism Tessellation",
-    "labels": [
-      "nsoc26",
-      "level3"
-    ],
-    "body": "## Problem\nArcadeVerse has no geological basalt cooling-crack puzzle where thermal contraction stress nodes evolve into polygonal stone columns.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/basalt-columns_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `puzzle`).\n2. **Gameplay & Mechanics (`game.js`):**\n   - Thermal cooling front grid generating 120-degree Y-junction cracks around heat-sink pins to form stable interlocking basalt tessellations.\n   - 10+ volcanic sill & sea-cliff hexagonal column stages with built-in **How to Play / Controls & Rules** modal.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/basalt-columns_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Placing cooling vents produces high-regularity hexagonal junctions within target thermal gradients.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
-  },
-  {
     "title": "[New Game]: 'Waggle Dance' — Solar-Compass Bee Figure-Eight Rhythm & Nectar Patch Signaler",
     "labels": [
       "nsoc26",
