@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grain Auger - Silo Aeration &amp; Flow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3v18"></path><path d="M8 7l8 4-8 4 8 4"></path>
+        </svg>
+        <h1>Grain Auger</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Silo</span><strong id="silo-val">1 / 10</strong></div>
+        <div class="stat"><span>Moisture</span><strong id="moist-val">18.0%</strong></div>
+        <div class="stat"><span>Bin Fill</span><strong id="fill-val">0%</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+        <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="viewport-card"><canvas id="silo-canvas" width="720" height="420" aria-label="Grain silo and auger"></canvas></section>
+      <aside class="controls-card">
+        <h2>Silo Control Panel</h2>
+        <div class="control-group"><label for="rpm-slider">Auger RPM: <span id="rpm-out">60</span>%</label><input id="rpm-slider" type="range" min="0" max="100" step="5" value="60"></div>
+        <div class="control-group"><label for="fan-slider">Aeration Fan: <span id="fan-out">50</span>%</label><input id="fan-slider" type="range" min="0" max="100" step="5" value="50"></div>
+        <button id="btn-chute" class="btn primary large" type="button">Transfer Dried Grain</button>
+        <div id="status-banner" class="status-banner">Run aeration fan to dry grain below 14.0% moisture, then transfer to fill bin.</div>
+        <button id="btn-next" class="btn secondary" type="button" disabled>Next Silo</button>
+      </aside>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="help-title">How to Play — Grain Auger</h2><button id="btn-close-help" class="btn secondary" type="button">Close</button></div>
+      <div class="modal-body"><p>Use the aeration fan to dry grain moisture below 14.0%, then run the screw auger to transfer dried grain into the storage bin.</p></div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
