@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bellows Carillon - Bell-Tower Rhythm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <h1>Bellows Carillon</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Chime</span><strong id="chime-val">1 / 10</strong></div>
+        <div class="stat"><span>Pressure</span><strong id="press-val">80%</strong></div>
+        <div class="stat"><span>Score</span><strong id="score-val">0</strong></div>
+        <div class="stat"><span>Combo</span><strong id="combo-val">x1</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+        <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="viewport-card">
+        <canvas id="bell-canvas" width="560" height="440" aria-label="Bellows Carillon 4-lane rhythm board"></canvas>
+        <div class="lane-btns">
+          <button class="btn primary lane-btn" data-lane="0" type="button">D</button>
+          <button class="btn primary lane-btn" data-lane="1" type="button">F</button>
+          <button class="btn primary lane-btn" data-lane="2" type="button">J</button>
+          <button class="btn primary lane-btn" data-lane="3" type="button">K</button>
+        </div>
+      </section>
+      <aside class="controls-card">
+        <h2>Windchest &amp; Batons</h2>
+        <button id="btn-pump" class="btn secondary large" type="button">Pump Bellows (Space)</button>
+        <div id="status-banner" class="status-banner">Keep windchest pressure above 25% so bronze bells ring clearly!</div>
+        <button id="btn-next" class="btn secondary" type="button" disabled>Next Composition</button>
+      </aside>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="help-title">How to Play — Bellows Carillon</h2><button id="btn-close-help" class="btn secondary" type="button">Close</button></div>
+      <div class="modal-body">
+        <p>Strike the 4 bronze bell lanes (<code>D</code>, <code>F</code>, <code>J</code>, <code>K</code>) when descending notes cross the golden strike line.</p>
+        <ul><li><strong>Pump Bellows (Space):</strong> Keeps windchest pressure above 25% for crisp bell partials.</li></ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
