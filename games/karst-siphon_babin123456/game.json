@@ -1,0 +1,10 @@
+{
+  "title": "Karst Siphon",
+  "slug": "karst-siphon",
+  "category": "puzzle",
+  "description": "Inject fluorescent dye pulses into limestone sinkholes and trace phreatic cave conduits to locate resurgent springs.",
+  "controls": "Select sinkhole injection point and click Release Dye Pulse; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
