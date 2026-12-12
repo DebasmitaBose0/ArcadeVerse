@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lehr Anneal - Glass Stress-Relief Sim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2c3 4 5 7 5 11a5 5 0 0 1-10 0c0-4 2-7 5-11z"></path>
+        </svg>
+        <h1>Lehr Anneal</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Batch</span><strong id="batch-val">1 / 12</strong></div>
+        <div class="stat"><span>Soak Temp</span><strong id="temp-val">510 C</strong></div>
+        <div class="stat"><span>Stress</span><strong id="stress-val">18%</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+        <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="viewport-card"><canvas id="lehr-canvas" width="720" height="420" aria-label="Polariscope stress view"></canvas></section>
+      <aside class="controls-card">
+        <h2>Annealing Lehr</h2>
+        <div class="control-group"><label for="temp-slider">Soak Zone Temp (C): <span id="temp-out">510</span></label><input id="temp-slider" type="range" min="420" max="600" step="10" value="510"></div>
+        <div class="control-group"><label for="belt-slider">Cooling Belt Speed: <span id="belt-out">50</span>%</label><input id="belt-slider" type="range" min="10" max="100" step="5" value="50"></div>
+        <button id="btn-anneal" class="btn primary large" type="button">Inspect Under Polariscope</button>
+        <div id="status-banner" class="status-banner">Keep internal polariscope stress below 25% to pass the batch.</div>
+        <button id="btn-next" class="btn secondary" type="button" disabled>Next Glass Batch</button>
+      </aside>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="help-title">How to Play — Lehr Anneal</h2><button id="btn-close-help" class="btn secondary" type="button">Close</button></div>
+      <div class="modal-body"><p>Tune the annealing soak temperature and belt cooling rate to minimize birefringent stress bands under the polariscope (< 25%).</p></div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
