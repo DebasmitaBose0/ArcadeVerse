@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drydock Blocks - Keel &amp; Bilge Stability</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 16l4-8h10l4 8H3z"></path><line x1="6" y1="20" x2="18" y2="20"></line>
+        </svg>
+        <h1>Drydock Blocks</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Vessel</span><strong id="vessel-val">1 / 12</strong></div>
+        <div class="stat"><span>Water</span><strong id="water-val">100%</strong></div>
+        <div class="stat"><span>Trim Error</span><strong id="trim-val">0%</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+        <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="viewport-card"><canvas id="dock-canvas" width="720" height="420" aria-label="Drydock hull and blocks"></canvas></section>
+      <aside class="controls-card">
+        <h2>Crib Block Bench</h2>
+        <div id="block-list" class="block-list"></div>
+        <button id="btn-pump" class="btn primary large" type="button">Pump Caisson Dry</button>
+        <div id="status-banner" class="status-banner">Match crib block heights to the hull keel profile before pumping dry.</div>
+        <button id="btn-next" class="btn secondary" type="button" disabled>Next Vessel</button>
+      </aside>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="help-title">How to Play — Drydock Blocks</h2><button id="btn-close-help" class="btn secondary" type="button">Close</button></div>
+      <div class="modal-body"><p>Click each crib slot to cycle its height (1–3) so it supports the hull's keel/bilge profile evenly, then pump the caisson dry.</p></div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
