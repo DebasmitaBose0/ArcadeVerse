@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Double-Action Harp - Pedal &amp; Pluck Rhythm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle>
+        </svg>
+        <h1>Double-Action Harp</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Etude</span><strong id="etude-val">1 / 10</strong></div>
+        <div class="stat"><span>Score</span><strong id="score-val">0</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+        <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="viewport-card">
+        <div class="target-bar">Target Note: <strong id="target-note">C#</strong></div>
+        <div id="strings" class="strings"></div>
+      </section>
+      <aside class="controls-card">
+        <h2>7-Pedal Notch Box</h2>
+        <div id="pedals" class="pedals"></div>
+        <div id="status-banner" class="status-banner">Set the pedal for the target note, then pluck its string!</div>
+        <button id="btn-next" class="btn secondary" type="button" disabled>Next Etude</button>
+      </aside>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="help-title">How to Play — Double-Action Harp</h2><button id="btn-close-help" class="btn secondary" type="button">Close</button></div>
+      <div class="modal-body"><p>Each of the 7 pedals (C–B) shifts its string between Flat (b), Natural, and Sharp (#). Match the target note and pluck the string!</p></div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
