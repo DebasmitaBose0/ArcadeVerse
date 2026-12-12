@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clockwork Beacon - Lighthouse Flash-Code Sim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="12 2 15 9 9 9"></polygon><rect x="9" y="9" width="6" height="12"></rect>
+          <line x1="2" y1="5" x2="6" y2="7"></line><line x1="22" y1="5" x2="18" y2="7"></line>
+        </svg>
+        <h1>Clockwork Beacon</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Watch</span><strong id="watch-val">1 / 10</strong></div>
+        <div class="stat"><span>Weight</span><strong id="weight-val">100%</strong></div>
+        <div class="stat"><span>Flash Period</span><strong id="period-val">6.0 s</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+        <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="viewport-card"><canvas id="beam-canvas" width="720" height="420" aria-label="Lighthouse beam rotation"></canvas></section>
+      <aside class="controls-card">
+        <h2>Lantern Room</h2>
+        <button id="btn-wind" class="btn secondary large" type="button">Wind Weight Drive</button>
+        <div class="control-group">
+          <label for="gov-slider">Governor Brake: <span id="gov-out">50</span>%</label>
+          <input id="gov-slider" type="range" min="10" max="90" step="5" value="50">
+        </div>
+        <button id="btn-verify" class="btn primary large" type="button">Lock Flash-Code Signal</button>
+        <div id="status-banner" class="status-banner">Match the target flash period while keeping the weight drive wound.</div>
+        <button id="btn-next" class="btn secondary" type="button" disabled>Next Watch</button>
+      </aside>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="help-title">How to Play — Clockwork Beacon</h2><button id="btn-close-help" class="btn secondary" type="button">Close</button></div>
+      <div class="modal-body"><p>Keep the mercury-float Fresnel lens rotating at the exact target flash period by winding the weight drive and tuning the governor brake.</p></div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
