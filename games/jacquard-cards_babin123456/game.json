@@ -1,0 +1,10 @@
+{
+  "title": "Jacquard Cards",
+  "slug": "jacquard-cards",
+  "category": "puzzle",
+  "description": "Punch pasteboard Jacquard loom cards to lift warp needles and weave matching brocade textile rows.",
+  "controls": "Click/Tap punch holes in the 6x4 card matrix; click Throw Shuttle; R to reset.",
+  "author": "Babin123456",
+  "github": "Babin123456",
+  "version": "1.0.0"
+}
