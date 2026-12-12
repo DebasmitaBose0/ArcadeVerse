@@ -5224,5 +5224,65 @@
     "title": "[Feature/VFX]: CRT Monitor Degauss Coil Toroidal Shimmer & Wobble Recovery FX",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3101",
     "published_at": "2026-12-12T15:20:01.192Z"
+  },
+  {
+    "number": 3102,
+    "title": "[Feature/VFX]: Frost Crystal Dendrite Boundary Freeze & Warm Thaw Edge Effect",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3102",
+    "published_at": "2026-12-12T15:31:21.180Z"
+  },
+  {
+    "number": 3103,
+    "title": "[Feature/VFX]: Thermal Paper-Burn Erosion Mask & Glowing Ember Ash Edge Transition",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3103",
+    "published_at": "2026-12-12T15:31:26.780Z"
+  },
+  {
+    "number": 3104,
+    "title": "[Enhancement/VFX]: Camera Iris Aperture & Staggered Diamond-Tile Reveal Engine",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3104",
+    "published_at": "2026-12-12T15:31:32.367Z"
+  },
+  {
+    "number": 3105,
+    "title": "[Enhancement/VFX]: Magnetic Pointer Repulsion Grid Wave & Ambient Dot Matrix FX",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3105",
+    "published_at": "2026-12-12T15:31:37.966Z"
+  },
+  {
+    "number": 3106,
+    "title": "[Feature/VFX]: Radial Shockwave Ring Lens & Quadratic Trauma Camera Shake FX",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3106",
+    "published_at": "2026-12-12T15:31:43.475Z"
+  },
+  {
+    "number": 3107,
+    "title": "[Enhancement/VFX]: Mechanical Split-Flap Solari Scoreboard Flip Counter Animator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3107",
+    "published_at": "2026-12-12T15:31:49.026Z"
+  },
+  {
+    "number": 3108,
+    "title": "[Enhancement/VFX]: Hologram Wire-Trace Materializer & Vertical Scan Beam Modal Reveal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3108",
+    "published_at": "2026-12-12T15:31:54.579Z"
+  },
+  {
+    "number": 3109,
+    "title": "[Enhancement/VFX]: Aerodynamic Flutter Confetti Cannon & Object-Pooled Trophy Burst",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3109",
+    "published_at": "2026-12-12T15:32:00.053Z"
+  },
+  {
+    "number": 3110,
+    "title": "[Feature/VFX]: Wet-Windshield Raindrop Streaks & Coalescing Glass Bead Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3110",
+    "published_at": "2026-12-12T15:32:05.539Z"
+  },
+  {
+    "number": 3111,
+    "title": "[Enhancement/VFX]: Parallax 3D Card Depth-Layer Separation & Specular Sheen Sweep",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3111",
+    "published_at": "2026-12-12T15:32:11.060Z"
   }
 ]
