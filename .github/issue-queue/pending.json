@@ -1,1 +1,242 @@
-[]
+[
+  {
+    "title": "[Feature/VFX]: Glass Shatter Voronoi Impact Fracture & Gravity Shard Overlay",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Glass Shatter Impact Fracture** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-glass-shatter.js` and `assets/css/vfx-glass-shatter.css` (260-360 LOC combined):\n   - Generate deterministic Voronoi/radial fracture polygons around an impact point `(x, y)`, compute per-shard impulse velocities, angular rotation speeds, and specular edge highlights rendered smoothly on a lightweight overlay canvas.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-glass-shatter.js` (`node:test`) verifying polygon shard vertex winding, deterministic impact-point velocity distribution, bounded shard counts, and zero NaN physics steps.\n\n## Acceptance Criteria\n- [ ] Triggering shatter breaks target game cards/overlays from the click point into tumbling specular shards that clear smoothly.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-glass-shatter.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/VFX]: Silk Page Curl & Spring-Mesh Cloth Peel Navigation Transition",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Silk Page Curl & Cloth Peel Transition** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-silk-page-curl.js` and `assets/css/vfx-silk-page-curl.css` (260-360 LOC combined):\n   - Model a pointer-draggable or triggered conic page-peel cylinder fold + damped spring-mesh silk drape wave with back-face shading shadow and curl-radius clamping.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-silk-page-curl.js` (`node:test`) verifying fold-axis projection math, clamped curl radius bounds, spring-wave convergence stability, and normalized peel progress [0, 1].\n\n## Acceptance Criteria\n- [ ] Dragging or triggering Silk Page smoothly peels views back like glossy weighted silk with soft underside shading.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-silk-page-curl.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/VFX]: Flashlight Mode Interactive Spotlight Cone & Penumbra Veil Overlay",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Flashlight Mode Spotlight Veil** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-flashlight-mode.js` and `assets/css/vfx-flashlight-mode.css` (160-240 LOC combined):\n   - Provide an opt-in dark-room ambient overlay with CSS/Canvas radial + directional cone spotlight following mouse, touch drag, and keyboard focus (`aria-activedescendant`/focused card tracking), with adjustable beam radius and warm/cool tint.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-flashlight-mode.js` (`node:test`) verifying pointer/focus coordinate clamping, beam radius bounds, persistence toggle state in `localStorage`, and clean overlay teardown.\n\n## Acceptance Criteria\n- [ ] Enabling Flashlight Mode illuminates hovered and keyboard-focused game cards with a crisp movable spotlight cone.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-flashlight-mode.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/VFX]: Pour Scroll Viscous Liquid Meniscus & Ink-Cascade Reveal Engine",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Pour Scroll Viscous Liquid Cascade** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-pour-scroll.js` and `assets/css/vfx-pour-scroll.css` (260-360 LOC combined):\n   - Couple scroll velocity delta (`dy/dt`) to a multi-harmonic spring wave and viscous Bezier meniscus drip edge pouring smoothly across newly entering cards/sections before settling flat.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-pour-scroll.js` (`node:test`) verifying scroll velocity clamping, multi-node meniscus wave conservation, settling equilibrium tolerance, and non-blocking IntersectionObserver fallback.\n\n## Acceptance Criteria\n- [ ] Scrolling down the catalog pours a fluid liquid curtain wave across incoming sections proportional to scroll momentum.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-pour-scroll.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/VFX]: Liquid Glass Snell Refraction Lens, Specular Rim & Pill-Morph UI Shader",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Liquid Glass Refractive Lens & Pill-Morph** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-liquid-glass.js` and `assets/css/vfx-liquid-glass.css` (260-360 LOC combined):\n   - Implement an optical spherical/pill SDF surface-normal calculator computing refracted UV sample offsets, chromatic edge dispersion rim glow, and spring-damped hover/press squash transitions.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-liquid-glass.js` (`node:test`) verifying SDF gradient normal unit-length bounds, Snell offset clamping inside bounds, and spring squash-parameter stability.\n\n## Acceptance Criteria\n- [ ] Floating Liquid Glass pills and reticles visibly refract background hues along curved edges with silky spring response.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-liquid-glass.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/VFX]: Chromatic RGB Channel Split & Scanline Tear Transition Burst",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Chromatic RGB Split & Scanline Tear** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-chromatic-split.js` and `assets/css/vfx-chromatic-split.css` (260-360 LOC combined):\n   - Animate decaying R/G/B horizontal channel offsets paired with pseudo-random horizontal scanline slice tears triggered on modal transitions, collisions, or score combos.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-chromatic-split.js` (`node:test`) verifying envelope decay curves, deterministic PRNG slice generation, and maximum displacement clamping.\n\n## Acceptance Criteria\n- [ ] Triggering the pulse splits bright edges into vibrant red/cyan RGB fringes and crisp scanline slices that snap back cleanly.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-chromatic-split.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/VFX]: Kinetic Origami Crease-Fold & Multi-Panel Card Unfold Sequencer",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Kinetic Origami Crease-Fold** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-origami-fold.js` and `assets/css/vfx-origami-fold.css` (260-360 LOC combined):\n   - Decompose card/drawer panels into phased 3D `rotateX`/`rotateY` dihedral crease folds with dynamic directional shading (`cos(theta)` luminance) and staggered fold keyframes.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-origami-fold.js` (`node:test`) verifying normalized fold-angle phase sequencing across N panels, backface luminance calculation, and exact inverse unfold order.\n\n## Acceptance Criteria\n- [ ] Opening or flipping panels unfolds clean hinged geometric paper creases with realistic fold shadows.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-origami-fold.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/VFX]: Sumi-e Ink-Wash Wet Paper Capillary Bleed & Mask Reveal Studio",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Sumi-e Ink-Wash Capillary Reveal** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-ink-wash-reveal.js` and `assets/css/vfx-ink-wash-reveal.css` (260-360 LOC combined):\n   - Simulate heterogeneous paper-fiber diffusion spreading feathered organic charcoal ink fronts via seeded anisotropy weights to reveal game banners or transition screens.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-ink-wash-reveal.js` (`node:test`) verifying mass conservation across wet-front propagation, anisotropy fiber weight normalization, and zero NaN density values.\n\n## Acceptance Criteria\n- [ ] Reveals bloom naturally from brush seed points into crisp feathered ink-wash contours across paper grain.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-ink-wash-reveal.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/VFX]: Elastic Jelly Area-Preserving Squash-and-Stretch Card Impulse",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Elastic Jelly Squash-and-Stretch** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-elastic-jelly.js` and `assets/css/vfx-elastic-jelly.css` (160-240 LOC combined):\n   - Drive interactive buttons and cards with an underdamped harmonic oscillator maintaining volume-preserving scale `(scaleX * scaleY = 1)` on press, release, and rapid drag.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-elastic-jelly.js` (`node:test`) verifying area-conservation invariant `(sx * sy)` within floating-point tolerance, overshoot damping decay, and snap-to-rest threshold.\n\n## Acceptance Criteria\n- [ ] Pressing and releasing cards produces tactile springy squash-and-stretch bounce without shifting neighbor grid layout.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-elastic-jelly.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/VFX]: CRT Monitor Degauss Coil Toroidal Shimmer & Wobble Recovery FX",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **CRT Degauss Coil Shimmer** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-crt-degauss-coil.js` and `assets/css/vfx-crt-degauss-coil.css` (260-360 LOC combined):\n   - Trigger an authentic vintage arcade cabinet degauss event modeling damped sine screen wobble, radial phosphor purity hue shift rings, and transient exponential settling.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-crt-degauss-coil.js` (`node:test`) verifying damped oscillation envelope decay, hue-rotation angle wrap bounds, and re-trigger cooldown safety.\n\n## Acceptance Criteria\n- [ ] Clicking the Degauss button emits a nostalgic phosphor color ripple and damped CRT geometry snap-back.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-crt-degauss-coil.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/VFX]: Frost Crystal Dendrite Boundary Freeze & Warm Thaw Edge Effect",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Frost Crystal Dendrite Boundary** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-frost-crystal.js` and `assets/css/vfx-frost-crystal.css` (260-360 LOC combined):\n   - Grow crystalline dendritic ice needles inward from viewport/modal borders during pause states using seeded branching vectors, reversing smoothly on resume/thaw.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-frost-crystal.js` (`node:test`) verifying deterministic dendrite tip growth bounds, viewport perimeter confinement, and clean thaw reverse progress.\n\n## Acceptance Criteria\n- [ ] Pausing or enabling Frost border creeps icy crystal ferns around screen edges that melt away smoothly on resume.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-frost-crystal.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/VFX]: Thermal Paper-Burn Erosion Mask & Glowing Ember Ash Edge Transition",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Paper-Burn & Glowing Ember Edge Wipe** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-ember-burn-wipe.js` and `assets/css/vfx-ember-burn-wipe.css` (260-360 LOC combined):\n   - Evaluate procedural noise-threshold burn front separating unburned layer, glowing orange-amber ember rim band, charred ash edge, and rising spark particles.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-ember-burn-wipe.js` (`node:test`) verifying burn progress threshold monotonicity `[0 -> 1]`, band-color lookup ranges, and bounded ember particle pool count.\n\n## Acceptance Criteria\n- [ ] Transitions burn cleanly across an organic jagged noise edge ringed by warm embers and floating ash.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-ember-burn-wipe.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/VFX]: Camera Iris Aperture & Staggered Diamond-Tile Reveal Engine",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Camera Iris & Diamond Shutter Wipe** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-iris-shutter-wipe.js` and `assets/css/vfx-iris-shutter-wipe.css` (160-240 LOC combined):\n   - Provide clean SVG/Canvas polygonal iris blade close/open sweeps and staggered diagonal diamond matrix wipes for game-launch modal entries.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-iris-shutter-wipe.js` (`node:test`) verifying iris blade polygon vertex geometry across `n` blades (`n >= 5`) and diagonal tile stagger delay scheduling.\n\n## Acceptance Criteria\n- [ ] Launching a game smoothly iris-wipes or cascades crisp diagonal shutter tiles into the play stage.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-iris-shutter-wipe.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/VFX]: Magnetic Pointer Repulsion Grid Wave & Ambient Dot Matrix FX",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Magnetic Pointer Grid Wave** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-magnetic-grid-wave.js` and `assets/css/vfx-magnetic-grid-wave.css` (160-240 LOC combined):\n   - Animate a lightweight background canvas lattice of arcade dots/crosshairs displaced radially by inverse-distance pointer repulsion with smooth spring return.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-magnetic-grid-wave.js` (`node:test`) verifying radial distance falloff clamping, spring restoration convergence, and idle sleep pause when pointer is stationary.\n\n## Acceptance Criteria\n- [ ] Moving the pointer across the hero/background sends a smooth reactive ripple across the dot matrix that rests at zero CPU when idle.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-magnetic-grid-wave.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/VFX]: Radial Shockwave Ring Lens & Quadratic Trauma Camera Shake FX",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Shockwave Ring & Trauma Shake** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-shockwave-trauma.js` and `assets/css/vfx-shockwave-trauma.css` (260-360 LOC combined):\n   - Combine Perlin-smoothed rotational/translational camera trauma (`trauma^2`) with expanding dual-ring shockwave wavefronts callable by any arcade canvas or hub milestone.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-shockwave-trauma.js` (`node:test`) verifying quadratic trauma decay clamping `[0, 1]`, max shake amplitude bounds, and zero lingering non-zero transform after settle.\n\n## Acceptance Criteria\n- [ ] Triggering impact bursts emits expanding concentric shockwave rings alongside crisp bounded micro-shake.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-shockwave-trauma.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/VFX]: Mechanical Split-Flap Solari Scoreboard Flip Counter Animator",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Split-Flap Solari Counter** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-split-flap-board.js` and `assets/css/vfx-split-flap-board.css` (160-240 LOC combined):\n   - Animate numeric scoreboards, leaderboard ranks, and catalog game counts via hinged upper/lower split-flap character cards flipping through stepped target glyphs.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-split-flap-board.js` (`node:test`) verifying stepped character drum wrap indexing, exact final target convergence, and reduced-motion direct text update.\n\n## Acceptance Criteria\n- [ ] Updating counters flips crisp top/bottom split-flap digits smoothly into place with tactile arcade rhythm.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-split-flap-board.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/VFX]: Hologram Wire-Trace Materializer & Vertical Scan Beam Modal Reveal",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Hologram Scan Beam Materializer** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-hologram-materialize.js` and `assets/css/vfx-hologram-materialize.css` (160-240 LOC combined):\n   - Stage modal/panel entrances with a quick cyan wireframe scan sweep down the container height followed by stabilized crisp content reveal.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-hologram-materialize.js` (`node:test`) verifying scan-progress interpolation `[0, 1]`, focus-readiness non-blocking guarantee, and timer cleanup on rapid close.\n\n## Acceptance Criteria\n- [ ] Modals materialize swiftly beneath a glowing vertical scanline beam without delaying keyboard focus.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-hologram-materialize.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/VFX]: Aerodynamic Flutter Confetti Cannon & Object-Pooled Trophy Burst",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Aerodynamic Confetti Cannon** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-confetti-flutter.js` and `assets/css/vfx-confetti-flutter.css` (160-240 LOC combined):\n   - Simulate tumbling foil ribbons with pitch/roll flutter drag modulation, air resistance terminal velocity, and fixed 120-particle pre-allocated pool on badge/score milestones.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-confetti-flutter.js` (`node:test`) verifying fixed pool size reuse without heap growth, air-drag velocity damping, and automatic termination once all particles exit viewport.\n\n## Acceptance Criteria\n- [ ] Milestone triggers launch realistic fluttering confetti ribbons that drift off screen and auto-halt cleanly.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-confetti-flutter.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Feature/VFX]: Wet-Windshield Raindrop Streaks & Coalescing Glass Bead Overlay",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Raindrop Streak Glass Overlay** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-raindrop-windshield.js` and `assets/css/vfx-raindrop-windshield.css` (260-360 LOC combined):\n   - Simulate gravity-slipping static and trailing water droplets coalescing on collision and carving translucent refracted micro-trails down glass backdrops.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-raindrop-windshield.js` (`node:test`) verifying droplet mass coalescence volume sum, friction slip threshold gating, and capped droplet density bounds.\n\n## Acceptance Criteria\n- [ ] Toggling ambient rain beads and merges sparkling droplets smoothly down arcade glass surfaces.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-raindrop-windshield.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[Enhancement/VFX]: Parallax 3D Card Depth-Layer Separation & Specular Sheen Sweep",
+    "labels": [
+      "nsoc26",
+      "level2"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a reusable pure-Vanilla **Parallax Depth-Layer Tilt & Sheen** animation engine for expressive game-modal transitions, hub feedback, and reduced-motion-safe visual polish.\n\n## Architectural Scope & Requirements\n1. Create `assets/js/vfx-parallax-depth-tilt.js` and `assets/css/vfx-parallax-depth-tilt.css` (160-240 LOC combined):\n   - Compute bounded 3D `rotateX`/`rotateY` card tilt angles from relative cursor position, offsetting foreground badges (`translateZ`) and sweeping a diagonal glare sheen.\n   - Honor `prefers-reduced-motion: reduce` (plus clean opt-in/toggle state and teardown/cleanup API with zero leaked `requestAnimationFrame` loops).\n2. Pure Vanilla JS/Canvas/CSS3, zero external libraries, zero emojis. Do NOT edit `assets/js/games-registry.js`.\n3. Add unit test `scripts/test-vfx-parallax-depth-tilt.js` (`node:test`) verifying tilt angle clamping (`+/- 12deg`), pointer-exit zero reset smoothing, and touch-device graceful bypass.\n\n## Acceptance Criteria\n- [ ] Hovering cards gently lifts badges and sweeps a crisp light reflection across artwork with zero layout shift.\n- [ ] Respects `prefers-reduced-motion: reduce` cleanly without blocking interaction.\n- [ ] Unit test `scripts/test-vfx-parallax-depth-tilt.js` passes cleanly under `node`."
+  },
+  {
+    "title": "[New Game]: 'Shard Reflex' — Glass-Shatter Fracture & Slow-Mo Fragment Dodge",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks an action reflex game built around interactive Voronoi glass-shattering walls and bullet-time shard weaving.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/shard-reflex_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `action`).\n2. **Gameplay & Animation Mechanics (`game.js`):**\n   - Mouse/keyboard slicer cracks stressed glass panes along propagation lines into spinning rigid polygon shards while players slow time briefly to slip through gaps.\n   - 10+ escalating tempered-glass gauntlet chambers with built-in **How to Play / Controls & Rules** modal and a reduced-motion / toggleable FX comfort option.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/shard-reflex_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Glass panels fracture realistically at strike coordinates and shards maintain clean hitboxes.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Flashlight Crypt' — Beam-Cone Battery Search & Shadow-Stalker Puzzle",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no stealth light-cone game where flashlight beam width vs. intensity controls battery drain and freezes lurking shadows.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/flashlight-crypt_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `halloween`).\n2. **Gameplay & Animation Mechanics (`game.js`):**\n   - Cursor/keyboard spotlight raycasts soft shadows off pillars; narrowing the beam intensifies freeze power at steeper battery cost while scavenging spare cells.\n   - 10+ shadowed crypt labyrinth floors with built-in **How to Play / Controls & Rules** modal and a reduced-motion / toggleable FX comfort option.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/flashlight-crypt_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Shadows occlude accurately behind stone pillars and enemies react predictably inside the light cone.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Silk Weaver' — Flowing Cloth-Wave Wind Surfing & Thread-Jump Arcade",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a kinetic cloth-wave arcade game where flowing silk ribbons ripple horizontally to carry or launch an acrobatic runner.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/silk-weaver_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `arcade`).\n2. **Gameplay & Animation Mechanics (`game.js`):**\n   - 1D/2D spring-damped silk ribbon simulation responding to wind gusts and landing weight; riding rising wave crests boosts jump momentum between looms.\n   - 10+ aerial silk-breeze spire courses with built-in **How to Play / Controls & Rules** modal and a reduced-motion / toggleable FX comfort option.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/silk-weaver_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Silk waves deform dynamically under player landings and wind pulses launch smoothly at crests.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Pour Cascade' — Viscous Liquid Paint Pouring & Vessel-Fill Rhythm Sim",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a tactile fluid-pouring rhythm puzzle timing viscous paint/syrup streams across tilting chutes into color-matched vessels.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/pour-cascade_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `rhythm`).\n2. **Gameplay & Animation Mechanics (`game.js`):**\n   - Adjustable vessel tilt & gate-pour timing simulating honey-thick meniscus flow curves synced to beat cues without cross-spilling colors.\n   - 10+ multi-spout rhythmic pour sequences with built-in **How to Play / Controls & Rules** modal and a reduced-motion / toggleable FX comfort option.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/pour-cascade_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Liquid stream travel lag and vessel meniscus fill levels respond accurately to pour rhythm.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Lens Morph' — Liquid-Glass Droplet Merging & Optical Laser Focus Puzzle",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no optical refraction puzzle using deformable liquid-glass droplets that split, merge, and shift focal length to bend colored beams.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/lens-morph_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `puzzle`).\n2. **Gameplay & Animation Mechanics (`game.js`):**\n   - Merge small droplets into thicker converging liquid lenses or pinch them apart to redirect RGB rays cleanly through prisms onto crystal receivers.\n   - 10+ multi-beam optical refraction chambers with built-in **How to Play / Controls & Rules** modal and a reduced-motion / toggleable FX comfort option.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/lens-morph_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Ray refraction angles scale faithfully with droplet curvature radii and merge surface area.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Chroma Tear' — RGB Channel-Split Phase Shift & Scanline Dash Action",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks an arcade dash game turning chromatic RGB split glitches into a core polarity-switching traversal mechanic.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/chroma-tear_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `action`).\n2. **Gameplay & Animation Mechanics (`game.js`):**\n   - Pulse chromatic split (`Space`/`Shift`) to momentarily decouple Red and Cyan collision planes, phasing cleanly across solid laser barriers.\n   - 10+ glitch-corridor phase-dash stages with built-in **How to Play / Controls & Rules** modal and a reduced-motion / toggleable FX comfort option.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/chroma-tear_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Switching chromatic split offsets cleanly toggles red/cyan obstacle tangibility with zero hitbox ambiguity.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Origami Unfold' — Multi-Crease Geometric Fold Puzzle & Paper-Glider Flight",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no kinetic paper-folding spatial puzzle where ordered crease folds bridge chasms and sculpt paper gliders.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/origami-unfold_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `puzzle`).\n2. **Gameplay & Animation Mechanics (`game.js`):**\n   - Click fold lines in exact crease order to flatten polygons into silhouettes matching target bridge spans, then test lift balance in breeze lanes.\n   - 10+ progressive geometric crease & glider puzzles with built-in **How to Play / Controls & Rules** modal and a reduced-motion / toggleable FX comfort option.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/origami-unfold_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Ordered crease reflections cleanly transform vertex coordinates without self-overlap bugs.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Ember Trail' — Spreading Paper-Burn Front & Water-Ink Firebreak Strategy",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a canvas-burning firebreak defense strategy game pitting advancing glowing ember fronts against limited water-ink barriers.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/ember-trail_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `strategy`).\n2. **Gameplay & Animation Mechanics (`game.js`):**\n   - Cellular moisture/fuel parchment simulation; draw curved damp brush firebreaks ahead of wind-driven ember arcs to protect ancient sigils.\n   - 10+ gust-shifted parchment preservation maps with built-in **How to Play / Controls & Rules** modal and a reduced-motion / toggleable FX comfort option.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/ember-trail_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Damp ink strokes halt advancing burn fronts proportionally to water saturation and wind push.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Frost Pane' — Creeping Ice-Crystal Maze & Ember-Halo Thaw Puzzle",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse has no crystalline freeze-thaw puzzle balancing a warm ember orb melting creeping frost dendrites against finite thermal charge.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/frost-pane_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `puzzle`).\n2. **Gameplay & Animation Mechanics (`game.js`):**\n   - Move a glowing warm orb through advancing hexagonal frost growths; melting dense ice walls opens shortcuts while conserving ember temperature.\n   - 10+ sub-zero windowpane thaw mazes with built-in **How to Play / Controls & Rules** modal and a reduced-motion / toggleable FX comfort option.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/frost-pane_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Thermal halo radius melts adjacent frost cells cleanly while ambient cold regrows abandoned paths.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  },
+  {
+    "title": "[New Game]: 'Shockwave Bounce' — Radial Blast-Ring Impulse Chain & Harmonic Ricochet Arcade",
+    "labels": [
+      "nsoc26",
+      "level3"
+    ],
+    "body": "## Problem\nArcadeVerse lacks a kinetic chain-reaction arcade game where timed radial shockwave pulses steer and accelerate ricocheting orbs.\n\n## Architectural Scope & Requirements\n1. Create a standalone game strictly inside `games/shockwave-bounce_your-name/` containing **exclusively 4 files**: `index.html`, `style.css`, `game.js`, and `game.json` (category `arcade`).\n2. **Gameplay & Animation Mechanics (`game.js`):**\n   - Click/tap anywhere to emit an expanding circular impulse wave imparting inverse-distance radial velocity kicks to bouncing orbs toward harmonic bells.\n   - 10+ multi-orb geometric ricochet arenas with built-in **How to Play / Controls & Rules** modal and a reduced-motion / toggleable FX comfort option.\n3. Use SVG/Lucide icons only (**zero emojis**). Set all required `game.json` fields (`title`, `category`, `description`, `author`, `github`) and do NOT edit `assets/js/games-registry.js` or root HTML files.\n\n## Acceptance Criteria\n- [ ] Strictly 4 files inside `games/shockwave-bounce_your-name/` passing `node scripts/validate-games.js`.\n- [ ] Shockwave rings impart accurate radial impulse vectors along orb positions with crisp combo chaining.\n- [ ] Built-in How to Play modal and SVG-only UI with zero emojis."
+  }
+]
