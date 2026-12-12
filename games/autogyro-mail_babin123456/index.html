@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autogyro Mail - Short-Field Aviation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="12" y1="6" x2="12" y2="12"></line>
+          <path d="M5 14h14l-2 4H7l-2-4z"></path>
+        </svg>
+        <h1>Autogyro Mail</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>Route</span><strong id="route-val">1 / 12</strong></div>
+        <div class="stat"><span>Rotor RPM</span><strong id="rpm-val">0</strong></div>
+        <div class="stat"><span>Airspeed</span><strong id="spd-val">0 kt</strong></div>
+        <div class="stat"><span>Wind</span><strong id="wind-val">+4 kt</strong></div>
+        <div class="stat"><span>Score</span><strong id="score-val">0</strong></div>
+      </div>
+      <div class="actions">
+        <button id="btn-help" class="btn secondary" type="button">How to Play</button>
+        <button id="btn-reset" class="btn secondary" type="button">Reset</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <section class="viewport-card">
+        <canvas id="sky-canvas" width="760" height="440" aria-label="Autogyro flight viewport"></canvas>
+      </section>
+      <aside class="controls-card">
+        <h2>Cockpit Controls</h2>
+        <button id="btn-prerotate" class="btn secondary large" type="button">Engage Pre-Rotator (P)</button>
+        <div class="control-group">
+          <label for="throttle-slider">Pusher Throttle: <span id="thr-readout">0</span>%</label>
+          <input id="throttle-slider" type="range" min="0" max="100" step="5" value="0">
+        </div>
+        <div class="control-group">
+          <label for="pitch-slider">Rotor Pitch Trim: <span id="pitch-readout">0</span> deg</label>
+          <input id="pitch-slider" type="range" min="-15" max="15" step="1" value="0">
+        </div>
+        <button id="btn-drop" class="btn primary large" type="button">Drop Mail Parcel (Space)</button>
+        <div id="status-banner" class="status-banner">Spin up pre-rotator above 220 RPM, increase throttle, and drop mail on the target pad.</div>
+        <button id="btn-next" class="btn secondary" type="button" disabled>Next Mail Route</button>
+      </aside>
+    </main>
+  </div>
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="help-title">How to Play — Autogyro Mail</h2><button id="btn-close-help" class="btn secondary" type="button">Close</button></div>
+      <div class="modal-body">
+        <p>Fly a short-field autogyro across 12 rooftop and harbor mail routes.</p>
+        <ul>
+          <li><strong>Pre-Rotator (P):</strong> Spin the rotor above 220 RPM before rolling.</li>
+          <li><strong>Throttle (W/S) &amp; Pitch (A/D):</strong> Climb and cruise over the landing pad.</li>
+          <li><strong>Drop Parcel (Space):</strong> Release the mail sack while accounting for crosswind drift.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
