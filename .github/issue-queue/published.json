@@ -5164,5 +5164,65 @@
     "title": "[Enhancement/Catalog]: Per-Category Exploration Progress Pill (\"Played X / Y Games in Genre\")",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3040",
     "published_at": "2026-12-09T13:37:22.523Z"
+  },
+  {
+    "number": 3092,
+    "title": "[Feature/VFX]: Glass Shatter Voronoi Impact Fracture & Gravity Shard Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3092",
+    "published_at": "2026-12-12T15:19:11.455Z"
+  },
+  {
+    "number": 3093,
+    "title": "[Feature/VFX]: Silk Page Curl & Spring-Mesh Cloth Peel Navigation Transition",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3093",
+    "published_at": "2026-12-12T15:19:16.961Z"
+  },
+  {
+    "number": 3094,
+    "title": "[Enhancement/VFX]: Flashlight Mode Interactive Spotlight Cone & Penumbra Veil Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3094",
+    "published_at": "2026-12-12T15:19:22.441Z"
+  },
+  {
+    "number": 3095,
+    "title": "[Feature/VFX]: Pour Scroll Viscous Liquid Meniscus & Ink-Cascade Reveal Engine",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3095",
+    "published_at": "2026-12-12T15:19:28.068Z"
+  },
+  {
+    "number": 3096,
+    "title": "[Feature/VFX]: Liquid Glass Snell Refraction Lens, Specular Rim & Pill-Morph UI Shader",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3096",
+    "published_at": "2026-12-12T15:19:33.580Z"
+  },
+  {
+    "number": 3097,
+    "title": "[Feature/VFX]: Chromatic RGB Channel Split & Scanline Tear Transition Burst",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3097",
+    "published_at": "2026-12-12T15:19:39.111Z"
+  },
+  {
+    "number": 3098,
+    "title": "[Feature/VFX]: Kinetic Origami Crease-Fold & Multi-Panel Card Unfold Sequencer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3098",
+    "published_at": "2026-12-12T15:19:44.649Z"
+  },
+  {
+    "number": 3099,
+    "title": "[Feature/VFX]: Sumi-e Ink-Wash Wet Paper Capillary Bleed & Mask Reveal Studio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3099",
+    "published_at": "2026-12-12T15:19:50.138Z"
+  },
+  {
+    "number": 3100,
+    "title": "[Enhancement/VFX]: Elastic Jelly Area-Preserving Squash-and-Stretch Card Impulse",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3100",
+    "published_at": "2026-12-12T15:19:55.654Z"
+  },
+  {
+    "number": 3101,
+    "title": "[Feature/VFX]: CRT Monitor Degauss Coil Toroidal Shimmer & Wobble Recovery FX",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/3101",
+    "published_at": "2026-12-12T15:20:01.192Z"
   }
 ]
