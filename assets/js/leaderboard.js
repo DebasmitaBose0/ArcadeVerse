@@ -352,24 +352,100 @@ document.addEventListener("DOMContentLoaded", () => {
   const CACHE_KEY = "arcadeverse_contributors_cache_v2";
   const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
 
+  // Normalize a GitHub handle or profile URL into a plain username (#3632).
+  // Strips protocol, www, github.com, leading @, paths, query strings and trailing slashes.
+  function normalizeGithubHandle(raw) {
+    if (typeof raw !== "string") return "";
+    let handle = raw.trim();
+    if (!handle) return "";
+    handle = handle.replace(/^@+/, "");
+    handle = handle.replace(/^https?:\/\/(?:www\.)?github\.com\//i, "");
+    handle = handle.replace(/^(?:www\.)?github\.com\//i, "");
+    handle = handle.replace(/^@+/, "");
+    handle = handle.split(/[\/?#]/)[0];
+    return handle.trim();
+  }
+
+  // Merge duplicate contributor records without double-counting stats (#3632).
+  function mergeContributorRecords(existing, incoming) {
+    if (!existing) return incoming;
+    if (!incoming) return existing;
+
+    const mergedGames = Array.from(new Set([
+      ...(Array.isArray(existing.games) ? existing.games : []),
+      ...(Array.isArray(incoming.games) ? incoming.games : [])
+    ].filter(Boolean)));
+
+    const normalizeNameKey = (value) => (value || "").toLowerCase();
+    const isWeakName = (record) => {
+      const recordName = (record.name || "").trim();
+      return !recordName ||
+        recordName.toLowerCase() === (record.login || "").toLowerCase() ||
+        /^https?:\/\//i.test(recordName) ||
+        /github\.com\//i.test(recordName);
+    };
+
+    if (isWeakName(existing) && !isWeakName(incoming)) {
+      existing.name = incoming.name;
+    } else if (!existing.name && incoming.name) {
+      existing.name = incoming.name;
+    }
+
+    existing.role = existing.role || incoming.role;
+    existing.commits = Math.max(existing.commits || 0, incoming.commits || 0);
+    existing.gamesCount = Math.max(existing.gamesCount || 0, incoming.gamesCount || 0, mergedGames.length);
+    existing.mechanicsBonus = Math.max(existing.mechanicsBonus || 0, incoming.mechanicsBonus || 0);
+    existing.platformPRs = Math.max(existing.platformPRs || 0, incoming.platformPRs || 0);
+    existing.qualityPRs = Math.max(existing.qualityPRs || 0, incoming.qualityPRs || 0);
+    existing.bonusPts = Math.max(existing.bonusPts || 0, incoming.bonusPts || 0);
+    existing.games = mergedGames;
+
+    if (typeof existing.avatar_url !== "string" || !existing.avatar_url.trim() || /github\.com\/https?:\/\//i.test(existing.avatar_url)) {
+      existing.avatar_url = `https://github.com/${existing.login}.png`;
+    }
+
+    return existing;
+  }
+
+  // Deduplicate a contributor list by case-insensitive normalized GitHub handle (#3632).
+  function deduplicateContributors(list) {
+    const byHandle = new Map();
+    (Array.isArray(list) ? list : []).forEach(item => {
+      if (!item || typeof item !== "object") return;
+      const handle = normalizeGithubHandle(item.login || item.github);
+      if (!handle) return;
+      item.login = handle;
+      const key = handle.toLowerCase();
+      if (byHandle.has(key)) {
+        mergeContributorRecords(byHandle.get(key), item);
+      } else {
+        byHandle.set(key, item);
+      }
+    });
+    return Array.from(byHandle.values());
+  }
+
   // Strict Contributor JSON Schema Validation & Self-Healing Engine (#582)
   function validateAndHealContributor(raw) {
     if (!raw || typeof raw !== "object") return null;
 
-    // Required fields: login / github must be a non-empty string
-    const login = typeof raw.login === "string" && raw.login.trim()
+    // Required fields: login / github must normalize to a non-empty GitHub username
+    const rawLogin = typeof raw.login === "string" && raw.login.trim()
       ? raw.login.trim()
       : (typeof raw.github === "string" && raw.github.trim() ? raw.github.trim() : null);
+    const login = normalizeGithubHandle(rawLogin);
 
     if (!login) {
       console.warn("[LeaderboardSchema] Discarded invalid record missing login:", raw);
       return null;
     }
 
-    const name = typeof raw.name === "string" && raw.name.trim() ? raw.name.trim() : login;
+    const rawName = typeof raw.name === "string" ? raw.name.trim() : "";
+    const name = rawName && !/^https?:\/\//i.test(rawName) ? rawName : login;
     const role = typeof raw.role === "string" && raw.role.trim() ? raw.role.trim() : "Community Contributor";
-    const avatar = typeof raw.avatar_url === "string" && raw.avatar_url.trim()
-      ? raw.avatar_url.trim()
+    const rawAvatar = typeof raw.avatar_url === "string" ? raw.avatar_url.trim() : "";
+    const avatar = rawAvatar && !/github\.com\/https?:\/\//i.test(rawAvatar)
+      ? rawAvatar
       : `https://github.com/${login}.png`;
 
     const commits = Number.isFinite(Number(raw.commits)) && Number(raw.commits) >= 0 ? Math.floor(Number(raw.commits)) : 1;
@@ -403,9 +479,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof CONTRIBUTORS_REGISTRY === "undefined" || !Array.isArray(CONTRIBUTORS_REGISTRY)) return;
 
     contributorsData = CONTRIBUTORS_REGISTRY.map(regUser => {
+      const regHandle = normalizeGithubHandle(regUser && (regUser.github || regUser.login));
+      if (!regHandle) return null;
+      const regLower = regHandle.toLowerCase();
       let userGames = [];
       if (typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) {
-        userGames = GAMES_REGISTRY.filter(g => g && g.github && g.github.toLowerCase() === (regUser.github || "").toLowerCase());
+        userGames = GAMES_REGISTRY.filter(g => g && g.github && normalizeGithubHandle(g.github).toLowerCase() === regLower);
       }
       const registeredTitles = userGames.map(g => g.title);
       const fallbackTitles = (regUser.contributions || []).filter(c => c && c !== "Quality & Platform Contribution");
@@ -413,10 +492,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const gamesCount = gamesList.length > 0 ? gamesList.length : (regUser.gamesCount || 0);
 
       const candidate = {
-        login: regUser.github,
+        login: regHandle,
         name: regUser.name,
         role: regUser.role || "Community Contributor",
-        avatar_url: `https://github.com/${regUser.github}.png`,
+        avatar_url: `https://github.com/${regHandle}.png`,
         commits: regUser.commits || 1,
         gamesCount: gamesCount,
         mechanicsBonus: regUser.mechanicsBonus || 0,
@@ -431,8 +510,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // Also index any developers present in GAMES_REGISTRY who may not be in CONTRIBUTORS_REGISTRY
     if (typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) {
       GAMES_REGISTRY.forEach(game => {
-        if (!game || !game.github) return;
-        const ghLower = game.github.toLowerCase();
+        const gameHandle = normalizeGithubHandle(game && game.github);
+        if (!gameHandle) return;
+        const ghLower = gameHandle.toLowerCase();
         const existing = contributorsData.find(c => c.login && c.login.toLowerCase() === ghLower);
         if (existing) {
           if (!existing.games.includes(game.title)) {
@@ -441,10 +521,10 @@ document.addEventListener("DOMContentLoaded", () => {
           existing.gamesCount = Math.max(existing.games.length, existing.gamesCount || 0);
         } else {
           const candidate = validateAndHealContributor({
-            login: game.github,
-            name: game.author || game.github,
+            login: gameHandle,
+            name: game.author || gameHandle,
             role: game.role || "Arcade Developer",
-            avatar_url: `https://github.com/${game.github}.png`,
+            avatar_url: `https://github.com/${gameHandle}.png`,
             commits: 1,
             gamesCount: 1,
             mechanicsBonus: 0,
@@ -457,6 +537,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     }
+
+    contributorsData = deduplicateContributors(contributorsData);
   }
 
   // Universal In-App Arcade Point System:
@@ -504,7 +586,7 @@ document.addEventListener("DOMContentLoaded", () => {
   //    - Apprentice Contributor (1–24 Arcade Points)
   function getContributorBadges(user) {
     const badges = [];
-    const userHandle = (user.login || user.github || "").toLowerCase();
+    const userHandle = normalizeGithubHandle(user.login || user.github).toLowerCase();
     const isAdmin = userHandle === "debasmitabose0";
 
     // 1. Leadership Badge (Only for Project Lead)
@@ -1430,7 +1512,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateAdminSpotlight(adminUser) {
     if (!adminUser || !adminMetaInfo) return;
     if (typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) {
-      const userGames = GAMES_REGISTRY.filter(g => g.github && g.github.toLowerCase() === "debasmitabose0");
+      const userGames = GAMES_REGISTRY.filter(g => g && g.github && normalizeGithubHandle(g.github).toLowerCase() === "debasmitabose0");
       if (userGames.length > 0) {
         adminUser.gamesCount = userGames.length;
         adminUser.games = userGames.map(g => g.title);
@@ -1462,22 +1544,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Resolve display name synchronously without secondary API calls
   function resolveDisplayName(login) {
-    if (!login) return "Contributor";
-    const lower = login.toLowerCase();
+    const normalized = normalizeGithubHandle(login);
+    if (!normalized) return "Contributor";
+    const lower = normalized.toLowerCase();
 
     // Check CONTRIBUTORS_REGISTRY first
     if (typeof CONTRIBUTORS_REGISTRY !== "undefined" && Array.isArray(CONTRIBUTORS_REGISTRY)) {
-      const match = CONTRIBUTORS_REGISTRY.find(c => c.github && c.github.toLowerCase() === lower);
+      const match = CONTRIBUTORS_REGISTRY.find(c => c && c.github && normalizeGithubHandle(c.github).toLowerCase() === lower);
       if (match && match.name) return match.name;
     }
 
     // Check GAMES_REGISTRY
     if (typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) {
-      const match = GAMES_REGISTRY.find(g => g.github && g.github.toLowerCase() === lower);
+      const match = GAMES_REGISTRY.find(g => g && g.github && normalizeGithubHandle(g.github).toLowerCase() === lower);
       if (match && match.author) return match.author;
     }
 
-    return login;
+    return normalized;
   }
 
   // Live GitHub Contributions with LocalStorage TTL Cache & Zero Secondary Requests
@@ -1493,38 +1576,47 @@ document.addEventListener("DOMContentLoaded", () => {
           const isFresh = (Date.now() - cached.timestamp) < CACHE_TTL;
           if (isFresh && Array.isArray(cached.data) && cached.data.length > 0) {
             contributorsData = cached.data.map(user => {
-              const uLower = (user.login || "").toLowerCase();
+              if (!user || typeof user !== "object") return null;
+              const cachedHandle = normalizeGithubHandle(user.login || user.github);
+              if (!cachedHandle) return null;
+              const uLower = cachedHandle.toLowerCase();
               let regTitles = [];
               if (typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) {
-                regTitles = GAMES_REGISTRY.filter(g => g.github && g.github.toLowerCase() === uLower).map(g => g.title);
+                regTitles = GAMES_REGISTRY.filter(g => g && g.github && normalizeGithubHandle(g.github).toLowerCase() === uLower).map(g => g.title);
               }
               let contribFallback = [];
               if (typeof CONTRIBUTORS_REGISTRY !== "undefined" && Array.isArray(CONTRIBUTORS_REGISTRY)) {
-                const regContrib = CONTRIBUTORS_REGISTRY.find(c => c.github && c.github.toLowerCase() === uLower);
+                const regContrib = CONTRIBUTORS_REGISTRY.find(c => c && c.github && normalizeGithubHandle(c.github).toLowerCase() === uLower);
                 if (regContrib && Array.isArray(regContrib.contributions)) {
                   contribFallback = regContrib.contributions.filter(c => c && c !== "Quality & Platform Contribution");
                 }
               }
               const existingGames = Array.isArray(user.games) ? user.games : [];
               const combinedGames = Array.from(new Set([...regTitles, ...contribFallback, ...existingGames]));
-              user.games = combinedGames;
-              user.gamesCount = Math.max(regTitles.length, combinedGames.length, user.gamesCount || 0);
-              return user;
-            });
+              return validateAndHealContributor({
+                ...user,
+                login: cachedHandle,
+                games: combinedGames,
+                gamesCount: Math.max(regTitles.length, combinedGames.length, user.gamesCount || 0)
+              });
+            }).filter(Boolean);
             // Merge any missing registry contributors into cached list
             if (typeof CONTRIBUTORS_REGISTRY !== "undefined" && Array.isArray(CONTRIBUTORS_REGISTRY)) {
               CONTRIBUTORS_REGISTRY.forEach(reg => {
-                if (!contributorsData.some(c => c.login && c.login.toLowerCase() === reg.github.toLowerCase())) {
+                const regHandle = normalizeGithubHandle(reg && reg.github);
+                if (!regHandle) return;
+                const regLower = regHandle.toLowerCase();
+                if (!contributorsData.some(c => c.login && c.login.toLowerCase() === regLower)) {
                   let regGames = (reg.contributions || []).filter(c => c && c !== "Quality & Platform Contribution");
                   if (typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) {
-                    const uGames = GAMES_REGISTRY.filter(g => g.github && g.github.toLowerCase() === reg.github.toLowerCase()).map(g => g.title);
+                    const uGames = GAMES_REGISTRY.filter(g => g && g.github && normalizeGithubHandle(g.github).toLowerCase() === regLower).map(g => g.title);
                     regGames = Array.from(new Set([...uGames, ...regGames]));
                   }
-                  contributorsData.push({
-                    login: reg.github,
+                  const candidate = validateAndHealContributor({
+                    login: regHandle,
                     name: reg.name,
                     role: reg.role || "Community Contributor",
-                    avatar_url: `https://github.com/${reg.github}.png`,
+                    avatar_url: `https://github.com/${regHandle}.png`,
                     commits: reg.commits || 1,
                     gamesCount: Math.max(regGames.length, reg.gamesCount || 0),
                     mechanicsBonus: reg.mechanicsBonus || 0,
@@ -1533,14 +1625,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     bonusPts: reg.bonusPts || 0,
                     games: regGames
                   });
+                  if (candidate) contributorsData.push(candidate);
                 }
               });
             }
             // Also merge any developers from GAMES_REGISTRY missing in cached data
             if (typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) {
               GAMES_REGISTRY.forEach(game => {
-                if (!game.github) return;
-                const ghLower = game.github.toLowerCase();
+                const gameHandle = normalizeGithubHandle(game && game.github);
+                if (!gameHandle) return;
+                const ghLower = gameHandle.toLowerCase();
                 const existing = contributorsData.find(c => c.login && c.login.toLowerCase() === ghLower);
                 if (existing) {
                   if (!existing.games.includes(game.title)) {
@@ -1548,11 +1642,11 @@ document.addEventListener("DOMContentLoaded", () => {
                   }
                   existing.gamesCount = Math.max(existing.games.length, existing.gamesCount || 0);
                 } else {
-                  contributorsData.push({
-                    login: game.github,
-                    name: game.author || game.github,
+                  const candidate = validateAndHealContributor({
+                    login: gameHandle,
+                    name: game.author || gameHandle,
                     role: game.role || "Arcade Developer",
-                    avatar_url: `https://github.com/${game.github}.png`,
+                    avatar_url: `https://github.com/${gameHandle}.png`,
                     commits: 1,
                     gamesCount: 1,
                     mechanicsBonus: 0,
@@ -1561,9 +1655,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     bonusPts: 0,
                     games: [game.title]
                   });
+                  if (candidate) contributorsData.push(candidate);
                 }
               });
             }
+
+            contributorsData = deduplicateContributors(contributorsData);
 
             const adminItem = contributorsData.find(c => c.login && c.login.toLowerCase() === "debasmitabose0");
             if (adminItem) updateAdminSpotlight(adminItem);
@@ -1603,21 +1700,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Map contributors in O(1) time per item - ZERO secondary network requests!
         const enrichedContributors = validUsers.map((user) => {
-          const isAdmin = user.login.toLowerCase() === "debasmitabose0";
+          const ghLogin = normalizeGithubHandle(user && user.login);
+          if (!ghLogin) return null;
+          const ghLower = ghLogin.toLowerCase();
+          const isAdmin = ghLower === "debasmitabose0";
 
           // Check if contributor exists in CONTRIBUTORS_REGISTRY or initial baseline data
           let registryEntry = null;
           if (typeof CONTRIBUTORS_REGISTRY !== "undefined" && Array.isArray(CONTRIBUTORS_REGISTRY)) {
-            registryEntry = CONTRIBUTORS_REGISTRY.find(c => c.github && c.github.toLowerCase() === user.login.toLowerCase());
+            registryEntry = CONTRIBUTORS_REGISTRY.find(c => c && c.github && normalizeGithubHandle(c.github).toLowerCase() === ghLower);
           }
-          const localEntry = contributorsData.find(c => c.login && c.login.toLowerCase() === user.login.toLowerCase());
+          const localEntry = contributorsData.find(c => c.login && c.login.toLowerCase() === ghLower);
 
-          const displayName = registryEntry ? registryEntry.name : (localEntry ? localEntry.name : resolveDisplayName(user.login));
+          const displayName = registryEntry ? registryEntry.name : (localEntry ? localEntry.name : resolveDisplayName(ghLogin));
 
           // Count registered games from GAMES_REGISTRY
           let userGames = [];
           if (typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) {
-            userGames = GAMES_REGISTRY.filter(g => g.github && g.github.toLowerCase() === user.login.toLowerCase());
+            userGames = GAMES_REGISTRY.filter(g => g && g.github && normalizeGithubHandle(g.github).toLowerCase() === ghLower);
           }
           const regTitles = userGames.map(g => g.title);
           const fallbackReg = (registryEntry?.contributions || []).filter(c => c && c !== "Quality & Platform Contribution");
@@ -1640,7 +1740,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const commits = Math.max(user.contributions || 0, registryEntry?.commits || 0, localEntry?.commits || 0);
 
           return {
-            login: user.login,
+            login: ghLogin,
             name: displayName,
             avatar_url: user.avatar_url,
             commits: commits,
@@ -1651,7 +1751,7 @@ document.addEventListener("DOMContentLoaded", () => {
             bonusPts: bonusPts,
             games: allUserGames
           };
-        });
+        }).filter(Boolean);
 
         // Ensure all verified contributors from local registry remain present
         contributorsData.forEach(c => {
@@ -1660,11 +1760,11 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         });
 
-        contributorsData = enrichedContributors;
+        contributorsData = deduplicateContributors(enrichedContributors);
 
         const cachePayload = JSON.stringify({
           timestamp: Date.now(),
-          data: enrichedContributors
+          data: contributorsData
         });
 
         if (window.ArcadeStorageResilience && typeof window.ArcadeStorageResilience.safeSetItem === "function") {
@@ -2418,7 +2518,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let userGames = user.games || [];
     if (userGames.length === 0 && typeof GAMES_REGISTRY !== "undefined" && Array.isArray(GAMES_REGISTRY)) {
-      const found = GAMES_REGISTRY.filter(g => g.github && g.github.toLowerCase() === (user.login || "").toLowerCase());
+      const hoverHandle = normalizeGithubHandle(user.login).toLowerCase();
+      const found = GAMES_REGISTRY.filter(g => g && g.github && normalizeGithubHandle(g.github).toLowerCase() === hoverHandle);
       userGames = found.map(g => g.title);
     }
 
@@ -2522,8 +2623,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (handleEl) login = handleEl.textContent.replace("@", "").trim();
     }
 
-    if (!login) return;
-    const user = contributorsData.find(c => c.login && c.login.toLowerCase() === login.toLowerCase());
+    const normalizedLogin = normalizeGithubHandle(login);
+    if (!normalizedLogin) return;
+    const user = contributorsData.find(c => c.login && c.login.toLowerCase() === normalizedLogin.toLowerCase());
     if (!user) return;
 
     clearTimeout(hoverCardTimer);
