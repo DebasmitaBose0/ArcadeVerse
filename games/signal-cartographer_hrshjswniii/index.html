@@ -16,6 +16,7 @@
       </div>
       <div class="top-actions">
         <button id="help-button" class="quiet-button" type="button">How to Play</button>
+        <button id="motion-button" class="quiet-button" type="button" aria-pressed="false">Motion: On</button>
         <button id="sound-button" class="icon-button" type="button" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4 5 6m0-6-5 6"/></svg></button>
       </div>
     </header>
@@ -29,7 +30,7 @@
       <section class="board-panel" aria-label="Circuit workspace">
         <div class="panel-heading"><div><span class="panel-index">01</span><h2>Routing Grid</h2></div><span id="run-status" class="status-pill">READY</span></div>
         <div class="board-frame"><div id="circuit-grid" class="circuit-grid" role="grid" aria-label="Circuit routing grid"></div></div>
-        <div class="board-footer"><span id="grid-instruction">Select a component, then place it on the grid.</span><button id="reset-button" class="text-button" type="button">Reset layout</button></div>
+        <div class="board-footer"><span id="grid-instruction">Select a component, then place it on the grid.</span><div class="board-actions"><button id="undo-button" class="text-button" type="button" disabled>Undo</button><button id="reset-button" class="text-button" type="button">Reset layout</button></div></div>
       </section>
 
       <aside class="side-panel">
