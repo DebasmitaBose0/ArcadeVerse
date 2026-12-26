@@ -1,5 +1,6 @@
 .storage-lab-launch { position: fixed; bottom: 20px; right: 20px; z-index: 9990; padding: 10px 16px; border: 1px solid var(--border-focus); border-radius: 8px; background: var(--bg-surface); color: var(--text-primary, #f3f4f6); font: inherit; cursor: pointer; }
-.storage-lab-dialog { width: min(760px, calc(100vw - 24px)); max-height: 90dvh; margin: auto; padding: 24px; box-sizing: border-box; border: 1px solid var(--border-medium); border-radius: 12px; color: var(--text-primary, #f3f4f6); background: var(--bg-surface, #131722); overflow: auto; font-family: inherit; }
+.storage-lab-dialog { width: min(760px, calc(100vw - 24px)); max-height: 90vh; margin: auto; padding: 24px; box-sizing: border-box; border: 1px solid var(--border-medium); border-radius: 12px; color: var(--text-primary, #f3f4f6); background: var(--bg-surface, #131722); overflow: auto; font-family: inherit; }
+@supports (height: 100dvh) { .storage-lab-dialog { max-height: 90dvh; } }
 .storage-lab-dialog::backdrop { background: #000b; }
 .storage-lab-dialog header { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
 .storage-lab-dialog h2 { margin: 0 0 16px; font-size: 24px; }

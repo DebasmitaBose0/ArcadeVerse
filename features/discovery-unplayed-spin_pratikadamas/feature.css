@@ -20,6 +20,7 @@
   transform: translateY(-1px);
 }
 
+/* ==========================================================================
    WCAG 2.2 AA Accessibility Architecture - Issue #5300 (discovery-unplayed-spin)
    Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
    ========================================================================== */
@@ -181,13 +182,12 @@
     background: transparent;
     color: #000000;
   }
-=======
+}
+
 /* Issue #5320: [data-theme="light"] WCAG AA Contrast Overrides (discovery-unplayed-spin) */
 [data-theme="light"] .dus-btn { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
 [data-theme="light"] .dus-btn:hover { background-color: #f8fafc; border-color: #94a3b8; }
 [data-theme="light"] .dus-btn:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
 @media (prefers-contrast: more) {
   [data-theme="light"] .dus-btn { color: #000000; border-color: #0f172a; }
-
-/* ===================================================================
 }

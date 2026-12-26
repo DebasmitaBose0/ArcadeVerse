@@ -37,6 +37,7 @@
   color: #94a3b8;
 }
 
+/* ==========================================================================
    WCAG 2.2 AA Accessibility Architecture - Issue #5298 (catalog-tag-affinity)
    Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
    ========================================================================== */
@@ -198,7 +199,8 @@
     background: transparent;
     color: #000000;
   }
-=======
+}
+
 /* Issue #5316: [data-theme="light"] WCAG AA Contrast Overrides (catalog-tag-affinity) */
 [data-theme="light"] .cta-carousel { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
 [data-theme="light"] .cta-carousel:hover { background-color: #f8fafc; border-color: #94a3b8; }
@@ -217,6 +219,4 @@
   [data-theme="light"] .cta-card { color: #000000; border-color: #0f172a; }
   [data-theme="light"] .cta-title { color: #000000; border-color: #0f172a; }
   [data-theme="light"] .cta-meta { color: #000000; border-color: #0f172a; }
-
-/* ===================================================================
 }

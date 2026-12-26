@@ -1474,42 +1474,14 @@
   }
 
   /**
-   * Binds navbar and shortcut triggers.
+   * Binds shortcut triggers.
    */
   function bindLaunchButtons() {
     if (typeof document === 'undefined') return;
 
-    // Trigger button in navigation actions
-    const navActions = document.querySelector('.nav-actions');
-    const themeToggleBtn = document.getElementById('theme-toggle-btn');
-
-    if (navActions && !document.getElementById('theme-studio-trigger-btn')) {
-      const studioBtn = document.createElement('button');
-      studioBtn.id = 'theme-studio-trigger-btn';
-      studioBtn.className = 'theme-studio-btn';
-      studioBtn.type = 'button';
-      studioBtn.title = 'Open Theme Studio & WCAG Contrast Checker (Shift+T)';
-      studioBtn.setAttribute('aria-label', 'Open Theme Studio & WCAG Contrast Checker');
-      studioBtn.innerHTML = `
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
-          <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
-          <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
-          <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
-          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
-        </svg>
-      `;
-
-      if (themeToggleBtn) {
-        navActions.insertBefore(studioBtn, themeToggleBtn);
-      } else {
-        navActions.appendChild(studioBtn);
-      }
-
-      studioBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        openModal();
-      });
+    const existingBtn = document.getElementById('theme-studio-trigger-btn');
+    if (existingBtn && existingBtn.parentElement) {
+      existingBtn.parentElement.removeChild(existingBtn);
     }
 
     // Keyboard shortcut Shift+T

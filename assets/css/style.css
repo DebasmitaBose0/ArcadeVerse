@@ -196,8 +196,14 @@ body {
 @media (pointer: coarse) {
   .arcade-home body {
     background-attachment: scroll;
-    background-size: 28px 28px, 100% 100svh;
+    background-size: 28px 28px, 100% 100vh;
     background-repeat: repeat, no-repeat;
+  }
+
+  @supports (height: 100svh) {
+    .arcade-home body {
+      background-size: 28px 28px, 100% 100svh;
+    }
   }
 }
 
@@ -10252,12 +10258,19 @@ canvas.game-canvas {
 /* 16:9 and 4:3 Game Canvas Viewport Normalization within Iframe */
 .modal-frame-wrapper.aspect-16-9 {
   aspect-ratio: 16 / 9;
-  max-height: calc(88dvh - var(--topbar-height, 65px));
+  max-height: calc(88vh - var(--topbar-height, 65px));
 }
 
 .modal-frame-wrapper.aspect-4-3 {
   aspect-ratio: 4 / 3;
-  max-height: calc(88dvh - var(--topbar-height, 65px));
+  max-height: calc(88vh - var(--topbar-height, 65px));
+}
+
+@supports (height: 100dvh) {
+  .modal-frame-wrapper.aspect-16-9,
+  .modal-frame-wrapper.aspect-4-3 {
+    max-height: calc(88dvh - var(--topbar-height, 65px));
+  }
 }
 
 /* Modal backdrop blur fallback */
