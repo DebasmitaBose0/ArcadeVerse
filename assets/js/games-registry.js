@@ -13298,13 +13298,16 @@ const FEATURES_REGISTRY = [
   {
     "id": "arcade-boot-preloader_Babin123456",
     "title": "Arcade Boot Preloader",
-    "category": "VFX",
+    "category": "UI",
     "description": "Arcade boot preloader and theme-matched splash engine",
     "author": "Babin Bid",
     "github": "Babin123456",
     "target": "hub",
     "enabled": true,
-    "path": "features/arcade-boot-preloader_Babin123456"
+    "path": "features/arcade-boot-preloader_Babin123456",
+    "autoload": true,
+    "hasCss": true,
+    "hasJs": true
   },
   {
     "id": "arcade-gamepad_Babin123456",
@@ -15492,7 +15495,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 1753,
+    "commits": 1755,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 7,
