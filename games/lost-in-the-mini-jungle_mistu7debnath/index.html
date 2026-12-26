@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Lost in the Mini Jungle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- In-Game HUD -->
+    <header id="hud" class="hud-layer hidden" aria-label="Game Status">
+      <div class="hud-left">
+        <div class="hud-card level-card">
+          <div class="hud-top-row">
+            <span id="hud-level-badge" class="level-badge">LEVEL 1</span>
+            <span id="hud-level-name" class="level-name">The Green Trail</span>
+          </div>
+          <p id="hud-objective" class="hud-objective">Find the Bronze Key to unlock the exit gate.</p>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-card stats-bar">
+          <div class="stat-pill" title="Health">
+            <svg class="stat-svg heart-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span id="hud-hearts">3</span>
+          </div>
+          <div class="stat-pill" title="Coins">
+            <svg class="stat-svg coin-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v10"></path>
+            </svg>
+            <span id="hud-coins">0</span>
+          </div>
+          <div class="stat-pill" title="Treasures">
+            <svg class="stat-svg gem-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="6 3 18 3 22 9 12 21 2 9 6 3"></polygon>
+            </svg>
+            <span id="hud-treasures">0</span>
+          </div>
+          <div class="stat-pill" title="Score">
+            <span class="score-lbl">PTS</span>
+            <span id="hud-score">0</span>
+          </div>
+          <div class="inv-divider"></div>
+          <div id="slot-key" class="inv-badge" title="Level Key">
+            <svg class="stat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="7.5" cy="15.5" r="4.5"></circle>
+              <path d="m21 2-9.6 9.6"></path>
+              <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
+            </svg>
+            <span>KEY</span>
+          </div>
+          <div id="slot-artifact" class="inv-badge hidden" title="Sun Artifact">
+            <svg class="stat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span>ARTIFACT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg id="icon-sound-on" class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg id="icon-sound-off" class="btn-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="btn-restart-hud" class="icon-btn" type="button" aria-label="Restart Level" title="Restart (R)">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause Game" title="Pause (P / ESC)">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Compact Toast Message -->
+    <div id="toast-box" class="toast-box hidden" role="status" aria-live="polite">
+      <span id="toast-text"></span>
+    </div>
+
+    <!-- Mobile Touch Controls -->
+    <div id="touch-controls" class="touch-controls hidden" aria-label="Touch Controls">
+      <div class="touch-dpad">
+        <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move Up">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        </button>
+        <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move Left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move Right">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+        <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move Down">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+      <button id="btn-touch-interact" type="button" class="touch-interact-btn" aria-label="Interact">USE [E]</button>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div id="screen-menu" class="overlay-screen" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <div class="menu-card">
+        <div class="jungle-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="28" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+            <path d="M32 12 L18 42 H46 Z" fill="#10b981"/>
+            <path d="M32 20 L21 44 H43 Z" fill="#34d399"/>
+            <rect x="29" y="44" width="6" height="8" fill="#92400e"/>
+            <circle cx="46" cy="20" r="4" fill="#fde047"/>
+          </svg>
+        </div>
+        <h1 id="menu-title" class="game-title">LOST IN THE MINI JUNGLE</h1>
+        <p class="tagline">Explore 3 vibrant jungle stages, gather hidden treasures, unlock ancient gates, and escape!</p>
+
+        <div class="best-pill">
+          <span>BEST SCORE:</span>
+          <strong id="menu-best-score">0</strong>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btn-start" class="btn btn-primary" type="button">START ADVENTURE</button>
+          <button id="btn-how" class="btn btn-secondary" type="button">HOW TO PLAY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO PLAY -->
+    <div id="screen-how" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="how-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="how-title" class="modal-title">EXPLORER'S GUIDE</h2>
+          <button id="btn-close-how" class="icon-btn" type="button" aria-label="Close Guide">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="guide-grid">
+            <div class="guide-item">
+              <span class="guide-tag">WASD / ARROWS</span>
+              <h3>Move Explorer</h3>
+              <p>Navigate jungle trails, wooden bridges, and ancient stone ruins.</p>
+            </div>
+            <div class="guide-item">
+              <span class="guide-tag">E KEY</span>
+              <h3>Interact</h3>
+              <p>Open treasure chests, pull bridge levers, flip rune switches, and unlock gates.</p>
+            </div>
+            <div class="guide-item">
+              <span class="guide-tag">P / ESC</span>
+              <h3>Pause</h3>
+              <p>Pause or resume your jungle expedition at any moment.</p>
+            </div>
+            <div class="guide-item">
+              <span class="guide-tag">R KEY</span>
+              <h3>Restart</h3>
+              <p>Quickly restart the current run or retry after losing all hearts.</p>
+            </div>
+          </div>
+          <div class="tips-box">
+            <h3>EXPEDITION TIPS</h3>
+            <ul>
+              <li>Avoid thorn bushes, deep river water without bridges, and patrolling jungle beetles or stone traps.</li>
+              <li>Collect keys to unlock blocked gates, and pull levers or activate rune switches to open new paths.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-back-how" class="btn btn-primary" type="button">BACK TO MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE SCREEN -->
+    <div id="screen-pause" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="menu-card compact-card">
+        <h2 id="pause-title" class="screen-heading">GAME PAUSED</h2>
+        <p class="sub-text">Catch your breath beneath the canopy.</p>
+        <div class="menu-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+          <button id="btn-restart-pause" class="btn btn-secondary" type="button">RESTART GAME (R)</button>
+          <button id="btn-menu-pause" class="btn btn-outline" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL COMPLETE SCREEN -->
+    <div id="screen-level-clear" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="clear-title">
+      <div class="menu-card compact-card">
+        <div class="clear-badge">STAGE CLEARED</div>
+        <h2 id="clear-title" class="screen-heading">LEVEL COMPLETE</h2>
+        <p id="clear-sub" class="sub-text">You navigated the Green Trail!</p>
+        <div class="result-grid">
+          <div class="res-box">
+            <span class="res-lbl">SCORE</span>
+            <strong id="clear-score" class="res-val">0</strong>
+          </div>
+          <div class="res-box">
+            <span class="res-lbl">COINS</span>
+            <strong id="clear-coins" class="res-val">0</strong>
+          </div>
+        </div>
+        <div class="menu-actions">
+          <button id="btn-next-level" class="btn btn-primary" type="button">NEXT LEVEL</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME OVER / OUT OF HEARTS -->
+    <div id="screen-gameover" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="over-title">
+      <div class="menu-card compact-card">
+        <h2 id="over-title" class="screen-heading over-heading">OUT OF HEARTS</h2>
+        <p class="sub-text">The jungle hazards overwhelmed your explorer.</p>
+        <div class="menu-actions">
+          <button id="btn-retry-over" class="btn btn-primary" type="button">RETRY EXPEDITION (R)</button>
+          <button id="btn-menu-over" class="btn btn-outline" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINAL VICTORY SCREEN -->
+    <div id="screen-victory" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="vic-title">
+      <div class="menu-card compact-card">
+        <div class="clear-badge">ALL 3 LEVELS COMPLETE</div>
+        <h2 id="vic-title" class="screen-heading vic-heading">JUNGLE ESCAPED!</h2>
+        <p class="sub-text">You recovered the Golden Sun Artifact and conquered every trail in the Mini Jungle.</p>
+        <div class="result-grid">
+          <div class="res-box">
+            <span class="res-lbl">FINAL SCORE</span>
+            <strong id="vic-score" class="res-val">0</strong>
+          </div>
+          <div class="res-box">
+            <span class="res-lbl">BEST SCORE</span>
+            <strong id="vic-best" class="res-val">0</strong>
+          </div>
+          <div class="res-box">
+            <span class="res-lbl">COINS</span>
+            <strong id="vic-coins" class="res-val">0</strong>
+          </div>
+          <div class="res-box">
+            <span class="res-lbl">TREASURES</span>
+            <strong id="vic-treasures" class="res-val">0</strong>
+          </div>
+        </div>
+        <div class="menu-actions">
+          <button id="btn-play-again" class="btn btn-primary" type="button">PLAY AGAIN (R)</button>
+          <button id="btn-menu-vic" class="btn btn-outline" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
+
