@@ -6604,6 +6604,29 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "lost-in-the-mini-jungle_mistu7debnath",
+    "title": "Lost in the Mini Jungle",
+    "category": "Adventure",
+    "lucideIcon": "gamepad-2",
+    "description": "Explore lush jungle trails, hidden waterfalls, and ancient stone ruins. Collect treasures, solve switch puzzles, dodge hazards, and find the exit.",
+    "author": "Manisha Debnath",
+    "github": "mistu7debnath",
+    "role": "Arcade Developer",
+    "path": "games/lost-in-the-mini-jungle_mistu7debnath/index.html",
+    "tags": [
+      "Adventure",
+      "Exploration",
+      "Puzzle",
+      "Jungle",
+      "Top-Down",
+      "NSOC26"
+    ],
+    "stars": 0,
+    "featured": false,
+    "difficulty": "Medium",
+    "releaseDate": "2026-12-26"
+  },
+  {
     "id": "lumen-labyrinth_Babin123456",
     "title": "Lumen Labyrinth",
     "category": "Puzzle",
@@ -11178,6 +11201,29 @@ const GAMES_REGISTRY = [
     "featured": false
   },
   {
+    "id": "street-food-tycoon_mistu7debnath",
+    "title": "Street Food Tycoon",
+    "category": "Simulation",
+    "lucideIcon": "gamepad-2",
+    "description": "Run a bustling Indian street food stall! Prepare Pani Puri, Masala Dosa, Veg Momos, Samosa, and Pav Bhaji to serve hungry customers on time.",
+    "author": "Manisha Debnath",
+    "github": "mistu7debnath",
+    "role": "Arcade Developer",
+    "path": "games/street-food-tycoon_mistu7debnath/index.html",
+    "tags": [
+      "Simulation",
+      "Cooking",
+      "Strategy",
+      "Tycoon",
+      "Management",
+      "NSOC26"
+    ],
+    "stars": 0,
+    "featured": false,
+    "difficulty": "Medium",
+    "releaseDate": "2026-12-26"
+  },
+  {
     "id": "streets-paving_Babin123456",
     "title": "Streets Paving",
     "category": "Puzzle",
@@ -15495,7 +15541,7 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "DebasmitaBose0",
     "avatarInitial": "D",
     "role": "Project Admin & Lead (NSOC '26)",
-    "commits": 1757,
+    "commits": 1765,
     "gamesCount": 6,
     "mechanicsBonus": 2,
     "platformPRs": 7,
@@ -16219,8 +16265,8 @@ const CONTRIBUTORS_REGISTRY = [
     "github": "mistu7debnath",
     "avatarInitial": "M",
     "role": "Contributor (NSOC '26)",
-    "commits": 25,
-    "gamesCount": 14,
+    "commits": 30,
+    "gamesCount": 16,
     "mechanicsBonus": 1,
     "platformPRs": 0,
     "qualityPRs": 0,
@@ -16234,11 +16280,13 @@ const CONTRIBUTORS_REGISTRY = [
       "Flappy Cyber Jet",
       "Fruit Fury",
       "Kingdom Maker",
+      "Lost in the Mini Jungle",
       "Moonlight Lighthouse",
       "Neon Blaster",
       "Neon Grid Defense: Core Protocol",
       "Potion Maker",
       "Robo Factory",
+      "Street Food Tycoon",
       "Time Warp: Chrono Shift"
     ]
   },
