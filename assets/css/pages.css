@@ -5,7 +5,7 @@
  */
 
 /* ===================================================
-   CONTRIBUTOR HOVER CARD POPOVER (#688)
+   CONTRIBUTOR HOVER CARD POPOVER (#688, #716)
    =================================================== */
 
 .contributor-hover-card {
@@ -17,6 +17,7 @@
   border-radius: var(--radius-md);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 243, 255, 0.15);
   padding: 1rem;
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   animation: hoverCardFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: auto;
@@ -176,6 +177,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 1.25rem;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -240,6 +242,7 @@
   font-size: 1rem;
   color: var(--text-primary);
   transition: all 0.25s ease;
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
@@ -285,6 +288,7 @@
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -472,6 +476,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   text-align: center;
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   position: relative;
   overflow: hidden;
@@ -510,7 +515,12 @@
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 1.25rem;
-  scrollbar-width: thin;
+}
+
+@supports (scrollbar-width: thin) {
+  .docs-sidebar {
+    scrollbar-width: thin;
+  }
 }
 
 .docs-sidebar::-webkit-scrollbar {
@@ -525,14 +535,6 @@
 }
 .docs-sidebar::-webkit-scrollbar-thumb:hover {
   background: var(--accent-primary);
-}
-
-.docs-sidebar::-webkit-scrollbar {
-  width: 4px;
-}
-.docs-sidebar::-webkit-scrollbar-thumb {
-  background: var(--border-medium);
-  border-radius: 4px;
 }
 
 .docs-sidebar-header {
@@ -830,7 +832,6 @@
   color: var(--text-secondary);
   max-width: 100%;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
   box-sizing: border-box;
 }
 
@@ -988,6 +989,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: 3rem;
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   box-shadow: var(--shadow-sm);
   margin-bottom: 2rem;
@@ -1152,7 +1154,6 @@
 
   .file-tree-box {
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     max-width: 100%;
     padding: 1rem;
     font-size: 0.8rem;
@@ -1162,11 +1163,14 @@
     justify-content: flex-start;
     flex-wrap: nowrap;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     padding-bottom: 0.6rem;
     margin-bottom: 1.5rem;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+  }
+
+  @supports (scrollbar-width: none) {
+    .faq-filter-pills {
+      scrollbar-width: none;
+    }
   }
 
   .faq-filter-pills::-webkit-scrollbar {
@@ -1390,13 +1394,6 @@ h3:hover .docs-heading-anchor {
   transform: translateY(-2px);
 }
 
-.legal-section-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
 .legal-header-icon {
   width: 28px;
   height: 28px;
@@ -1440,6 +1437,7 @@ h3:hover .docs-heading-anchor {
   background: rgba(15, 20, 32, 0.45);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
 }
@@ -1495,6 +1493,7 @@ h3:hover .docs-heading-anchor {
   padding: 2.5rem;
   margin-bottom: 2.5rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   transition: border-color 0.2s ease;
 }
@@ -1584,18 +1583,32 @@ body.docs-viewport-body {
   border-left: none;
   border-radius: 0;
   box-shadow: 2px 0 16px rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   flex-shrink: 0;
   z-index: 20;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.2) transparent;
 }
 
 :is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-viewport-container .docs-sidebar {
   background: #ffffff;
   border-right-color: #e2e8f0; /* slate-200 */
   box-shadow: 2px 0 12px rgba(0, 0, 0, 0.03);
-  scrollbar-color: rgba(100, 116, 139, 0.2) transparent;
+}
+
+@supports (scrollbar-width: thin) {
+  .docs-viewport-container .docs-sidebar {
+    scrollbar-width: thin;
+  }
+}
+
+@supports (scrollbar-color: auto) {
+  .docs-viewport-container .docs-sidebar {
+    scrollbar-color: rgba(148, 163, 184, 0.2) transparent;
+  }
+
+  :is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-viewport-container .docs-sidebar {
+    scrollbar-color: rgba(100, 116, 139, 0.2) transparent;
+  }
 }
 
 /* Left Sidebar Custom Scrollbar */
@@ -1625,8 +1638,18 @@ body.docs-viewport-body {
   scroll-behavior: smooth;
   padding: 2.5rem 3.5rem 6rem;
   min-width: 0;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+@supports (scrollbar-width: thin) {
+  .docs-content-pane {
+    scrollbar-width: thin;
+  }
+}
+
+@supports (scrollbar-color: auto) {
+  .docs-content-pane {
+    scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+  }
 }
 
 /* Content Area Discreet Custom Scrollbar */
@@ -1889,6 +1912,7 @@ body.docs-viewport-body {
   padding: 0 0.35rem;
   color: var(--text-muted);
   font-size: 0.85rem;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -1940,6 +1964,7 @@ body.docs-viewport-body {
 
 .leaderboard-table th.sortable-th {
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
   transition: color 0.18s ease, background-color 0.18s ease;
   white-space: nowrap;
@@ -2184,6 +2209,7 @@ body.docs-viewport-body {
   line-height: 1.5;
   color: #4b5563;
   text-align: right;
+  -webkit-user-select: none;
   user-select: none;
   background: rgba(0, 0, 0, 0.25);
   border-right: 1px solid rgba(255, 255, 255, 0.05);
@@ -2753,6 +2779,7 @@ html.a11y-reduced-motion .stat-card {
   position: relative;
   height: 330px;
   overflow: hidden;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -3129,8 +3156,8 @@ html.a11y-reduced-motion .theme-light-layer {
 }
 
 button.authored-games-pill {
-  appearance: none;
   -webkit-appearance: none;
+  appearance: none;
 }
 
 .authored-games-pill:hover:not(.zero) {
@@ -3186,8 +3213,8 @@ button.authored-games-pill {
   position: fixed;
   inset: 0;
   background: rgba(10, 15, 30, 0.75);
-  backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   z-index: 10000;
   display: none;
   justify-content: flex-end;
@@ -3452,6 +3479,7 @@ body.author-drawer-open {
   line-height: 1.45;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -3643,8 +3671,12 @@ body.author-drawer-open {
   border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
   background: rgba(255, 255, 255, 0.015);
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
+}
+
+@supports (scrollbar-width: thin) {
+  .leaderboard-tier-filters-wrap {
+    scrollbar-width: thin;
+  }
 }
 
 .leaderboard-tier-filters-wrap::-webkit-scrollbar {
@@ -3682,6 +3714,7 @@ body.author-drawer-open {
   border-radius: 9999px;
   cursor: pointer;
   white-space: nowrap;
+  -webkit-user-select: none;
   user-select: none;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -3785,59 +3818,13 @@ body.author-drawer-open {
   }
 }
 
-html.a11y-reduced-motion {
-  scroll-behavior: auto !important;
-}
-
-html.a11y-reduced-motion .docs-content-pane,
-html.a11y-reduced-motion .docs-sidebar,
-html.a11y-reduced-motion .faq-accordion-content,
-html.a11y-reduced-motion .leaderboard-table-container {
-  scroll-behavior: auto !important;
-}
-
-html.a11y-reduced-motion .faq-search-input,
-html.a11y-reduced-motion .faq-pill,
-html.a11y-reduced-motion .faq-pill:hover,
-html.a11y-reduced-motion .faq-accordion-item,
-html.a11y-reduced-motion .faq-accordion-item:hover,
-html.a11y-reduced-motion .faq-chevron,
-html.a11y-reduced-motion .faq-accordion-item.open .faq-chevron,
-html.a11y-reduced-motion .faq-accordion-content,
-html.a11y-reduced-motion .faq-accordion-inner,
-html.a11y-reduced-motion .podium-card,
-html.a11y-reduced-motion .podium-card:hover,
-html.a11y-reduced-motion .leaderboard-row,
-html.a11y-reduced-motion .leaderboard-row:hover,
-html.a11y-reduced-motion .docs-nav-link,
-html.a11y-reduced-motion .docs-nav-link:hover,
-html.a11y-reduced-motion .docs-heading-anchor,
-html.a11y-reduced-motion .docs-section-title:hover .docs-heading-anchor,
-html.a11y-reduced-motion .docs-feature-card,
-html.a11y-reduced-motion .docs-feature-card:hover,
-html.a11y-reduced-motion .docs-card-icon,
-html.a11y-reduced-motion .docs-card-icon:hover,
-html.a11y-reduced-motion .docs-sidebar-search input,
-html.a11y-reduced-motion .btn-copy-code,
-html.a11y-reduced-motion .btn-copy-code:hover,
-html.a11y-reduced-motion .pagination-btn,
-html.a11y-reduced-motion .pagination-btn:hover,
-html.a11y-reduced-motion .pagination-page-btn,
-html.a11y-reduced-motion .pagination-page-btn:hover,
-html.a11y-reduced-motion .page-size-select,
-html.a11y-reduced-motion .admin-spotlight-card,
-html.a11y-reduced-motion .stat-card {
-  transition: none !important;
-  transform: none !important;
-}
-
 /* ==========================================================================
    Hall of Fame Leaderboard - Multi-Column Sort Styling (#714)
    ========================================================================== */
 .leaderboard-table th[data-sort] {
   cursor: pointer;
-  user-select: none;
   -webkit-user-select: none;
+  user-select: none;
   transition: background-color 0.15s ease, color 0.15s ease;
   position: relative;
 }
@@ -3956,154 +3943,6 @@ html.a11y-reduced-motion .btn-export-markdown,
 html.a11y-reduced-motion .btn-export-markdown:hover {
   transition: none !important;
   transform: none !important;
-}
-
-/* ===================================================
-   CONTRIBUTOR HOVER CARD POPOVER (#716)
-   =================================================== */
-
-.contributor-hover-card {
-  position: absolute;
-  z-index: 10000;
-  width: 280px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 243, 255, 0.15);
-  padding: 1rem;
-  backdrop-filter: blur(16px);
-  animation: hoverCardFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: auto;
-}
-
-@keyframes hoverCardFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.hover-card-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.hover-card-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 2px solid var(--accent-primary);
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.hover-card-meta {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.hover-card-name {
-  font-size: 0.95rem;
-  color: var(--text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hover-card-handle {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.hover-card-tier-badge {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
-  margin-top: 0.25rem;
-  display: inline-block;
-  width: fit-content;
-}
-
-.hover-card-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 0.5rem;
-  border-radius: var(--radius-sm);
-  text-align: center;
-  margin-bottom: 0.75rem;
-}
-
-.hover-stat .stat-num {
-  display: block;
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--accent-primary);
-}
-
-.hover-stat .stat-lbl {
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.hover-card-games {
-  margin-bottom: 0.75rem;
-}
-
-.hover-games-title {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  margin-bottom: 0.35rem;
-}
-
-.hover-games-carousel {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-}
-
-.hover-game-chip {
-  font-size: 0.68rem;
-  padding: 0.2rem 0.5rem;
-  background: rgba(0, 243, 255, 0.08);
-  border: 1px solid rgba(0, 243, 255, 0.2);
-  border-radius: 9999px;
-  color: var(--text-secondary);
-}
-
-.hover-card-footer {
-  border-top: 1px solid var(--border-subtle);
-  padding-top: 0.6rem;
-  text-align: right;
-}
-
-.hover-github-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
-  color: var(--accent-primary);
-  text-decoration: none;
-  font-weight: 600;
-  transition: opacity 0.2s;
-}
-
-.hover-github-link:hover {
-  opacity: 0.85;
 }
 
 /* ===================================================
