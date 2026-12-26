@@ -12,8 +12,8 @@
    ========================================================================= */
 
 .game-card {
-  perspective: 1200px;
   -webkit-perspective: 1200px;
+  perspective: 1200px;
   position: relative;
   border: none;
   background: transparent;
@@ -28,16 +28,16 @@
   min-height: 100%;
   display: flex;
   flex-direction: column;
-  transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
   border-radius: var(--radius-lg, 12px);
   will-change: transform;
 }
 
 .game-card.is-flipped .game-card-inner {
-  transform: rotateY(180deg);
   -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
 }
 
 .game-card-front,
@@ -45,29 +45,104 @@
   width: 100%;
   height: 100%;
   min-height: 100%;
-  backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   border-radius: var(--radius-lg, 12px);
   box-sizing: border-box;
 }
 
 /* Front Face Base */
 .game-card-front {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--bg-surface, #111625);
   border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
   box-shadow: var(--shadow-card, 0 4px 16px rgba(0, 0, 0, 0.4));
-  transform: rotateY(0deg);
   -webkit-transform: rotateY(0deg);
+  transform: rotateY(0deg);
   transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
   overflow: hidden;
+  z-index: 2;
+  animation: avCardEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.game-card-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 0.28s ease;
+  background: radial-gradient(
+    circle at var(--av-glare-x, 50%) var(--av-glare-y, 35%),
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(56, 189, 248, 0.06) 28%,
+    transparent 62%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .game-card:not(.is-flipped):hover .game-card-inner {
+    -webkit-transform: translateY(-6px) rotateX(var(--av-tilt-x, 0deg)) rotateY(var(--av-tilt-y, 0deg));
+    transform: translateY(-6px) rotateX(var(--av-tilt-x, 0deg)) rotateY(var(--av-tilt-y, 0deg));
+    transition: transform 0.14s ease-out;
+  }
+
+  .game-card:not(.is-flipped):hover .game-card-front::after {
+    opacity: 1;
+  }
 }
 
 .game-card:hover .game-card-front {
-  border-color: var(--border-medium, rgba(255, 255, 255, 0.18));
-  box-shadow: var(--shadow-lg, 0 10px 25px -5px rgba(0, 0, 0, 0.5));
+  border-color: var(--cat-border, var(--border-medium, rgba(96, 165, 250, 0.38)));
+  box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.55), 0 0 24px -6px var(--cat-glow, rgba(59, 130, 246, 0.28));
   background: var(--bg-surface-elevated, #161c2e);
+}
+
+#games-grid.view-list .game-card-front {
+  animation: none;
+}
+
+#games-grid.view-list .game-card-front::after {
+  display: none;
+}
+
+@keyframes avCardEnter {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card-front {
+    animation: none !important;
+  }
+  .game-card:not(.is-flipped):hover .game-card-inner {
+    transform: none !important;
+  }
+  .game-card-front::after {
+    display: none !important;
+  }
+}
+
+html.a11y-reduced-motion .game-card-front,
+body.arcade-reduced-motion .game-card-front {
+  animation: none !important;
+}
+
+html.a11y-reduced-motion .game-card:not(.is-flipped):hover .game-card-inner,
+body.arcade-reduced-motion .game-card:not(.is-flipped):hover .game-card-inner {
+  transform: none !important;
+}
+
+html.a11y-reduced-motion .game-card-front::after,
+body.arcade-reduced-motion .game-card-front::after {
+  display: none !important;
 }
 
 /* =========================================================================
@@ -82,8 +157,8 @@
   height: 36px;
   border-radius: var(--radius-sm, 6px);
   background: rgba(12, 14, 20, 0.78);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
   color: #38bdf8;
   display: flex;
@@ -122,14 +197,26 @@
    CARD REVERSE FACE: CYBERPUNK BLUEPRINT LAYOUT
    ========================================================================= */
 
+.game-card:not(.is-flipped) .game-card-back {
+  pointer-events: none;
+}
+
+.game-card.is-flipped .game-card-front {
+  pointer-events: none;
+}
+
+.game-card.is-flipped .game-card-back {
+  pointer-events: auto;
+}
+
 .game-card-back {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  transform: rotateY(180deg);
   -webkit-transform: rotateY(180deg);
+  transform: rotateY(180deg);
   background: linear-gradient(160deg, #090e1a 0%, #060a12 100%);
   background-image:
     linear-gradient(rgba(6, 182, 212, 0.07) 1px, transparent 1px),
@@ -307,6 +394,7 @@
   color: rgba(255, 255, 255, 0.35);
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
   transition: all 0.25s ease;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -651,8 +739,8 @@ html.a11y-reduced-motion .btn-card-manual-flip {
 .game-card .card-face,
 .game-card .card-front,
 .game-card .card-back {
-  backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 /* =========================================================================

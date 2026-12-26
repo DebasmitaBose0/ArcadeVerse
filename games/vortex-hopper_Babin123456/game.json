@@ -1,0 +1,22 @@
+{
+  "id": "vortex-hopper_Babin123456",
+  "title": "Vortex Hopper",
+  "description": "Orbital micro-planet jumper leaping cleanly between rotating gravity wells while dodging orbiting shard rings",
+  "category": "arcade",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "arcade",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

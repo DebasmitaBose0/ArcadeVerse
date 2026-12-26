@@ -11524,5 +11524,4601 @@
     "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-zindex-layer-guard.js) for zindex-layer-guard.js",
     "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5010",
     "published_at": "2026-12-23T17:23:21.821Z"
+  },
+  {
+    "number": 5182,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-frametime-profiler.js) for frametime-profiler.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5182",
+    "published_at": "2026-12-24T04:36:55.991Z"
+  },
+  {
+    "number": 5183,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-game-comparison.js) for game-comparison.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5183",
+    "published_at": "2026-12-24T04:37:01.538Z"
+  },
+  {
+    "number": 5184,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-led-marquee-signage.js) for led-marquee-signage.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5184",
+    "published_at": "2026-12-24T04:37:07.046Z"
+  },
+  {
+    "number": 5185,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-theater-mode.js) for theater-mode.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5185",
+    "published_at": "2026-12-24T04:37:12.608Z"
+  },
+  {
+    "number": 5186,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-a11y-screen-magnifier.js) for a11y-screen-magnifier.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5186",
+    "published_at": "2026-12-24T04:37:18.182Z"
+  },
+  {
+    "number": 5187,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-morse-code-audio-keyer.js) for morse-code-audio-keyer.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5187",
+    "published_at": "2026-12-24T04:37:23.803Z"
+  },
+  {
+    "number": 5188,
+    "title": "[Test/JS]: Add Offline Node Unit Test Suite (scripts/test-theme-css-export.js) for theme-css-export.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5188",
+    "published_at": "2026-12-24T04:37:29.324Z"
+  },
+  {
+    "number": 5189,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/bentley-ottmann-sweep.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5189",
+    "published_at": "2026-12-24T04:37:34.926Z"
+  },
+  {
+    "number": 5190,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/seam-carving-dp.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5190",
+    "published_at": "2026-12-24T04:37:40.428Z"
+  },
+  {
+    "number": 5191,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/sdf-raymarch-stepper.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5191",
+    "published_at": "2026-12-24T04:37:45.969Z"
+  },
+  {
+    "number": 5192,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/delaunay-bowyer-watson.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5192",
+    "published_at": "2026-12-24T04:39:00.022Z"
+  },
+  {
+    "number": 5193,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/pendulum-harmonic-chimes.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5193",
+    "published_at": "2026-12-24T04:39:05.612Z"
+  },
+  {
+    "number": 5194,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/a11y-audio-beacon.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5194",
+    "published_at": "2026-12-24T04:39:11.224Z"
+  },
+  {
+    "number": 5195,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/kdtree-knn-lab.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5195",
+    "published_at": "2026-12-24T04:39:16.840Z"
+  },
+  {
+    "number": 5196,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/spur-gear-kinematics.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5196",
+    "published_at": "2026-12-24T04:39:22.428Z"
+  },
+  {
+    "number": 5197,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/apollonian-gasket-studio.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5197",
+    "published_at": "2026-12-24T04:39:27.974Z"
+  },
+  {
+    "number": 5198,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/otomata-grid-synth.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5198",
+    "published_at": "2026-12-24T04:39:33.411Z"
+  },
+  {
+    "number": 5199,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/poisson-stipple-lab.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5199",
+    "published_at": "2026-12-24T04:39:38.896Z"
+  },
+  {
+    "number": 5200,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/phase-vocoder-lab.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5200",
+    "published_at": "2026-12-24T04:39:44.371Z"
+  },
+  {
+    "number": 5201,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/midside-goniometer.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5201",
+    "published_at": "2026-12-24T04:39:49.879Z"
+  },
+  {
+    "number": 5202,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/jazz-voicing-rhodes.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5202",
+    "published_at": "2026-12-24T04:41:24.000Z"
+  },
+  {
+    "number": 5203,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/dtmf-goertzel-lab.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5203",
+    "published_at": "2026-12-24T04:41:29.469Z"
+  },
+  {
+    "number": 5204,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/tube-amp-waveshaper.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5204",
+    "published_at": "2026-12-24T04:41:34.935Z"
+  },
+  {
+    "number": 5205,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/sidechain-compressor-lab.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5205",
+    "published_at": "2026-12-24T04:41:40.497Z"
+  },
+  {
+    "number": 5206,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/roulette-picker.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5206",
+    "published_at": "2026-12-24T04:41:45.956Z"
+  },
+  {
+    "number": 5207,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/search-autocomplete.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5207",
+    "published_at": "2026-12-24T04:41:51.408Z"
+  },
+  {
+    "number": 5208,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/play-milestones.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5208",
+    "published_at": "2026-12-24T04:41:56.847Z"
+  },
+  {
+    "number": 5209,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/playtime-tracker.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5209",
+    "published_at": "2026-12-24T04:42:02.339Z"
+  },
+  {
+    "number": 5210,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/card-hover-sound.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5210",
+    "published_at": "2026-12-24T04:42:07.847Z"
+  },
+  {
+    "number": 5211,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/badge-color-studio.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5211",
+    "published_at": "2026-12-24T04:42:13.366Z"
+  },
+  {
+    "number": 5212,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/volume-hotkeys.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5212",
+    "published_at": "2026-12-24T06:44:24.218Z"
+  },
+  {
+    "number": 5213,
+    "title": "[Fix/JS]: Add Listener Teardown & destroy() Guard in assets/js/multi-tag-filter.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5213",
+    "published_at": "2026-12-24T06:44:29.765Z"
+  },
+  {
+    "number": 5214,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/astro-courier_joitapaul",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5214",
+    "published_at": "2026-12-24T06:44:35.326Z"
+  },
+  {
+    "number": 5215,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cloud-seeder_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5215",
+    "published_at": "2026-12-24T06:44:40.861Z"
+  },
+  {
+    "number": 5216,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cyber-bomber-grid_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5216",
+    "published_at": "2026-12-24T06:44:46.392Z"
+  },
+  {
+    "number": 5217,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/derrick-barge_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5217",
+    "published_at": "2026-12-24T06:44:51.948Z"
+  },
+  {
+    "number": 5218,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/derrick-rig_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5218",
+    "published_at": "2026-12-24T06:44:57.471Z"
+  },
+  {
+    "number": 5219,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/diaphragm-valve_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5219",
+    "published_at": "2026-12-24T06:45:03.007Z"
+  },
+  {
+    "number": 5220,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/dividing-head_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5220",
+    "published_at": "2026-12-24T06:45:08.582Z"
+  },
+  {
+    "number": 5221,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/diving-bell_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5221",
+    "published_at": "2026-12-24T06:45:14.190Z"
+  },
+  {
+    "number": 5222,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/drawbridge-keeper_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5222",
+    "published_at": "2026-12-24T06:52:19.126Z"
+  },
+  {
+    "number": 5223,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/drydock-blocks_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5223",
+    "published_at": "2026-12-24T06:52:24.692Z"
+  },
+  {
+    "number": 5224,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/drydock-caisson_pratikadamas",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5224",
+    "published_at": "2026-12-24T06:52:30.305Z"
+  },
+  {
+    "number": 5225,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/dyke-watch_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5225",
+    "published_at": "2026-12-24T06:52:35.821Z"
+  },
+  {
+    "number": 5226,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/echolocator-bat_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5226",
+    "published_at": "2026-12-24T06:52:41.385Z"
+  },
+  {
+    "number": 5227,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/eddy-current_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5227",
+    "published_at": "2026-12-24T06:52:46.922Z"
+  },
+  {
+    "number": 5228,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/electromagnet-crane_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5228",
+    "published_at": "2026-12-24T06:52:52.511Z"
+  },
+  {
+    "number": 5229,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/electroplater-bath_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5229",
+    "published_at": "2026-12-24T06:52:58.083Z"
+  },
+  {
+    "number": 5230,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/ember-trail_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5230",
+    "published_at": "2026-12-24T06:53:03.623Z"
+  },
+  {
+    "number": 5231,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/escapement-watch_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5231",
+    "published_at": "2026-12-24T06:53:09.182Z"
+  },
+  {
+    "number": 5240,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/expansion-joint_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5240",
+    "published_at": "2026-12-24T14:39:44.181Z"
+  },
+  {
+    "number": 5241,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/ferryman-cross_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5241",
+    "published_at": "2026-12-24T14:39:49.686Z"
+  },
+  {
+    "number": 5242,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/flashlight-crypt_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5242",
+    "published_at": "2026-12-24T14:39:55.264Z"
+  },
+  {
+    "number": 5243,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/foucault-ring_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5243",
+    "published_at": "2026-12-24T14:40:00.818Z"
+  },
+  {
+    "number": 5244,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/funicular-haul_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5244",
+    "published_at": "2026-12-24T14:40:06.335Z"
+  },
+  {
+    "number": 5245,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/furnace-bessemer_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5245",
+    "published_at": "2026-12-24T14:40:11.892Z"
+  },
+  {
+    "number": 5246,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/gantry-crane_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5246",
+    "published_at": "2026-12-24T14:40:17.448Z"
+  },
+  {
+    "number": 5247,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/gearbox-shift_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5247",
+    "published_at": "2026-12-24T14:40:22.956Z"
+  },
+  {
+    "number": 5248,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/geodesic-dome_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5248",
+    "published_at": "2026-12-24T14:40:28.537Z"
+  },
+  {
+    "number": 5249,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/geyser-conduit_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5249",
+    "published_at": "2026-12-24T14:40:34.072Z"
+  },
+  {
+    "number": 5251,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/bell-buoy_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5251",
+    "published_at": "2026-12-24T14:42:07.799Z"
+  },
+  {
+    "number": 5252,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/bell-telegraph_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5252",
+    "published_at": "2026-12-24T14:42:13.431Z"
+  },
+  {
+    "number": 5253,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/bilge-sweeper_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5253",
+    "published_at": "2026-12-24T14:42:19.144Z"
+  },
+  {
+    "number": 5254,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/binnacle-spheres_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5254",
+    "published_at": "2026-12-24T14:42:24.802Z"
+  },
+  {
+    "number": 5255,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/camera-obscura_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5255",
+    "published_at": "2026-12-24T14:42:30.434Z"
+  },
+  {
+    "number": 5256,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/carburetor-dyno_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5256",
+    "published_at": "2026-12-24T14:42:36.092Z"
+  },
+  {
+    "number": 5257,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/cask-cooper_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5257",
+    "published_at": "2026-12-24T14:42:41.707Z"
+  },
+  {
+    "number": 5258,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/chappe-tower_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5258",
+    "published_at": "2026-12-24T14:42:47.327Z"
+  },
+  {
+    "number": 5259,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/charcoal-clamp_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5259",
+    "published_at": "2026-12-24T14:42:52.985Z"
+  },
+  {
+    "number": 5260,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/clock-chiming_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5260",
+    "published_at": "2026-12-24T14:42:58.641Z"
+  },
+  {
+    "number": 5261,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/coffer-caisson_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5261",
+    "published_at": "2026-12-24T14:44:43.851Z"
+  },
+  {
+    "number": 5262,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/coffer-dam_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5262",
+    "published_at": "2026-12-24T14:44:49.509Z"
+  },
+  {
+    "number": 5263,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/cooperage-hoop_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5263",
+    "published_at": "2026-12-24T14:44:55.191Z"
+  },
+  {
+    "number": 5264,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/copper-etcher_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5264",
+    "published_at": "2026-12-24T14:45:00.903Z"
+  },
+  {
+    "number": 5265,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Support in games/coral-lagoon_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5265",
+    "published_at": "2026-12-24T14:45:06.596Z"
+  },
+  {
+    "number": 5266,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cryptic-wordle_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5266",
+    "published_at": "2026-12-24T14:45:12.313Z"
+  },
+  {
+    "number": 5267,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-circuit-scramble_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5267",
+    "published_at": "2026-12-24T14:45:18.002Z"
+  },
+  {
+    "number": 5268,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-curling_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5268",
+    "published_at": "2026-12-24T14:45:23.651Z"
+  },
+  {
+    "number": 5269,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-glider_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5269",
+    "published_at": "2026-12-24T14:45:29.299Z"
+  },
+  {
+    "number": 5270,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-grapple_hrshjswniii",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5270",
+    "published_at": "2026-12-24T14:45:34.972Z"
+  },
+  {
+    "number": 5271,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-gravity-hopper_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5271",
+    "published_at": "2026-12-24T14:58:46.546Z"
+  },
+  {
+    "number": 5272,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-helix-fall_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5272",
+    "published_at": "2026-12-24T14:58:52.074Z"
+  },
+  {
+    "number": 5273,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-logic-gates_hrshjswniii",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5273",
+    "published_at": "2026-12-24T14:58:57.631Z"
+  },
+  {
+    "number": 5274,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-neon-pong_debasmita",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5274",
+    "published_at": "2026-12-24T14:59:03.170Z"
+  },
+  {
+    "number": 5275,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-orbit-defense_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5275",
+    "published_at": "2026-12-24T14:59:08.698Z"
+  },
+  {
+    "number": 5276,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-pachinko_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5276",
+    "published_at": "2026-12-24T14:59:14.225Z"
+  },
+  {
+    "number": 5277,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-pulse-rhythm_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5277",
+    "published_at": "2026-12-24T14:59:19.786Z"
+  },
+  {
+    "number": 5278,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-ramen-dash_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5278",
+    "published_at": "2026-12-24T14:59:25.352Z"
+  },
+  {
+    "number": 5279,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-shield-rebound_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5279",
+    "published_at": "2026-12-24T14:59:30.916Z"
+  },
+  {
+    "number": 5280,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-snake_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5280",
+    "published_at": "2026-12-24T14:59:36.532Z"
+  },
+  {
+    "number": 5281,
+    "title": "[Fix/Stability]: Guard localStorage Access with try/catch in games/signal-relay_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5281",
+    "published_at": "2026-12-24T15:48:49.000Z"
+  },
+  {
+    "number": 5282,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-audio-beacon_PratikGiri/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5282",
+    "published_at": "2026-12-24T15:48:54.668Z"
+  },
+  {
+    "number": 5283,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-char-key-guard_Babin123456/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5283",
+    "published_at": "2026-12-24T15:49:00.316Z"
+  },
+  {
+    "number": 5284,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-flat-borders_pratikadamas/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5284",
+    "published_at": "2026-12-24T15:49:05.999Z"
+  },
+  {
+    "number": 5285,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-focus-ring_Babin123456/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5285",
+    "published_at": "2026-12-24T15:49:11.601Z"
+  },
+  {
+    "number": 5286,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-grid-roving-tabindex_Babin123456/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5286",
+    "published_at": "2026-12-24T15:49:17.189Z"
+  },
+  {
+    "number": 5287,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-landmark-jumpmenu_Babin123456/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5287",
+    "published_at": "2026-12-24T15:49:22.867Z"
+  },
+  {
+    "number": 5288,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-live-announcer_pratikadamas/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5288",
+    "published_at": "2026-12-24T15:49:28.470Z"
+  },
+  {
+    "number": 5289,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/a11y-sound-captions_chanchall26/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5289",
+    "published_at": "2026-12-24T15:49:34.147Z"
+  },
+  {
+    "number": 5290,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/alphabetical-index_Babin123456/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5290",
+    "published_at": "2026-12-24T15:49:39.741Z"
+  },
+  {
+    "number": 5291,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/apollonian-gasket-studio_pratikadamas/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5291",
+    "published_at": "2026-12-24T15:50:50.209Z"
+  },
+  {
+    "number": 5292,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/audio-resume-banner_pratikadamas/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5292",
+    "published_at": "2026-12-24T15:50:55.823Z"
+  },
+  {
+    "number": 5293,
+    "title": "[Fix/Tests]: Update Relative Feature Paths in features/author-filter_Babin123456/test.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5293",
+    "published_at": "2026-12-24T15:51:01.450Z"
+  },
+  {
+    "number": 5294,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/a11y-engine_Babin123456/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5294",
+    "published_at": "2026-12-24T15:51:07.120Z"
+  },
+  {
+    "number": 5295,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/a11y-freeze-ambient_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5295",
+    "published_at": "2026-12-24T15:51:12.763Z"
+  },
+  {
+    "number": 5296,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/alphabetical-index_Babin123456/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5296",
+    "published_at": "2026-12-24T15:51:18.404Z"
+  },
+  {
+    "number": 5297,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/ascii-art-converter_PratikGiri/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5297",
+    "published_at": "2026-12-24T15:51:24.083Z"
+  },
+  {
+    "number": 5298,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/catalog-tag-affinity_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5298",
+    "published_at": "2026-12-24T15:51:29.734Z"
+  },
+  {
+    "number": 5299,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/daily-pick-spotlight_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5299",
+    "published_at": "2026-12-24T15:51:35.371Z"
+  },
+  {
+    "number": 5300,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/discovery-unplayed-spin_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5300",
+    "published_at": "2026-12-24T15:51:41.018Z"
+  },
+  {
+    "number": 5301,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/empty-favorites-starter_Babin123456/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5301",
+    "published_at": "2026-12-24T15:52:39.351Z"
+  },
+  {
+    "number": 5302,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/fluid-smoke-canvas_Babin123456/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5302",
+    "published_at": "2026-12-24T15:52:44.912Z"
+  },
+  {
+    "number": 5303,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/leaderboard-top-pills_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5303",
+    "published_at": "2026-12-24T15:52:50.420Z"
+  },
+  {
+    "number": 5304,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/midside-goniometer_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5304",
+    "published_at": "2026-12-24T15:52:55.946Z"
+  },
+  {
+    "number": 5305,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/mobile-dock_khushishah0307/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5305",
+    "published_at": "2026-12-24T15:53:01.516Z"
+  },
+  {
+    "number": 5306,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/multi-tag-filter_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5306",
+    "published_at": "2026-12-24T15:53:07.048Z"
+  },
+  {
+    "number": 5307,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/network-detector_Babin123456/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5307",
+    "published_at": "2026-12-24T15:53:12.593Z"
+  },
+  {
+    "number": 5308,
+    "title": "[Fix/A11y]: Add prefers-reduced-motion Guard in features/network-status-badge_Babin123456/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5308",
+    "published_at": "2026-12-24T15:53:18.140Z"
+  },
+  {
+    "number": 5309,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/a11y-forced-colors-sync_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5309",
+    "published_at": "2026-12-24T15:53:23.663Z"
+  },
+  {
+    "number": 5310,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/a11y-freeze-ambient_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5310",
+    "published_at": "2026-12-24T15:53:29.158Z"
+  },
+  {
+    "number": 5311,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/a11y-live-announcer_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5311",
+    "published_at": "2026-12-24T15:54:27.696Z"
+  },
+  {
+    "number": 5312,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/a11y-reading-measure_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5312",
+    "published_at": "2026-12-24T15:54:33.223Z"
+  },
+  {
+    "number": 5313,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/author-filter_Babin123456/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5313",
+    "published_at": "2026-12-24T15:54:38.739Z"
+  },
+  {
+    "number": 5314,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/author-portfolio-filter_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5314",
+    "published_at": "2026-12-24T15:54:44.218Z"
+  },
+  {
+    "number": 5315,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/capacity-scaling-flow_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5315",
+    "published_at": "2026-12-24T15:54:49.679Z"
+  },
+  {
+    "number": 5316,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/catalog-tag-affinity_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5316",
+    "published_at": "2026-12-24T15:54:55.159Z"
+  },
+  {
+    "number": 5317,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/chandy-lamport-snapshot_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5317",
+    "published_at": "2026-12-24T15:55:00.610Z"
+  },
+  {
+    "number": 5318,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/chapman-viscosity-lab_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5318",
+    "published_at": "2026-12-24T15:55:06.077Z"
+  },
+  {
+    "number": 5319,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/daily-pick-spotlight_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5319",
+    "published_at": "2026-12-24T15:55:11.567Z"
+  },
+  {
+    "number": 5320,
+    "title": "[Fix/CSS]: Add [data-theme=\"light\"] Contrast Overrides in features/discovery-unplayed-spin_pratikadamas/feature.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5320",
+    "published_at": "2026-12-24T15:55:17.086Z"
+  },
+  {
+    "number": 5321,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/agate-gilding_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5321",
+    "published_at": "2026-12-24T15:55:56.513Z"
+  },
+  {
+    "number": 5322,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/aldis-shutter_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5322",
+    "published_at": "2026-12-24T15:56:02.004Z"
+  },
+  {
+    "number": 5323,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bamboo-tippler_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5323",
+    "published_at": "2026-12-24T15:56:07.490Z"
+  },
+  {
+    "number": 5324,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bell-buoy_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5324",
+    "published_at": "2026-12-24T15:56:13.038Z"
+  },
+  {
+    "number": 5325,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bell-telegraph_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5325",
+    "published_at": "2026-12-24T15:56:18.522Z"
+  },
+  {
+    "number": 5326,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bellfoundry-mold_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5326",
+    "published_at": "2026-12-24T15:56:24.091Z"
+  },
+  {
+    "number": 5327,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bellows-hearth_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5327",
+    "published_at": "2026-12-24T15:56:29.573Z"
+  },
+  {
+    "number": 5328,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bellringer-peal_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5328",
+    "published_at": "2026-12-24T15:56:35.109Z"
+  },
+  {
+    "number": 5329,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bilge-sweeper_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5329",
+    "published_at": "2026-12-24T15:56:40.776Z"
+  },
+  {
+    "number": 5330,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/binnacle-spheres_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5330",
+    "published_at": "2026-12-24T15:56:46.230Z"
+  },
+  {
+    "number": 5331,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bio-hazard_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5331",
+    "published_at": "2026-12-24T16:02:39.867Z"
+  },
+  {
+    "number": 5332,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/blacksmith-tongs_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5332",
+    "published_at": "2026-12-24T16:02:45.350Z"
+  },
+  {
+    "number": 5333,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/blast-furnace_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5333",
+    "published_at": "2026-12-24T16:02:50.838Z"
+  },
+  {
+    "number": 5334,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bobbin-traverser_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5334",
+    "published_at": "2026-12-24T16:02:56.639Z"
+  },
+  {
+    "number": 5335,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bog-iron_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5335",
+    "published_at": "2026-12-24T16:03:02.105Z"
+  },
+  {
+    "number": 5336,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/boid-shepherd_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5336",
+    "published_at": "2026-12-24T16:03:07.600Z"
+  },
+  {
+    "number": 5337,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/boiler-stoker_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5337",
+    "published_at": "2026-12-24T16:03:13.060Z"
+  },
+  {
+    "number": 5338,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/borehole-miner_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5338",
+    "published_at": "2026-12-24T16:03:18.585Z"
+  },
+  {
+    "number": 5339,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/braid-maypole_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5339",
+    "published_at": "2026-12-24T16:03:24.148Z"
+  },
+  {
+    "number": 5340,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/brick-breaker-dx_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5340",
+    "published_at": "2026-12-24T16:03:29.673Z"
+  },
+  {
+    "number": 5343,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bronze-founding_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5343",
+    "published_at": "2026-12-24T17:01:27.205Z"
+  },
+  {
+    "number": 5344,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/bungee-catapult_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5344",
+    "published_at": "2026-12-24T17:01:32.951Z"
+  },
+  {
+    "number": 5345,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cable-car_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5345",
+    "published_at": "2026-12-24T17:01:38.642Z"
+  },
+  {
+    "number": 5346,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cable-sheave_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5346",
+    "published_at": "2026-12-24T17:01:44.272Z"
+  },
+  {
+    "number": 5347,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cairn-trail_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5347",
+    "published_at": "2026-12-24T17:01:49.871Z"
+  },
+  {
+    "number": 5348,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/calender-roll_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5348",
+    "published_at": "2026-12-24T17:01:55.519Z"
+  },
+  {
+    "number": 5349,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/calico-roller_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5349",
+    "published_at": "2026-12-24T17:02:01.202Z"
+  },
+  {
+    "number": 5350,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/camber-shim_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5350",
+    "published_at": "2026-12-24T17:02:06.859Z"
+  },
+  {
+    "number": 5351,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/camera-obscura_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5351",
+    "published_at": "2026-12-24T17:02:12.543Z"
+  },
+  {
+    "number": 5352,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/camphor-skiff_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5352",
+    "published_at": "2026-12-24T17:02:18.174Z"
+  },
+  {
+    "number": 5355,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/canal-sluice_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5355",
+    "published_at": "2026-12-24T17:07:11.499Z"
+  },
+  {
+    "number": 5356,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/canal-tug_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5356",
+    "published_at": "2026-12-24T17:07:16.992Z"
+  },
+  {
+    "number": 5357,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/capstan-anchor_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5357",
+    "published_at": "2026-12-24T17:07:22.581Z"
+  },
+  {
+    "number": 5358,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/capstan-breakwater_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5358",
+    "published_at": "2026-12-24T17:07:28.033Z"
+  },
+  {
+    "number": 5359,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/capstan-warp_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5359",
+    "published_at": "2026-12-24T17:07:33.534Z"
+  },
+  {
+    "number": 5360,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/capstan-winch_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5360",
+    "published_at": "2026-12-24T17:07:38.982Z"
+  },
+  {
+    "number": 5361,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/carburetor-dyno_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5361",
+    "published_at": "2026-12-24T17:07:44.472Z"
+  },
+  {
+    "number": 5362,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cargo-crane_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5362",
+    "published_at": "2026-12-24T17:07:49.994Z"
+  },
+  {
+    "number": 5363,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cartographer-contour_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5363",
+    "published_at": "2026-12-24T17:07:55.499Z"
+  },
+  {
+    "number": 5364,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cask-cooper_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5364",
+    "published_at": "2026-12-24T17:08:01.006Z"
+  },
+  {
+    "number": 5509,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/catapult-counterpoise_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5509",
+    "published_at": "2026-12-25T06:22:28.519Z"
+  },
+  {
+    "number": 5510,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/catenary-bridge_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5510",
+    "published_at": "2026-12-25T06:22:34.035Z"
+  },
+  {
+    "number": 5511,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/channel-buoy_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5511",
+    "published_at": "2026-12-25T06:22:39.577Z"
+  },
+  {
+    "number": 5512,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chime-nodal_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5512",
+    "published_at": "2026-12-25T06:22:45.087Z"
+  },
+  {
+    "number": 5513,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chroma-tear_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5513",
+    "published_at": "2026-12-25T06:22:50.641Z"
+  },
+  {
+    "number": 5514,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chrono-breakout_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5514",
+    "published_at": "2026-12-25T06:22:56.138Z"
+  },
+  {
+    "number": 5515,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chrono-domino-fall_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5515",
+    "published_at": "2026-12-25T06:23:01.644Z"
+  },
+  {
+    "number": 5516,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chrono-heist_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5516",
+    "published_at": "2026-12-25T06:23:07.196Z"
+  },
+  {
+    "number": 5517,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chrono-laser-mirror_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5517",
+    "published_at": "2026-12-25T06:23:12.673Z"
+  },
+  {
+    "number": 5518,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chrono-portal-jump_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5518",
+    "published_at": "2026-12-25T06:23:18.154Z"
+  },
+  {
+    "number": 5519,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chrono-shift_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5519",
+    "published_at": "2026-12-25T06:29:41.167Z"
+  },
+  {
+    "number": 5520,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/chronometer-cage_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5520",
+    "published_at": "2026-12-25T06:29:46.837Z"
+  },
+  {
+    "number": 5521,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cipher-garden_joitapaul",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5521",
+    "published_at": "2026-12-25T06:29:52.331Z"
+  },
+  {
+    "number": 5522,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cipher-signal_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5522",
+    "published_at": "2026-12-25T06:29:58.013Z"
+  },
+  {
+    "number": 5523,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/circuit-hashi_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5523",
+    "published_at": "2026-12-25T06:30:03.605Z"
+  },
+  {
+    "number": 5524,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/clavichord-bebung_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5524",
+    "published_at": "2026-12-25T06:30:09.233Z"
+  },
+  {
+    "number": 5525,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/clockwork-beacon_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5525",
+    "published_at": "2026-12-25T06:30:14.799Z"
+  },
+  {
+    "number": 5526,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/clockwork-escapement_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5526",
+    "published_at": "2026-12-25T06:30:20.347Z"
+  },
+  {
+    "number": 5527,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cloud-seeder_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5527",
+    "published_at": "2026-12-25T06:30:25.963Z"
+  },
+  {
+    "number": 5528,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/coffer-caisson_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5528",
+    "published_at": "2026-12-25T06:30:31.529Z"
+  },
+  {
+    "number": 5529,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cofferdam-pump_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5529",
+    "published_at": "2026-12-25T07:13:35.662Z"
+  },
+  {
+    "number": 5530,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/compass-rose_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5530",
+    "published_at": "2026-12-25T07:13:41.137Z"
+  },
+  {
+    "number": 5531,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/coolant-flow_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5531",
+    "published_at": "2026-12-25T07:13:46.694Z"
+  },
+  {
+    "number": 5532,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cooperage-hoop_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5532",
+    "published_at": "2026-12-25T07:13:52.410Z"
+  },
+  {
+    "number": 5533,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/copper-etcher_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5533",
+    "published_at": "2026-12-25T07:13:57.949Z"
+  },
+  {
+    "number": 5534,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/coracle-eddy_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5534",
+    "published_at": "2026-12-25T07:14:03.479Z"
+  },
+  {
+    "number": 5535,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/core-sampler_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5535",
+    "published_at": "2026-12-25T07:14:08.973Z"
+  },
+  {
+    "number": 5536,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cork-bark_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5536",
+    "published_at": "2026-12-25T07:14:14.476Z"
+  },
+  {
+    "number": 5537,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cosmic-orbit-slingshot_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5537",
+    "published_at": "2026-12-25T07:14:19.963Z"
+  },
+  {
+    "number": 5538,
+    "title": "[Fix/Graphics]: Add High-DPI devicePixelRatio Canvas Scaling in games/cosmic-surge_debasmita",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5538",
+    "published_at": "2026-12-25T07:14:25.453Z"
+  },
+  {
+    "number": 5549,
+    "title": "[Feature/Loader]: Theme-Aware Gaming Boot Splash & Page Transition Loader Across All Active Palettes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5549",
+    "published_at": "2026-12-25T09:41:51.542Z"
+  },
+  {
+    "number": 5550,
+    "title": "[Fix/Leaderboard]: Mobile Card Layout & Pinned Identity Columns for Standings Table Below 640px",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5550",
+    "published_at": "2026-12-25T09:41:57.077Z"
+  },
+  {
+    "number": 5551,
+    "title": "[Fix/Leaderboard]: Theme-Matched Styling & Light-Mode Contrast for Toolbar, Repo Input, Sync Status, and Switcher",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5551",
+    "published_at": "2026-12-25T09:42:02.642Z"
+  },
+  {
+    "number": 5552,
+    "title": "[Fix/Leaderboard]: Reconcile Conflicting Podium Grid & Breakpoint Rules Across style.css, pages.css, and leaderboard.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5552",
+    "published_at": "2026-12-25T09:42:08.231Z"
+  },
+  {
+    "number": 5553,
+    "title": "[Fix/Leaderboard]: Add Shimmer Loading Skeletons & Interactive Retry State During GitHub API Sync",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5553",
+    "published_at": "2026-12-25T09:42:13.742Z"
+  },
+  {
+    "number": 5554,
+    "title": "[Fix/Leaderboard]: Synchronize Admin Spotlight Live Stats, Authored Game Counts, and Trophy Card Binding",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5554",
+    "published_at": "2026-12-25T09:42:19.281Z"
+  },
+  {
+    "number": 5555,
+    "title": "[Fix/Leaderboard]: Responsive Table Header Controls, Search Clear Button & Tier Filter Scroll Indicators",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5555",
+    "published_at": "2026-12-25T09:42:24.862Z"
+  },
+  {
+    "number": 5556,
+    "title": "[Fix/Leaderboard]: Audit Author Games Drawer Focus Trap, Mobile Bottom-Sheet UX, and Theme Parity",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5556",
+    "published_at": "2026-12-25T09:42:30.460Z"
+  },
+  {
+    "number": 5557,
+    "title": "[Fix/Leaderboard]: Responsive Layout Overhaul for Engine Explainer Grid, Point Banner & Pagination Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5557",
+    "published_at": "2026-12-25T09:42:35.998Z"
+  },
+  {
+    "number": 5558,
+    "title": "[Enhancement/Leaderboard]: Add Interactive Score Formula Breakdown & Live Filtered Count Badge in Standings",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5558",
+    "published_at": "2026-12-25T09:42:41.479Z"
+  },
+  {
+    "number": 5559,
+    "title": "[Perf/Leaderboard]: Audit Script Loading Order & Batch DOM/Icon Updates During Table & Podium Renders",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5559",
+    "published_at": "2026-12-25T09:50:34.210Z"
+  },
+  {
+    "number": 5560,
+    "title": "[Fix/Footer]: Restore Missing Global Site Footer Component on docs.html",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5560",
+    "published_at": "2026-12-25T09:50:39.674Z"
+  },
+  {
+    "number": 5561,
+    "title": "[Fix/Footer]: Align 404.html Footer Structure with Full 3-Column Site Footer & Legal Links",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5561",
+    "published_at": "2026-12-25T09:50:45.141Z"
+  },
+  {
+    "number": 5562,
+    "title": "[Fix/Footer]: Replace External GitHub Blob URLs with Local Contributing & Code of Conduct Routes Across Footers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5562",
+    "published_at": "2026-12-25T09:50:50.629Z"
+  },
+  {
+    "number": 5563,
+    "title": "[Fix/Footer]: Fix Light-Mode & Custom-Theme Contrast on Footer Headings and Admin Strip",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5563",
+    "published_at": "2026-12-25T09:50:56.166Z"
+  },
+  {
+    "number": 5564,
+    "title": "[Fix/Footer]: Mobile Touch Targets, Tablet 2-Column Grid Balance & Mobile Dock Bottom Clearance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5564",
+    "published_at": "2026-12-25T09:51:37.448Z"
+  },
+  {
+    "number": 5565,
+    "title": "[Fix/Navbar]: Point Navbar 'Contributor Guide' Links to Local contributing.html Consistently Across All Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5565",
+    "published_at": "2026-12-25T09:51:43.012Z"
+  },
+  {
+    "number": 5566,
+    "title": "[Fix/Navbar]: Unify Theme Studio Palette Persistence & Feature Scripts Across FAQs, Contributing, Legal & 404 Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5566",
+    "published_at": "2026-12-25T09:51:48.531Z"
+  },
+  {
+    "number": 5567,
+    "title": "[Fix/Navbar]: Fix Laptop Viewport (1281px–1440px) Nav Spacing & Action Pill Crowding",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5567",
+    "published_at": "2026-12-25T09:51:54.034Z"
+  },
+  {
+    "number": 5568,
+    "title": "[Fix/Navbar]: Auto-Close Mobile Nav Drawer Above 1280px Resize & Synchronize Active Route Highlights",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5568",
+    "published_at": "2026-12-25T09:51:59.591Z"
+  },
+  {
+    "number": 5569,
+    "title": "[Enhancement/Navbar]: Add Global Skip-Link Polish, Keyboard Shortcut Help Button & Consistent Subpage Navbar Actions",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5569",
+    "published_at": "2026-12-25T09:52:05.143Z"
+  },
+  {
+    "number": 5570,
+    "title": "[Enhancement/Layout]: Eliminate Horizontal Overflow & Long Code/URL Blowouts on 320px–390px Mobile Screens",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5570",
+    "published_at": "2026-12-25T09:52:10.706Z"
+  },
+  {
+    "number": 5571,
+    "title": "[Enhancement/Layout]: Upgrade docs.html Tablet/Mobile Sidebar TOC Drawer & Scrollable Spec Table Framing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5571",
+    "published_at": "2026-12-25T09:52:16.253Z"
+  },
+  {
+    "number": 5572,
+    "title": "[Enhancement/Layout]: Balanced 2-Column Tablet Grid (768px–1024px) for Game Grid, Feature Labs & Admin Overview",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5572",
+    "published_at": "2026-12-25T09:52:21.771Z"
+  },
+  {
+    "number": 5573,
+    "title": "[Enhancement/Layout]: Short-Viewport & Mobile Landscape Orientation Adaptation Across Modals and Hero",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5573",
+    "published_at": "2026-12-25T09:52:27.286Z"
+  },
+  {
+    "number": 5574,
+    "title": "[Enhancement/Layout]: Enforce 44px Minimum Touch Targets & Ergonomic Wrapping Across Category Pills & A-Z Jump Bar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5574",
+    "published_at": "2026-12-25T09:57:17.659Z"
+  },
+  {
+    "number": 5575,
+    "title": "[Enhancement/Layout]: Improve Reading Measure, Accordion Spacing & Card Balance Across FAQ, Contributing & Legal Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5575",
+    "published_at": "2026-12-25T09:57:23.224Z"
+  },
+  {
+    "number": 5576,
+    "title": "[Enhancement/UI]: Upgrade Game Cards with Crisp Glass Surface Depth, Category Accent Border & Smooth Hover Lift",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5576",
+    "published_at": "2026-12-25T09:57:28.822Z"
+  },
+  {
+    "number": 5577,
+    "title": "[Enhancement/UI]: GPU-Composited Spring Transitions & Backdrop Blur Polish for All Site Modals & Drawers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5577",
+    "published_at": "2026-12-25T09:57:34.373Z"
+  },
+  {
+    "number": 5578,
+    "title": "[Enhancement/Animation]: Micro-Interactive Filter Pills, Tactile Button Press States & Search Focus Beam",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5578",
+    "published_at": "2026-12-25T09:57:39.929Z"
+  },
+  {
+    "number": 5579,
+    "title": "[Enhancement/UI]: Normalize Hardcoded Hex Colors in Component Stylesheets to Semantic Theme Variables",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5579",
+    "published_at": "2026-12-25T09:57:45.428Z"
+  },
+  {
+    "number": 5580,
+    "title": "[Enhancement/UI]: Coordinated Staggered Reveal Animations for Hub Sections, Hero Badges & FAQ Cards",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5580",
+    "published_at": "2026-12-25T09:57:50.945Z"
+  },
+  {
+    "number": 5581,
+    "title": "[Enhancement/UI]: Transform 404.html Into a Theme-Synced Retro 'Lost Cartridge' Recovery Hub",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5581",
+    "published_at": "2026-12-25T09:57:56.532Z"
+  },
+  {
+    "number": 5582,
+    "title": "[Enhancement/GameLoader]: Make In-Modal #game-loader-skeleton Theme-Aware with Game Title & Launch Progress Telemetry",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5582",
+    "published_at": "2026-12-25T09:58:02.133Z"
+  },
+  {
+    "number": 5583,
+    "title": "[Fix/GameLoader]: Remove Duplicate buildIsolatedGameUrl Function & Guard Fast Game-Switch Listener Races in app.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5583",
+    "published_at": "2026-12-25T09:58:07.669Z"
+  },
+  {
+    "number": 5584,
+    "title": "[Enhancement/GameLoader]: Contextual Error Diagnostics, Elapsed Countdown & Theme-Safe Boundary UI in Game Modal",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5584",
+    "published_at": "2026-12-25T09:59:44.611Z"
+  },
+  {
+    "number": 5585,
+    "title": "[Fix/GameLoader]: Improve embed.html Initial Boot Stage, Invalid-ID Recovery & Mobile Touch Framing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5585",
+    "published_at": "2026-12-25T09:59:50.347Z"
+  },
+  {
+    "number": 5586,
+    "title": "[Enhancement/Perf]: Hover-Intent Prefetch for Game Entrypoints & Non-Blocking Font/Registry Scheduling",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5586",
+    "published_at": "2026-12-25T09:59:55.812Z"
+  },
+  {
+    "number": 5587,
+    "title": "[Chore/Cleanup]: Remove 4 Dead Unreferenced CSS Stylesheets in assets/css/ (~47.6 KB Unused Code)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5587",
+    "published_at": "2026-12-25T10:00:01.382Z"
+  },
+  {
+    "number": 5588,
+    "title": "[Chore/Cleanup]: Prune 18 Redundant CORE_SKIP Duplicate Feature Folders in features/ (49 Files / ~1.47 MB Bloat)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5588",
+    "published_at": "2026-12-25T10:00:06.992Z"
+  },
+  {
+    "number": 5589,
+    "title": "[Chore/Cleanup]: Remove 54 Obsolete assets/standalone/ Entries From scripts/tests/issue-regressions.json",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5589",
+    "published_at": "2026-12-25T10:00:12.925Z"
+  },
+  {
+    "number": 5590,
+    "title": "[Chore/Cleanup]: Deduplicate 3 Copy-Pasted Virtual Touch Controller Loader Blocks in assets/js/app.js",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5590",
+    "published_at": "2026-12-25T10:00:18.909Z"
+  },
+  {
+    "number": 5591,
+    "title": "[Chore/Cleanup]: Strip Trailing Auto-Stamped Issue Audit Comments Across All 10 Root HTML Files",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5591",
+    "published_at": "2026-12-25T10:00:24.561Z"
+  },
+  {
+    "number": 5592,
+    "title": "[Chore/Cleanup]: Replace Legacy 260 KB brand-logo.png Reference with WebP & Deduplicate favicon.ico",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5592",
+    "published_at": "2026-12-25T10:00:30.488Z"
+  },
+  {
+    "number": 5593,
+    "title": "[Chore/Cleanup]: Consolidate Duplicate @media (prefers-reduced-motion) & Ad-Hoc Issue Blocks in pages.css & style.css",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5593",
+    "published_at": "2026-12-25T10:00:36.399Z"
+  },
+  {
+    "number": 5594,
+    "title": "[Enhancement/NSOC26]: Replace Static Hero/Docs Stats with Dynamic Registry-Computed NSOC 2026 Platform Counters",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5594",
+    "published_at": "2026-12-25T13:13:43.933Z"
+  },
+  {
+    "number": 5595,
+    "title": "[Enhancement/NSOC26]: Unified NSOC 2026 Program Identity Banner, Contributor Track Card & Event Copy Refresh",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5595",
+    "published_at": "2026-12-25T13:13:49.455Z"
+  },
+  {
+    "number": 5596,
+    "title": "[Enhancement/NSOC26]: Sync OpenGraph, Twitter Cards, Schema.org JSON-LD & PWA Metadata for NSOC 2026",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5596",
+    "published_at": "2026-12-25T13:13:54.932Z"
+  },
+  {
+    "number": 5597,
+    "title": "[Enhancement/NSOC26]: Align CONTRIBUTING.md, README.md, contributing.html & docs.html with Current NSOC 2026 Workflow",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5597",
+    "published_at": "2026-12-25T13:14:00.459Z"
+  },
+  {
+    "number": 5598,
+    "title": "[Enhancement/NSOC26]: Link Game Card Author Chips Directly to Hall of Fame Filtered Profile Drawer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5598",
+    "published_at": "2026-12-25T13:14:05.992Z"
+  },
+  {
+    "number": 5599,
+    "title": "[New Game]: 'Orbit Foundry' — Gravitational Slingshot Factory & Orbital Debris Collector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5599",
+    "published_at": "2026-12-25T13:14:11.568Z"
+  },
+  {
+    "number": 5600,
+    "title": "[New Game]: 'Maglev Switchboard' — High-Speed Rail Junction Router & Signal Dispatcher",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5600",
+    "published_at": "2026-12-25T13:14:17.095Z"
+  },
+  {
+    "number": 5601,
+    "title": "[New Game]: 'Subsea Sonar' — Bathymetric Echo Navigation & Abyssal Trench Escape",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5601",
+    "published_at": "2026-12-25T13:14:22.615Z"
+  },
+  {
+    "number": 5602,
+    "title": "[New Game]: 'Clockwork Courier' — Synchronized Gear-Train Momentum Platformer & Watchtower Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5602",
+    "published_at": "2026-12-25T13:14:28.198Z"
+  },
+  {
+    "number": 5603,
+    "title": "[New Game]: 'Canyon Glider' — Thermal Updraft Soaring & Wind-Shear Stunt Runner",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5603",
+    "published_at": "2026-12-25T13:14:33.751Z"
+  },
+  {
+    "number": 5604,
+    "title": "[New Game]: 'Volt Mosaic' — Circuit Topology Relay & Capacitor Overload Strategy Game",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5604",
+    "published_at": "2026-12-25T13:23:51.287Z"
+  },
+  {
+    "number": 5605,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/apogee-kick_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5605",
+    "published_at": "2026-12-25T13:24:32.358Z"
+  },
+  {
+    "number": 5606,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/aqueduct-siphon_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5606",
+    "published_at": "2026-12-25T13:24:37.940Z"
+  },
+  {
+    "number": 5607,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/arch-keystone_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5607",
+    "published_at": "2026-12-25T13:24:43.527Z"
+  },
+  {
+    "number": 5608,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/archimedes-screw_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5608",
+    "published_at": "2026-12-25T13:24:49.027Z"
+  },
+  {
+    "number": 5609,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/ashlar-vault_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5609",
+    "published_at": "2026-12-25T13:24:54.623Z"
+  },
+  {
+    "number": 5610,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/astrolabe-navigator_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5610",
+    "published_at": "2026-12-25T13:25:00.235Z"
+  },
+  {
+    "number": 5611,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/autogyro-mail_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5611",
+    "published_at": "2026-12-25T13:25:05.748Z"
+  },
+  {
+    "number": 5612,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bale-stitcher_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5612",
+    "published_at": "2026-12-25T13:25:11.278Z"
+  },
+  {
+    "number": 5613,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/ballast-trim_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5613",
+    "published_at": "2026-12-25T13:25:16.798Z"
+  },
+  {
+    "number": 5614,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/balloon-burn_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5614",
+    "published_at": "2026-12-25T13:39:13.145Z"
+  },
+  {
+    "number": 5615,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bamboo-tippler_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5615",
+    "published_at": "2026-12-25T13:39:18.677Z"
+  },
+  {
+    "number": 5616,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/barograph-drum_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5616",
+    "published_at": "2026-12-25T13:39:24.206Z"
+  },
+  {
+    "number": 5617,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/basalt-columns_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5617",
+    "published_at": "2026-12-25T13:39:29.865Z"
+  },
+  {
+    "number": 5618,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bascule-ferry_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5618",
+    "published_at": "2026-12-25T13:39:35.388Z"
+  },
+  {
+    "number": 5619,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bastion-siege_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5619",
+    "published_at": "2026-12-25T13:39:40.894Z"
+  },
+  {
+    "number": 5620,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/beacon-buoy_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5620",
+    "published_at": "2026-12-25T13:39:46.450Z"
+  },
+  {
+    "number": 5621,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bell-buoy_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5621",
+    "published_at": "2026-12-25T13:39:51.934Z"
+  },
+  {
+    "number": 5622,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bell-telegraph_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5622",
+    "published_at": "2026-12-25T13:39:57.522Z"
+  },
+  {
+    "number": 5623,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bellfoundry-mold_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5623",
+    "published_at": "2026-12-25T13:40:03.003Z"
+  },
+  {
+    "number": 5624,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bellows-anvil_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5624",
+    "published_at": "2026-12-25T13:41:04.303Z"
+  },
+  {
+    "number": 5625,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bellows-hearth_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5625",
+    "published_at": "2026-12-25T13:41:09.863Z"
+  },
+  {
+    "number": 5626,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bellringer-peal_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5626",
+    "published_at": "2026-12-25T13:41:15.475Z"
+  },
+  {
+    "number": 5627,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bilge-sweeper_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5627",
+    "published_at": "2026-12-25T13:41:20.962Z"
+  },
+  {
+    "number": 5628,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/binnacle-spheres_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5628",
+    "published_at": "2026-12-25T13:41:26.507Z"
+  },
+  {
+    "number": 5629,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/bronze-founding_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5629",
+    "published_at": "2026-12-25T13:41:32.073Z"
+  },
+  {
+    "number": 5630,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/camera-obscura_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5630",
+    "published_at": "2026-12-25T13:41:37.593Z"
+  },
+  {
+    "number": 5631,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/camphor-skiff_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5631",
+    "published_at": "2026-12-25T13:41:43.027Z"
+  },
+  {
+    "number": 5632,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/canal-sluice_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5632",
+    "published_at": "2026-12-25T13:41:48.428Z"
+  },
+  {
+    "number": 5633,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/canal-tug_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5633",
+    "published_at": "2026-12-25T13:41:53.873Z"
+  },
+  {
+    "number": 5634,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/capstan-anchor_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5634",
+    "published_at": "2026-12-25T13:43:16.791Z"
+  },
+  {
+    "number": 5635,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/capstan-breakwater_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5635",
+    "published_at": "2026-12-25T13:43:22.328Z"
+  },
+  {
+    "number": 5636,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/capstan-warp_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5636",
+    "published_at": "2026-12-25T13:43:27.841Z"
+  },
+  {
+    "number": 5637,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/capstan-winch_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5637",
+    "published_at": "2026-12-25T13:43:33.369Z"
+  },
+  {
+    "number": 5638,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/carburetor-dyno_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5638",
+    "published_at": "2026-12-25T13:43:38.954Z"
+  },
+  {
+    "number": 5639,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/cargo-crane_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5639",
+    "published_at": "2026-12-25T13:43:44.474Z"
+  },
+  {
+    "number": 5640,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/cartographer-contour_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5640",
+    "published_at": "2026-12-25T13:43:49.999Z"
+  },
+  {
+    "number": 5641,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/cask-cooper_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5641",
+    "published_at": "2026-12-25T13:43:55.550Z"
+  },
+  {
+    "number": 5642,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/catapult-counterpoise_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5642",
+    "published_at": "2026-12-25T13:44:01.055Z"
+  },
+  {
+    "number": 5643,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/catenary-bridge_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5643",
+    "published_at": "2026-12-25T13:44:06.580Z"
+  },
+  {
+    "number": 5644,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/channel-buoy_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5644",
+    "published_at": "2026-12-25T13:46:18.229Z"
+  },
+  {
+    "number": 5645,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/chime-nodal_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5645",
+    "published_at": "2026-12-25T13:46:23.767Z"
+  },
+  {
+    "number": 5646,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/chroma-tear_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5646",
+    "published_at": "2026-12-25T13:46:29.568Z"
+  },
+  {
+    "number": 5647,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/chrono-domino-fall_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5647",
+    "published_at": "2026-12-25T13:46:35.124Z"
+  },
+  {
+    "number": 5648,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/chrono-heist_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5648",
+    "published_at": "2026-12-25T13:46:40.584Z"
+  },
+  {
+    "number": 5649,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/chrono-laser-mirror_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5649",
+    "published_at": "2026-12-25T13:46:46.094Z"
+  },
+  {
+    "number": 5650,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/chronometer-cage_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5650",
+    "published_at": "2026-12-25T13:46:51.637Z"
+  },
+  {
+    "number": 5651,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/cipher-signal_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5651",
+    "published_at": "2026-12-25T13:46:57.199Z"
+  },
+  {
+    "number": 5652,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/circuit-hashi_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5652",
+    "published_at": "2026-12-25T13:47:02.736Z"
+  },
+  {
+    "number": 5653,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/clavichord-bebung_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5653",
+    "published_at": "2026-12-25T13:47:08.282Z"
+  },
+  {
+    "number": 5654,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/clockwork-beacon_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5654",
+    "published_at": "2026-12-25T13:51:27.866Z"
+  },
+  {
+    "number": 5655,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/clockwork-escapement_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5655",
+    "published_at": "2026-12-25T13:51:33.401Z"
+  },
+  {
+    "number": 5656,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/cloisonne-frit_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5656",
+    "published_at": "2026-12-25T13:51:38.918Z"
+  },
+  {
+    "number": 5657,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/coffer-caisson_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5657",
+    "published_at": "2026-12-25T13:51:44.428Z"
+  },
+  {
+    "number": 5658,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/cofferdam-pump_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5658",
+    "published_at": "2026-12-25T13:51:50.003Z"
+  },
+  {
+    "number": 5659,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/cog-railway_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5659",
+    "published_at": "2026-12-25T13:51:55.496Z"
+  },
+  {
+    "number": 5660,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/compass-rose_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5660",
+    "published_at": "2026-12-25T13:52:01.018Z"
+  },
+  {
+    "number": 5661,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/coolant-flow_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5661",
+    "published_at": "2026-12-25T13:52:06.505Z"
+  },
+  {
+    "number": 5662,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/cooperage-hoop_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5662",
+    "published_at": "2026-12-25T13:52:12.085Z"
+  },
+  {
+    "number": 5663,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/copper-etcher_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5663",
+    "published_at": "2026-12-25T13:52:17.508Z"
+  },
+  {
+    "number": 5664,
+    "title": "[Fix/Mobile]: Add touch-action: none to Prevent Accidental Scrolling in games/coracle-eddy_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5664",
+    "published_at": "2026-12-25T13:54:51.333Z"
+  },
+  {
+    "number": 5665,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-stacker_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5665",
+    "published_at": "2026-12-25T13:54:56.828Z"
+  },
+  {
+    "number": 5666,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-sub-abyss_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5666",
+    "published_at": "2026-12-25T13:55:02.296Z"
+  },
+  {
+    "number": 5667,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-swarm-assault_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5667",
+    "published_at": "2026-12-25T13:55:07.896Z"
+  },
+  {
+    "number": 5668,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-tanks_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5668",
+    "published_at": "2026-12-25T13:55:13.347Z"
+  },
+  {
+    "number": 5669,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-traffic-control_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5669",
+    "published_at": "2026-12-25T13:55:18.780Z"
+  },
+  {
+    "number": 5670,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/cyber-typer_hrshjswniii",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5670",
+    "published_at": "2026-12-25T13:55:24.226Z"
+  },
+  {
+    "number": 5671,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/dam-spillway_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5671",
+    "published_at": "2026-12-25T13:55:29.723Z"
+  },
+  {
+    "number": 5672,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/deep-bore_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5672",
+    "published_at": "2026-12-25T13:55:35.214Z"
+  },
+  {
+    "number": 5673,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/derrick-barge_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5673",
+    "published_at": "2026-12-25T13:55:40.776Z"
+  },
+  {
+    "number": 5674,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/derrick-rig_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5674",
+    "published_at": "2026-12-25T14:23:42.845Z"
+  },
+  {
+    "number": 5675,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/diaphragm-valve_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5675",
+    "published_at": "2026-12-25T14:23:48.470Z"
+  },
+  {
+    "number": 5676,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/dike-brush_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5676",
+    "published_at": "2026-12-25T14:23:54.080Z"
+  },
+  {
+    "number": 5677,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/diopter-lens_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5677",
+    "published_at": "2026-12-25T14:23:59.713Z"
+  },
+  {
+    "number": 5678,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/dividing-head_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5678",
+    "published_at": "2026-12-25T14:24:05.333Z"
+  },
+  {
+    "number": 5679,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/diving-bell_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5679",
+    "published_at": "2026-12-25T14:24:10.968Z"
+  },
+  {
+    "number": 5680,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/double-action-harp_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5680",
+    "published_at": "2026-12-25T14:24:16.528Z"
+  },
+  {
+    "number": 5681,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/dovecote-cipher_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5681",
+    "published_at": "2026-12-25T14:24:22.164Z"
+  },
+  {
+    "number": 5682,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/dovetail-kerf_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5682",
+    "published_at": "2026-12-25T14:24:27.749Z"
+  },
+  {
+    "number": 5683,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/drawbridge-keeper_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5683",
+    "published_at": "2026-12-25T14:24:33.613Z"
+  },
+  {
+    "number": 5684,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/drawbridge-winch_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5684",
+    "published_at": "2026-12-25T14:36:55.345Z"
+  },
+  {
+    "number": 5685,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/dredge-ladder_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5685",
+    "published_at": "2026-12-25T14:37:00.848Z"
+  },
+  {
+    "number": 5686,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/dry-stone_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5686",
+    "published_at": "2026-12-25T14:37:06.361Z"
+  },
+  {
+    "number": 5687,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/drydock-blocks_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5687",
+    "published_at": "2026-12-25T14:37:11.868Z"
+  },
+  {
+    "number": 5688,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/drydock-caisson_pratikadamas",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5688",
+    "published_at": "2026-12-25T14:37:17.364Z"
+  },
+  {
+    "number": 5689,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/echo-cavern_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5689",
+    "published_at": "2026-12-25T14:37:22.899Z"
+  },
+  {
+    "number": 5690,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/echo-chamber_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5690",
+    "published_at": "2026-12-25T14:37:28.401Z"
+  },
+  {
+    "number": 5691,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/echolocator-bat_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5691",
+    "published_at": "2026-12-25T14:37:33.841Z"
+  },
+  {
+    "number": 5692,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/eddy-current_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5692",
+    "published_at": "2026-12-25T14:37:39.318Z"
+  },
+  {
+    "number": 5693,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/electromagnet-crane_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5693",
+    "published_at": "2026-12-25T14:37:44.808Z"
+  },
+  {
+    "number": 5694,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/ember-trail_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5694",
+    "published_at": "2026-12-25T14:42:34.373Z"
+  },
+  {
+    "number": 5695,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/enigma-rotor_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5695",
+    "published_at": "2026-12-25T14:42:39.817Z"
+  },
+  {
+    "number": 5696,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/erosion-weir_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5696",
+    "published_at": "2026-12-25T14:42:45.252Z"
+  },
+  {
+    "number": 5697,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/escapement-watch_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5697",
+    "published_at": "2026-12-25T14:42:50.732Z"
+  },
+  {
+    "number": 5698,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/expansion-joint_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5698",
+    "published_at": "2026-12-25T14:42:56.186Z"
+  },
+  {
+    "number": 5699,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/ferryhawser_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5699",
+    "published_at": "2026-12-25T14:43:01.646Z"
+  },
+  {
+    "number": 5700,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/ferryman-cross_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5700",
+    "published_at": "2026-12-25T14:43:07.106Z"
+  },
+  {
+    "number": 5701,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/fibreloom-shuttle_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5701",
+    "published_at": "2026-12-25T14:43:12.556Z"
+  },
+  {
+    "number": 5702,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/flashlight-crypt_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5702",
+    "published_at": "2026-12-25T14:43:17.998Z"
+  },
+  {
+    "number": 5703,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/flax-retting_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5703",
+    "published_at": "2026-12-25T14:43:23.488Z"
+  },
+  {
+    "number": 5704,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/flint-knapper_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5704",
+    "published_at": "2026-12-25T14:49:29.108Z"
+  },
+  {
+    "number": 5705,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/flint-knapping_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5705",
+    "published_at": "2026-12-25T14:49:40.578Z"
+  },
+  {
+    "number": 5706,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/flume-logjam_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5706",
+    "published_at": "2026-12-25T14:49:46.207Z"
+  },
+  {
+    "number": 5707,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/flywheel-bus_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5707",
+    "published_at": "2026-12-25T14:49:51.812Z"
+  },
+  {
+    "number": 5708,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/foghorn-beacon_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5708",
+    "published_at": "2026-12-25T14:49:57.396Z"
+  },
+  {
+    "number": 5709,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/fogsignal-diaphone_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5709",
+    "published_at": "2026-12-25T14:50:03.016Z"
+  },
+  {
+    "number": 5710,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/foucault-ring_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5710",
+    "published_at": "2026-12-25T14:50:08.658Z"
+  },
+  {
+    "number": 5711,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/foundry-ladle_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5711",
+    "published_at": "2026-12-25T14:50:14.317Z"
+  },
+  {
+    "number": 5712,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/frost-pane_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5712",
+    "published_at": "2026-12-25T14:50:19.951Z"
+  },
+  {
+    "number": 5713,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/funicular-haul_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5713",
+    "published_at": "2026-12-25T14:50:25.551Z"
+  },
+  {
+    "number": 5714,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/funicular-vault_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5714",
+    "published_at": "2026-12-25T14:54:38.524Z"
+  },
+  {
+    "number": 5715,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/furnace-bessemer_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5715",
+    "published_at": "2026-12-25T14:54:43.965Z"
+  },
+  {
+    "number": 5716,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/gaff-halyard_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5716",
+    "published_at": "2026-12-25T14:54:49.470Z"
+  },
+  {
+    "number": 5717,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/gantry-crane_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5717",
+    "published_at": "2026-12-25T14:54:54.914Z"
+  },
+  {
+    "number": 5718,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/gantry-trimmer_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5718",
+    "published_at": "2026-12-25T14:55:00.378Z"
+  },
+  {
+    "number": 5719,
+    "title": "[Fix/A11y]: Add Keyboard :focus-visible Outlines to Controls in games/gearbox-shift_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5719",
+    "published_at": "2026-12-25T14:55:05.819Z"
+  },
+  {
+    "number": 5720,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/beacon-buoy_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5720",
+    "published_at": "2026-12-25T14:55:11.269Z"
+  },
+  {
+    "number": 5721,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/bio-hazard_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5721",
+    "published_at": "2026-12-25T14:55:16.719Z"
+  },
+  {
+    "number": 5722,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/boiler-stoker_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5722",
+    "published_at": "2026-12-25T14:55:22.180Z"
+  },
+  {
+    "number": 5723,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/buon-fresco_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5723",
+    "published_at": "2026-12-25T14:55:27.684Z"
+  },
+  {
+    "number": 5724,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cable-sheave_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5724",
+    "published_at": "2026-12-25T14:58:34.908Z"
+  },
+  {
+    "number": 5725,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cablecar-grip_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5725",
+    "published_at": "2026-12-25T14:58:40.375Z"
+  },
+  {
+    "number": 5726,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/calender-roll_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5726",
+    "published_at": "2026-12-25T14:58:45.823Z"
+  },
+  {
+    "number": 5727,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/catapult-counterpoise_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5727",
+    "published_at": "2026-12-25T14:58:51.282Z"
+  },
+  {
+    "number": 5728,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/channel-buoy_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5728",
+    "published_at": "2026-12-25T14:58:56.767Z"
+  },
+  {
+    "number": 5729,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/chronometer-cage_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5729",
+    "published_at": "2026-12-25T14:59:02.350Z"
+  },
+  {
+    "number": 5730,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cipher-garden_joitapaul",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5730",
+    "published_at": "2026-12-25T14:59:07.800Z"
+  },
+  {
+    "number": 5731,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/cyber-tower-defense_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5731",
+    "published_at": "2026-12-25T14:59:13.301Z"
+  },
+  {
+    "number": 5732,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/echo-cavern_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5732",
+    "published_at": "2026-12-25T14:59:18.775Z"
+  },
+  {
+    "number": 5733,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/glassblower-loop_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5733",
+    "published_at": "2026-12-25T14:59:24.250Z"
+  },
+  {
+    "number": 5735,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/grain-auger_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5735",
+    "published_at": "2026-12-25T16:12:11.497Z"
+  },
+  {
+    "number": 5736,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/gravity-well_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5736",
+    "published_at": "2026-12-25T16:12:16.953Z"
+  },
+  {
+    "number": 5737,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/gyro-courier_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5737",
+    "published_at": "2026-12-25T16:12:22.443Z"
+  },
+  {
+    "number": 5738,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/gyro-monowheel_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5738",
+    "published_at": "2026-12-25T16:12:27.912Z"
+  },
+  {
+    "number": 5739,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/harbor-pilot_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5739",
+    "published_at": "2026-12-25T16:12:33.434Z"
+  },
+  {
+    "number": 5740,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/heliograph-mirror_pratik",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5740",
+    "published_at": "2026-12-25T16:12:38.943Z"
+  },
+  {
+    "number": 5741,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/heliostat-array_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5741",
+    "published_at": "2026-12-25T16:12:44.522Z"
+  },
+  {
+    "number": 5742,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/hex-match_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5742",
+    "published_at": "2026-12-25T16:12:49.971Z"
+  },
+  {
+    "number": 5743,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/hydraulic-ram_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5743",
+    "published_at": "2026-12-25T16:12:55.477Z"
+  },
+  {
+    "number": 5744,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/hydrofoil-craft_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5744",
+    "published_at": "2026-12-25T16:13:00.990Z"
+  },
+  {
+    "number": 5745,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/icebreaker-hull_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5745",
+    "published_at": "2026-12-25T16:29:46.301Z"
+  },
+  {
+    "number": 5746,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/interlock-frame_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5746",
+    "published_at": "2026-12-25T16:29:51.841Z"
+  },
+  {
+    "number": 5747,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/ion-thruster_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5747",
+    "published_at": "2026-12-25T16:29:57.314Z"
+  },
+  {
+    "number": 5748,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/jetty-dredger_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5748",
+    "published_at": "2026-12-25T16:30:02.837Z"
+  },
+  {
+    "number": 5749,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/karst-siphon_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5749",
+    "published_at": "2026-12-25T16:30:08.430Z"
+  },
+  {
+    "number": 5750,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/keelhauler-reef_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5750",
+    "published_at": "2026-12-25T16:30:13.909Z"
+  },
+  {
+    "number": 5751,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/kelp-harvester_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5751",
+    "published_at": "2026-12-25T16:30:19.453Z"
+  },
+  {
+    "number": 5752,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/kelvin-dropper_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5752",
+    "published_at": "2026-12-25T16:30:24.938Z"
+  },
+  {
+    "number": 5753,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/kiln-master_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5753",
+    "published_at": "2026-12-25T16:30:30.481Z"
+  },
+  {
+    "number": 5754,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/kinetic-loom_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5754",
+    "published_at": "2026-12-25T16:30:35.900Z"
+  },
+  {
+    "number": 5755,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/kite-reel_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5755",
+    "published_at": "2026-12-25T16:33:02.502Z"
+  },
+  {
+    "number": 5756,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/klystron-radar_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5756",
+    "published_at": "2026-12-25T16:33:08.076Z"
+  },
+  {
+    "number": 5757,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lantern-slide_pratikadamas",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5757",
+    "published_at": "2026-12-25T16:33:13.621Z"
+  },
+  {
+    "number": 5758,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lathe-turner_pratikadamas",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5758",
+    "published_at": "2026-12-25T16:33:19.233Z"
+  },
+  {
+    "number": 5759,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lehr-anneal_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5759",
+    "published_at": "2026-12-25T16:33:24.792Z"
+  },
+  {
+    "number": 5760,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lens-grinder_chanchall26",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5760",
+    "published_at": "2026-12-25T16:33:30.331Z"
+  },
+  {
+    "number": 5761,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lidar-bathymetry_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5761",
+    "published_at": "2026-12-25T16:33:35.901Z"
+  },
+  {
+    "number": 5762,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lighthouse-lens_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5762",
+    "published_at": "2026-12-25T16:33:41.441Z"
+  },
+  {
+    "number": 5763,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lime-slaker_Babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5763",
+    "published_at": "2026-12-25T16:33:47.075Z"
+  },
+  {
+    "number": 5764,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/lineman-grid_babin123456",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5764",
+    "published_at": "2026-12-25T16:33:52.640Z"
+  },
+  {
+    "number": 5765,
+    "title": "[Fix/Lifecycle]: Handle ARCADEVERSE_TEARDOWN Loop & Timer Cleanup in games/locksmith-gears_babin",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5765",
+    "published_at": "2026-12-25T16:40:50.994Z"
+  },
+  {
+    "number": 5766,
+    "title": "[New Game]: 'Neon Ricochet' — Bank-shot neon laser pinball with rotating crystal bumpers, angle-preview reticle, and progressive combo multipliers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5766",
+    "published_at": "2026-12-25T16:47:45.097Z"
+  },
+  {
+    "number": 5767,
+    "title": "[New Game]: 'Starforge Harbor' — Zero-gravity orbital dockyard dispatcher guiding thruster tugs to dock incoming freighters without cross-lane collisions",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5767",
+    "published_at": "2026-12-25T16:47:50.595Z"
+  },
+  {
+    "number": 5768,
+    "title": "[New Game]: 'Pulse Weaver' — Dual-ring concentric synth beat-slicer where rotating gates align with polyrhythmic bass and treble pulses",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5768",
+    "published_at": "2026-12-25T16:47:56.124Z"
+  },
+  {
+    "number": 5769,
+    "title": "[New Game]: 'Glacier Drift' — Top-down Arctic ice-sheet rally racer featuring counter-steer slip physics, dynamic snowbank grip, and thermal turbo strips",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5769",
+    "published_at": "2026-12-25T16:48:01.715Z"
+  },
+  {
+    "number": 5770,
+    "title": "[New Game]: 'Rune Cascader' — Gravity-shifting hexagonal rune cluster puzzle where rotating board orientation triggers cascading elemental chain clears",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5770",
+    "published_at": "2026-12-25T16:48:07.209Z"
+  },
+  {
+    "number": 5771,
+    "title": "[New Game]: 'Shadow Courier' — Top-down stealth parcel runner weaving through sweeping rooftop searchlights and flickering neon streetlamps before dawn",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5771",
+    "published_at": "2026-12-25T16:48:12.691Z"
+  },
+  {
+    "number": 5772,
+    "title": "[New Game]: 'Turbine Surge' — Hydroelectric dam sluice and turbine load balancer managing reservoir head pressure during monsoon flash floods",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5772",
+    "published_at": "2026-12-25T16:48:18.194Z"
+  },
+  {
+    "number": 5773,
+    "title": "[New Game]: 'Plasma Pinion' — Twin-stick jetpack thruster dogfighter battling homing drones inside destructible cavern corridors",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5773",
+    "published_at": "2026-12-25T16:48:23.734Z"
+  },
+  {
+    "number": 5774,
+    "title": "[New Game]: 'Pixel Quarry' — Retro 8-bit drill-tank excavator digging falling boulder chains while dodging subterranean magma pockets",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5774",
+    "published_at": "2026-12-25T16:48:29.203Z"
+  },
+  {
+    "number": 5775,
+    "title": "[New Game]: 'Aero Slalom' — Alpine paraglider speedrunner carving tight wind-gates while riding visible thermal updraft columns",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5775",
+    "published_at": "2026-12-25T16:48:34.677Z"
+  },
+  {
+    "number": 5776,
+    "title": "[New Game]: 'Chrono Cog' — Clockwork gear-ratio assembly puzzle coupling brass pinions and escapement latches to power twin tower chimes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5776",
+    "published_at": "2026-12-25T16:49:53.387Z"
+  },
+  {
+    "number": 5777,
+    "title": "[New Game]: 'Cyber Billiards' — Magnetic neon cushion pool featuring warp portals, phase bumpers, and limited-shot trick clearances",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5777",
+    "published_at": "2026-12-25T16:49:59.025Z"
+  },
+  {
+    "number": 5778,
+    "title": "[New Game]: 'Skyrail Express' — Elevated city monorail switchboard where players toggle track junctions and station signals to prevent express gridlock",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5778",
+    "published_at": "2026-12-25T16:50:04.625Z"
+  },
+  {
+    "number": 5779,
+    "title": "[New Game]: 'Echo Diver' — Abyssal bathysphere explorer firing directional sonar pings to reveal cavern walls, hydrothermal vents, and sunken relics",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5779",
+    "published_at": "2026-12-25T16:50:10.284Z"
+  },
+  {
+    "number": 5780,
+    "title": "[New Game]: 'Synth Invaders' — Audio-reactive CRT vector formation shooter featuring rhythmic shield parries that reflect enemy plasma salvos",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5780",
+    "published_at": "2026-12-25T16:50:15.927Z"
+  },
+  {
+    "number": 5781,
+    "title": "[New Game]: 'Lava Vault' — Rising magma chamber climber with spring-loaded grapple boots, obsidian gates, and timed heat-vent boosts",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5781",
+    "published_at": "2026-12-25T16:50:21.592Z"
+  },
+  {
+    "number": 5782,
+    "title": "[New Game]: 'Prism Courier' — Three-lane optical hover-runner switching RGB wavelength shields on the fly to pass colored laser gates",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5782",
+    "published_at": "2026-12-25T16:50:27.232Z"
+  },
+  {
+    "number": 5783,
+    "title": "[New Game]: 'Dune Skimmer' — Desert wind-sailer carving canyon dune crests for air-time speed boosts while dodging shifting sandbars",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5783",
+    "published_at": "2026-12-25T16:50:32.768Z"
+  },
+  {
+    "number": 5784,
+    "title": "[New Game]: 'Signal Jammer' — Tactical frequency-hopping stealth grid where directional jammer cones blind patrolling cyber drones",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5784",
+    "published_at": "2026-12-25T16:50:38.370Z"
+  },
+  {
+    "number": 5785,
+    "title": "[New Game]: 'Meteor Catcher' — Orbital magnetic claw station swinging across a 180deg arc to snag falling ore meteors and deflect jagged debris",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5785",
+    "published_at": "2026-12-25T16:50:43.979Z"
+  },
+  {
+    "number": 5786,
+    "title": "[New Game]: 'Tidepool Tactics' — Turn-based coastal tidepool puzzle where raising or lowering water depth frees trapped hermit crabs toward ocean channels",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5786",
+    "published_at": "2026-12-25T17:40:27.594Z"
+  },
+  {
+    "number": 5787,
+    "title": "[New Game]: 'Vortex Hopper' — Orbital micro-planet jumper leaping cleanly between rotating gravity wells while dodging orbiting shard rings",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5787",
+    "published_at": "2026-12-25T17:40:33.322Z"
+  },
+  {
+    "number": 5788,
+    "title": "[New Game]: 'Quake Guard' — Structural seismic-damper builder tuning base isolators and cross-braces against multi-frequency earthquake waves",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5788",
+    "published_at": "2026-12-25T17:40:39.008Z"
+  },
+  {
+    "number": 5789,
+    "title": "[New Game]: 'Chord Striker' — Four-lane synthwave arpeggio striker chaining harmonic holds and slide chords for Web Audio chord progressions",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5789",
+    "published_at": "2026-12-25T17:40:44.632Z"
+  },
+  {
+    "number": 5790,
+    "title": "[New Game]: 'Frostbite Courier' — Blizzard dog-sled dasher leaping widening ice fissures and lighting warmth beacons across frozen tundra nights",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5790",
+    "published_at": "2026-12-25T17:40:50.407Z"
+  },
+  {
+    "number": 5791,
+    "title": "[New Game]: 'Alloy Smelter' — Precision metallurgy forge balancing bellows heat curves, quench timing, and rhythmic anvil strikes to grade blades",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5791",
+    "published_at": "2026-12-25T17:40:56.125Z"
+  },
+  {
+    "number": 5792,
+    "title": "[New Game]: 'Photon Pong' — Curved-paddle neon arena table tennis with spin curves, multi-ball portals, and magnetic power-shots",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5792",
+    "published_at": "2026-12-25T17:41:01.772Z"
+  },
+  {
+    "number": 5793,
+    "title": "[New Game]: 'Canopy Glider' — Rainforest treetop wind-glider catching rising warm air pockets and collecting glowing pollen orbs between branches",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5793",
+    "published_at": "2026-12-25T17:41:07.434Z"
+  },
+  {
+    "number": 5794,
+    "title": "[New Game]: 'Maze Cartographer' — Fog-of-war compass labyrinth where placing chalk breadcrumbs and mapping locked switches reveals the exit route",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5794",
+    "published_at": "2026-12-25T17:41:13.183Z"
+  },
+  {
+    "number": 5795,
+    "title": "[New Game]: 'Rocket Tether' — Twin-thruster lunar salvage lander hauling swinging cargo pods via spring-damped cable physics through crater cliffs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5795",
+    "published_at": "2026-12-25T17:41:18.833Z"
+  },
+  {
+    "number": 5796,
+    "title": "[New Game]: 'Signal Tower' — Desert solar-relay network puzzle linking hilltop transmitters with limited battery range and mirror repeaters",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5796",
+    "published_at": "2026-12-25T17:43:22.624Z"
+  },
+  {
+    "number": 5797,
+    "title": "[New Game]: 'Blade Disc' — Top-down cyber arena where one curved-throw energy disc ricochets off angled walls to shatter bot shields",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5797",
+    "published_at": "2026-12-25T17:43:28.166Z"
+  },
+  {
+    "number": 5798,
+    "title": "[New Game]: 'Tempo Rail' — Beat-quantized minecart switcher flipping rail gates on downbeats to dodge broken trestles and collect gold veins",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5798",
+    "published_at": "2026-12-25T17:43:33.662Z"
+  },
+  {
+    "number": 5799,
+    "title": "[New Game]: 'Hover Slalom' — Anti-gravity repulsor craft racing neon canyon chicanes using boost pads and plasma drift shields",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5799",
+    "published_at": "2026-12-25T17:43:39.151Z"
+  },
+  {
+    "number": 5800,
+    "title": "[New Game]: 'Sunken Foundry' — Brass valve & pneumatic pipe pressure puzzle balancing water levels to float sunken gears into dry dock",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5800",
+    "published_at": "2026-12-25T17:43:44.596Z"
+  },
+  {
+    "number": 5801,
+    "title": "[New Game]: 'Arcade Skee' — Classic inertial ramp skee-ball alley with flick velocity physics, rebound bumpers, and 1000-pt bonus pockets",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5801",
+    "published_at": "2026-12-25T17:43:50.126Z"
+  },
+  {
+    "number": 5802,
+    "title": "[New Game]: 'Laser Matrix' — Mirror-shield reflex survival arena angling a handheld deflector shield against crisscrossing turret laser sweeps",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5802",
+    "published_at": "2026-12-25T17:43:55.643Z"
+  },
+  {
+    "number": 5803,
+    "title": "[New Game]: 'Cinder Block' — Thermal cascade brick-breaker launching superheated embers that crack armored obsidian blocks with splash chains",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5803",
+    "published_at": "2026-12-25T17:44:01.156Z"
+  },
+  {
+    "number": 5804,
+    "title": "[New Game]: 'Orbit Skater' — Ring-track cyber skater snapping smoothly between inner and outer orbital rails to clear laser barriers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5804",
+    "published_at": "2026-12-25T17:44:06.702Z"
+  },
+  {
+    "number": 5805,
+    "title": "[New Game]: 'Beacon Watch' — Foggy coastal lighthouse operator sweeping twin spotlight beams to guide cargo vessels around shifting reef shoals",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5805",
+    "published_at": "2026-12-25T17:44:12.188Z"
+  },
+  {
+    "number": 5806,
+    "title": "[New Game]: 'Switchback Rally' — Technical top-down mountain pass rally managing brake heat, tire grip, and apex drift angles against ghost splits",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5806",
+    "published_at": "2026-12-25T17:45:39.876Z"
+  },
+  {
+    "number": 5807,
+    "title": "[New Game]: 'Harmonic Pipes' — Acoustic brass organ-pipe length and pressure divider puzzle matching target harmonic Web Audio chords",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5807",
+    "published_at": "2026-12-25T17:45:45.429Z"
+  },
+  {
+    "number": 5808,
+    "title": "[New Game]: 'Crate Stacker' — Swaying dockside gantry crane stacking magnetized shipping containers onto a bobbing ocean barge",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5808",
+    "published_at": "2026-12-25T17:45:50.890Z"
+  },
+  {
+    "number": 5809,
+    "title": "[New Game]: 'Bit Blaster' — Crisp 1-bit pocket LCD handheld shooter with boss bullet-curtain patterns and rapid dash invulnerability frames",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5809",
+    "published_at": "2026-12-25T17:45:56.291Z"
+  },
+  {
+    "number": 5810,
+    "title": "[New Game]: 'Cloud Shepherd' — Thermal valley wind-sculptor drawing air currents to herd rain clouds over parched farms while steering clear of lightning peaks",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5810",
+    "published_at": "2026-12-25T17:46:01.780Z"
+  },
+  {
+    "number": 5811,
+    "title": "[New Game]: 'Pulse Breaker' — 360-degree radial beat-ring parrier rotating four quadrant shields to shatter incoming synth notes on rhythm",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5811",
+    "published_at": "2026-12-25T17:46:07.229Z"
+  },
+  {
+    "number": 5812,
+    "title": "[New Game]: 'Tunnel Driller' — Real-time subterranean laser-drill digger managing drill bit cooling, oxygen canisters, and collapsing boulder ceilings",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5812",
+    "published_at": "2026-12-25T17:46:12.739Z"
+  },
+  {
+    "number": 5813,
+    "title": "[New Game]: 'Magnet Chess' — Turn-based 6x6 polarity tactics board where North and South pieces attract, repel, or knock rivals into edge pits",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5813",
+    "published_at": "2026-12-25T17:46:18.268Z"
+  },
+  {
+    "number": 5814,
+    "title": "[New Game]: 'Neon Discus' — Cyber stadium aerodynamic discus thrower timing rotational spin power and wind-angle lift for distance records",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5814",
+    "published_at": "2026-12-25T17:46:23.708Z"
+  },
+  {
+    "number": 5815,
+    "title": "[New Game]: 'Clockwork Archer' — Parabolic wind-compensated bow defender shooting brass arrows through flying clockwork wasps and shield balloons",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5815",
+    "published_at": "2026-12-25T17:46:29.178Z"
+  },
+  {
+    "number": 5816,
+    "title": "[New Game]: 'Vanguard Bastion' — 6-wave modular turret and power-conduit tower defense with branching enemy routes, upgrade tiers, and a multi-phase dreadnought boss (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5816",
+    "published_at": "2026-12-25T17:47:25.697Z"
+  },
+  {
+    "number": 5817,
+    "title": "[New Game]: 'Aether Forge' — 12-stage alchemy reaction-grid puzzle combining thermal conduits, pressure valves, catalyst prisms, and undo/redo move history (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5817",
+    "published_at": "2026-12-25T17:47:31.304Z"
+  },
+  {
+    "number": 5818,
+    "title": "[New Game]: 'Drift Syndicate' — Multi-track top-down circuit racing championship against 3 AI rivals with tire-wear pit lanes, slipstream drafting, and ghost lap split timing (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5818",
+    "published_at": "2026-12-25T17:47:36.891Z"
+  },
+  {
+    "number": 5819,
+    "title": "[New Game]: 'Chrono Sentinel' — Time-looping twin-stick arena survival shooter recording the player's last 5 seconds as a hologram clone turret across 5 escalating sectors (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5819",
+    "published_at": "2026-12-25T17:47:42.481Z"
+  },
+  {
+    "number": 5820,
+    "title": "[New Game]: 'Lumen Labyrinth' — Procedural 10-floor raycast-shadow stealth dungeon with rotatable light mirrors, patrolling clockwork sentries, keycards, and fog-of-war minimap (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5820",
+    "published_at": "2026-12-25T17:47:48.065Z"
+  },
+  {
+    "number": 5821,
+    "title": "[New Game]: 'Resonance Core' — Audio-synced multi-phase boss battle where players parry, dash, and trigger counter-chords to procedural Web Audio BPM patterns (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5821",
+    "published_at": "2026-12-25T17:47:53.594Z"
+  },
+  {
+    "number": 5822,
+    "title": "[New Game]: 'Orbital Salvage' — Newtonian thruster-vector rescue simulation towing damaged station modules via spring-tether physics through spinning asteroid belts (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5822",
+    "published_at": "2026-12-25T17:47:59.213Z"
+  },
+  {
+    "number": 5823,
+    "title": "[New Game]: 'Bramble Tactics' — Turn-based hex-grid botanical skirmish with terrain elevation modifiers, unit cooldown abilities, and heuristic AI tactical planning (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5823",
+    "published_at": "2026-12-25T17:48:04.793Z"
+  },
+  {
+    "number": 5824,
+    "title": "[New Game]: 'Volt Breaker' — 8-stage magnetic paddle and turret brick-breaker featuring multi-ball portals, armored shield bosses, magnet catch, and stage selector (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5824",
+    "published_at": "2026-12-25T17:48:10.399Z"
+  },
+  {
+    "number": 5825,
+    "title": "[New Game]: 'Timber Tycoon' — Real-time forest stewardship and river-mill logistics sim balancing sustainable replanting, dam floodgates, and sawmill delivery contracts (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5825",
+    "published_at": "2026-12-25T17:48:15.952Z"
+  },
+  {
+    "number": 5826,
+    "title": "[New Game]: 'Apex Gauntlet' — Precision momentum platformer across 6 themed sectors with coyote time, wall slides, mid-air dash crystals, and speedrun split timer (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5826",
+    "published_at": "2026-12-25T17:49:27.127Z"
+  },
+  {
+    "number": 5827,
+    "title": "[New Game]: 'Nebula Armada' — Vertical scrolling arcade shoot-em-up with modular wingman drones, 3-tier weapon evolutions, graze-bonus multiplier, and mid-boss waves (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5827",
+    "published_at": "2026-12-25T17:49:32.573Z"
+  },
+  {
+    "number": 5828,
+    "title": "[New Game]: 'Quarry Run' — Endless procedural minecart & ceiling-grapple canyon runner with 3-rail switching, destructible barriers, and thermal fever mode (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5828",
+    "published_at": "2026-12-25T17:49:38.065Z"
+  },
+  {
+    "number": 5829,
+    "title": "[New Game]: 'Prism Tactics' — 15-stage chromatic laser-routing puzzle featuring RGB additive color combiners, beam splitters, portals, and par-move star medals (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5829",
+    "published_at": "2026-12-25T17:49:43.569Z"
+  },
+  {
+    "number": 5830,
+    "title": "[New Game]: 'Flux Reactor' — Real-time thermal-hydraulic reactor operator balancing control rods, coolant pumps, turbine pressure valves, and SCRAM cascade emergencies (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5830",
+    "published_at": "2026-12-25T17:49:49.092Z"
+  },
+  {
+    "number": 5831,
+    "title": "[Feature/UI]: Arcade Boot Preloader & Theme-Matched Splash Engine (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5831",
+    "published_at": "2026-12-25T17:49:54.645Z"
+  },
+  {
+    "number": 5832,
+    "title": "[Feature/UX]: Multi-Facet Boolean Tag Synergy Matrix & Deck Builder (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5832",
+    "published_at": "2026-12-25T17:50:00.204Z"
+  },
+  {
+    "number": 5833,
+    "title": "[Feature/UI]: Hall of Fame Side-by-Side Contributor Rivalry Radar Drawer (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5833",
+    "published_at": "2026-12-25T17:50:05.693Z"
+  },
+  {
+    "number": 5834,
+    "title": "[Feature/Tools]: Per-Game Input Profile & Virtual Touch Layout Editor (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5834",
+    "published_at": "2026-12-25T17:50:11.193Z"
+  },
+  {
+    "number": 5835,
+    "title": "[Feature/Audio]: Multi-Voice Web Audio Chiptune Sequencer & Dynamic Jukebox (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5835",
+    "published_at": "2026-12-25T17:50:16.751Z"
+  },
+  {
+    "number": 5836,
+    "title": "[Feature/UI]: Interactive 3D-Tilt SVG Achievement Medallion Vault (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5836",
+    "published_at": "2026-12-25T17:51:48.801Z"
+  },
+  {
+    "number": 5837,
+    "title": "[Feature/Tools]: Frame-Accurate Input Timeline Scrubber & Run Replay Studio (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5837",
+    "published_at": "2026-12-25T17:51:54.392Z"
+  },
+  {
+    "number": 5838,
+    "title": "[Feature/UX]: Mobile Thumb-Zone Radial Quick-Dial & Ergonomic Dock (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5838",
+    "published_at": "2026-12-25T17:51:59.989Z"
+  },
+  {
+    "number": 5839,
+    "title": "[Feature/Graphics]: Canvas Render Pipeline Stress Profiler & FPS Telemetry Lab (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5839",
+    "published_at": "2026-12-25T17:52:05.600Z"
+  },
+  {
+    "number": 5840,
+    "title": "[Feature/UI]: 8-Player Local Single-Elimination Tournament Bracket Engine (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5840",
+    "published_at": "2026-12-25T17:52:11.187Z"
+  },
+  {
+    "number": 5841,
+    "title": "[Feature/A11y]: Live WCAG AAA Contrast & Color Vision Simulation Overlay (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5841",
+    "published_at": "2026-12-25T17:52:16.799Z"
+  },
+  {
+    "number": 5842,
+    "title": "[Feature/UX]: Weekly Multi-Game Quest Board & Streak Ledger Module (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5842",
+    "published_at": "2026-12-25T17:52:22.415Z"
+  },
+  {
+    "number": 5843,
+    "title": "[Feature/Audio]: 5-Band Web Audio Master Bus Equalizer & Preset Console (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5843",
+    "published_at": "2026-12-25T17:52:28.000Z"
+  },
+  {
+    "number": 5844,
+    "title": "[Feature/UI]: Interactive ArcadeVerse Release Chronology & Milestone Rail (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5844",
+    "published_at": "2026-12-25T17:52:33.606Z"
+  },
+  {
+    "number": 5845,
+    "title": "[Feature/Tools]: Privacy-First Local Gameplay Analytics & SVG Chart Dashboard (300+ LOC)",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/5845",
+    "published_at": "2026-12-25T17:52:39.230Z"
+  },
+  {
+    "number": 6117,
+    "title": "[New Game]: Tollgate Threads",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6117",
+    "published_at": "2026-12-26T09:03:45.907Z"
+  },
+  {
+    "number": 6118,
+    "title": "[New Game]: Library of Missing Floors",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6118",
+    "published_at": "2026-12-26T09:03:51.356Z"
+  },
+  {
+    "number": 6119,
+    "title": "[New Game]: Clockwork Coat Check",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6119",
+    "published_at": "2026-12-26T09:03:56.795Z"
+  },
+  {
+    "number": 6120,
+    "title": "[New Game]: Rain Gutter Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6120",
+    "published_at": "2026-12-26T09:04:02.385Z"
+  },
+  {
+    "number": 6121,
+    "title": "[New Game]: The Last Display Window",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6121",
+    "published_at": "2026-12-26T09:04:07.815Z"
+  },
+  {
+    "number": 6122,
+    "title": "[New Game]: Corkboard Cartography",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6122",
+    "published_at": "2026-12-26T09:04:13.275Z"
+  },
+  {
+    "number": 6123,
+    "title": "[New Game]: Tea Tray Tiling",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6123",
+    "published_at": "2026-12-26T09:04:18.763Z"
+  },
+  {
+    "number": 6124,
+    "title": "[New Game]: Ink Stamp Spectrum",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6124",
+    "published_at": "2026-12-26T09:04:24.200Z"
+  },
+  {
+    "number": 6125,
+    "title": "[New Game]: Shadow Appointment Book",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6125",
+    "published_at": "2026-12-26T09:04:29.697Z"
+  },
+  {
+    "number": 6126,
+    "title": "[New Game]: Coded Umbrella Stand",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6126",
+    "published_at": "2026-12-26T09:04:35.147Z"
+  },
+  {
+    "number": 6127,
+    "title": "[New Game]: Domino Turnstile Garden",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6127",
+    "published_at": "2026-12-26T09:05:45.030Z"
+  },
+  {
+    "number": 6128,
+    "title": "[New Game]: Six-Sided Waybill",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6128",
+    "published_at": "2026-12-26T09:05:50.483Z"
+  },
+  {
+    "number": 6129,
+    "title": "[New Game]: Rooftop Antenna Trio",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6129",
+    "published_at": "2026-12-26T09:05:55.965Z"
+  },
+  {
+    "number": 6130,
+    "title": "[New Game]: Shelf Bracket Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6130",
+    "published_at": "2026-12-26T09:06:01.428Z"
+  },
+  {
+    "number": 6131,
+    "title": "[New Game]: Candle Wax Courier",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6131",
+    "published_at": "2026-12-26T09:06:06.906Z"
+  },
+  {
+    "number": 6132,
+    "title": "[New Game]: Marble Receipt Machine",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6132",
+    "published_at": "2026-12-26T09:06:12.374Z"
+  },
+  {
+    "number": 6133,
+    "title": "[New Game]: Lantern Queue",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6133",
+    "published_at": "2026-12-26T09:06:17.933Z"
+  },
+  {
+    "number": 6134,
+    "title": "[New Game]: Postcard Fold Index",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6134",
+    "published_at": "2026-12-26T09:06:23.406Z"
+  },
+  {
+    "number": 6135,
+    "title": "[New Game]: Bread Oven Turntable",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6135",
+    "published_at": "2026-12-26T09:06:29.007Z"
+  },
+  {
+    "number": 6136,
+    "title": "[New Game]: Waterline Letter Press",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6136",
+    "published_at": "2026-12-26T09:06:34.458Z"
+  },
+  {
+    "number": 6137,
+    "title": "[New Game]: Borough Bench Budget",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6137",
+    "published_at": "2026-12-26T09:09:02.115Z"
+  },
+  {
+    "number": 6138,
+    "title": "[New Game]: Envelope Exchange Counter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6138",
+    "published_at": "2026-12-26T09:09:07.812Z"
+  },
+  {
+    "number": 6139,
+    "title": "[New Game]: Cider Cellar Cooperative",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6139",
+    "published_at": "2026-12-26T09:09:13.516Z"
+  },
+  {
+    "number": 6140,
+    "title": "[New Game]: Folding Chair Strike Crew",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6140",
+    "published_at": "2026-12-26T09:09:19.087Z"
+  },
+  {
+    "number": 6141,
+    "title": "[New Game]: Morning Ferry Ledger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6141",
+    "published_at": "2026-12-26T09:09:24.682Z"
+  },
+  {
+    "number": 6142,
+    "title": "[New Game]: Museum Caption Rotation",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6142",
+    "published_at": "2026-12-26T09:09:30.276Z"
+  },
+  {
+    "number": 6143,
+    "title": "[New Game]: Town Clock Maintenance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6143",
+    "published_at": "2026-12-26T09:09:35.866Z"
+  },
+  {
+    "number": 6144,
+    "title": "[New Game]: Rookery Window Plan",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6144",
+    "published_at": "2026-12-26T09:09:41.461Z"
+  },
+  {
+    "number": 6145,
+    "title": "[New Game]: Picnic Pantry Exchange",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6145",
+    "published_at": "2026-12-26T09:09:47.058Z"
+  },
+  {
+    "number": 6146,
+    "title": "[New Game]: Book Cart Branches",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6146",
+    "published_at": "2026-12-26T09:09:52.707Z"
+  },
+  {
+    "number": 6147,
+    "title": "[New Game]: Festival Mat Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6147",
+    "published_at": "2026-12-26T09:12:19.114Z"
+  },
+  {
+    "number": 6148,
+    "title": "[New Game]: Lost Glove Market",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6148",
+    "published_at": "2026-12-26T09:12:24.663Z"
+  },
+  {
+    "number": 6149,
+    "title": "[New Game]: Window Washer Routes",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6149",
+    "published_at": "2026-12-26T09:12:30.154Z"
+  },
+  {
+    "number": 6150,
+    "title": "[New Game]: Soap Batch Schedule",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6150",
+    "published_at": "2026-12-26T09:12:35.667Z"
+  },
+  {
+    "number": 6151,
+    "title": "[New Game]: Train Seat Truce",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6151",
+    "published_at": "2026-12-26T09:12:41.115Z"
+  },
+  {
+    "number": 6152,
+    "title": "[New Game]: Dust Jacket Auction",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6152",
+    "published_at": "2026-12-26T09:12:46.611Z"
+  },
+  {
+    "number": 6153,
+    "title": "[New Game]: Windowbox Ward",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6153",
+    "published_at": "2026-12-26T09:12:52.115Z"
+  },
+  {
+    "number": 6154,
+    "title": "[New Game]: Crate Return Network",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6154",
+    "published_at": "2026-12-26T09:12:57.604Z"
+  },
+  {
+    "number": 6155,
+    "title": "[New Game]: Stall Frontage Tetris",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6155",
+    "published_at": "2026-12-26T09:13:03.156Z"
+  },
+  {
+    "number": 6156,
+    "title": "[New Game]: Kite Club Calendar",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6156",
+    "published_at": "2026-12-26T09:13:08.688Z"
+  },
+  {
+    "number": 6179,
+    "title": "[New Game]: Umbrella Rim Run",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6179",
+    "published_at": "2026-12-26T09:21:02.256Z"
+  },
+  {
+    "number": 6180,
+    "title": "[New Game]: Parcel Spring Hop",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6180",
+    "published_at": "2026-12-26T09:21:07.776Z"
+  },
+  {
+    "number": 6181,
+    "title": "[New Game]: Pond Rise Dash",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6181",
+    "published_at": "2026-12-26T09:21:13.213Z"
+  },
+  {
+    "number": 6183,
+    "title": "[New Game]: Lantern Latch Leap",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6183",
+    "published_at": "2026-12-26T09:21:18.687Z"
+  },
+  {
+    "number": 6184,
+    "title": "[New Game]: Post Tube Airbrake",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6184",
+    "published_at": "2026-12-26T09:21:24.114Z"
+  },
+  {
+    "number": 6185,
+    "title": "[New Game]: Fountain Coin Skim",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6185",
+    "published_at": "2026-12-26T09:21:29.537Z"
+  },
+  {
+    "number": 6187,
+    "title": "[New Game]: Buttonhook Swing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6187",
+    "published_at": "2026-12-26T09:21:35.001Z"
+  },
+  {
+    "number": 6188,
+    "title": "[New Game]: Chalkline Drift",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6188",
+    "published_at": "2026-12-26T09:21:40.488Z"
+  },
+  {
+    "number": 6189,
+    "title": "[New Game]: Kettle Valve Sprint",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6189",
+    "published_at": "2026-12-26T09:21:45.945Z"
+  },
+  {
+    "number": 6191,
+    "title": "[New Game]: Bell Rope Bounce",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6191",
+    "published_at": "2026-12-26T09:21:51.449Z"
+  },
+  {
+    "number": 6328,
+    "title": "[New Game]: Apricot Catch Counter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6328",
+    "published_at": "2026-12-26T10:27:16.509Z"
+  },
+  {
+    "number": 6329,
+    "title": "[New Game]: Paper Boat Slipstream",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6329",
+    "published_at": "2026-12-26T10:27:21.984Z"
+  },
+  {
+    "number": 6330,
+    "title": "[New Game]: Gutter Skate Split",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6330",
+    "published_at": "2026-12-26T10:27:27.466Z"
+  },
+  {
+    "number": 6331,
+    "title": "[New Game]: Awning Bounce Circuit",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6331",
+    "published_at": "2026-12-26T10:27:32.958Z"
+  },
+  {
+    "number": 6332,
+    "title": "[New Game]: Felt Table Seed Race",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6332",
+    "published_at": "2026-12-26T10:27:38.375Z"
+  },
+  {
+    "number": 6333,
+    "title": "[New Game]: Clothespin Conveyor",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6333",
+    "published_at": "2026-12-26T10:27:43.869Z"
+  },
+  {
+    "number": 6334,
+    "title": "[New Game]: Pantry Lid Sprint",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6334",
+    "published_at": "2026-12-26T10:27:49.350Z"
+  },
+  {
+    "number": 6335,
+    "title": "[New Game]: Window Fan Courier",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6335",
+    "published_at": "2026-12-26T10:27:54.790Z"
+  },
+  {
+    "number": 6336,
+    "title": "[New Game]: Folded Map Runway",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6336",
+    "published_at": "2026-12-26T10:28:00.235Z"
+  },
+  {
+    "number": 6337,
+    "title": "[New Game]: Slipper Step Check",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6337",
+    "published_at": "2026-12-26T10:28:05.695Z"
+  },
+  {
+    "number": 6338,
+    "title": "[New Game]: Meetings Across Midnight",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6338",
+    "published_at": "2026-12-26T10:31:34.137Z"
+  },
+  {
+    "number": 6339,
+    "title": "[New Game]: Cabinet of Consecutive Keys",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6339",
+    "published_at": "2026-12-26T10:31:39.723Z"
+  },
+  {
+    "number": 6340,
+    "title": "[New Game]: Glasshouse Color Debts",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6340",
+    "published_at": "2026-12-26T10:31:45.259Z"
+  },
+  {
+    "number": 6341,
+    "title": "[New Game]: Affixed Address Lines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6341",
+    "published_at": "2026-12-26T10:31:50.798Z"
+  },
+  {
+    "number": 6342,
+    "title": "[New Game]: Borrowed Desk Matrix",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6342",
+    "published_at": "2026-12-26T10:31:56.380Z"
+  },
+  {
+    "number": 6343,
+    "title": "[New Game]: Ink Drying Intervals",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6343",
+    "published_at": "2026-12-26T10:32:01.958Z"
+  },
+  {
+    "number": 6344,
+    "title": "[New Game]: Rooftop Bell Equations",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6344",
+    "published_at": "2026-12-26T10:32:07.490Z"
+  },
+  {
+    "number": 6345,
+    "title": "[New Game]: Lost Catalogue Pages",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6345",
+    "published_at": "2026-12-26T10:32:13.037Z"
+  },
+  {
+    "number": 6346,
+    "title": "[New Game]: Cardboard Dial Witness",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6346",
+    "published_at": "2026-12-26T10:32:18.550Z"
+  },
+  {
+    "number": 6347,
+    "title": "[New Game]: Mirror Booth Ledger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6347",
+    "published_at": "2026-12-26T10:32:24.042Z"
+  },
+  {
+    "number": 6348,
+    "title": "[New Game]: Kiosk Change Grid",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6348",
+    "published_at": "2026-12-26T10:37:32.928Z"
+  },
+  {
+    "number": 6349,
+    "title": "[New Game]: Box Office Interval Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6349",
+    "published_at": "2026-12-26T10:37:38.473Z"
+  },
+  {
+    "number": 6350,
+    "title": "[New Game]: Receipt Rounding Riddle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6350",
+    "published_at": "2026-12-26T10:37:44.079Z"
+  },
+  {
+    "number": 6351,
+    "title": "[New Game]: Striped Apron Logic",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6351",
+    "published_at": "2026-12-26T10:37:49.655Z"
+  },
+  {
+    "number": 6352,
+    "title": "[New Game]: Hallway Chime Pairing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6352",
+    "published_at": "2026-12-26T10:37:55.176Z"
+  },
+  {
+    "number": 6353,
+    "title": "[New Game]: Umbrella Tag Reconstruction",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6353",
+    "published_at": "2026-12-26T10:38:00.705Z"
+  },
+  {
+    "number": 6354,
+    "title": "[New Game]: Garden Path Witnesses",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6354",
+    "published_at": "2026-12-26T10:38:06.227Z"
+  },
+  {
+    "number": 6355,
+    "title": "[New Game]: Courier Locker Parity",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6355",
+    "published_at": "2026-12-26T10:38:11.643Z"
+  },
+  {
+    "number": 6356,
+    "title": "[New Game]: Clock Face Sumboard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6356",
+    "published_at": "2026-12-26T10:38:17.222Z"
+  },
+  {
+    "number": 6357,
+    "title": "[New Game]: Neighboring Quilt Labels",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6357",
+    "published_at": "2026-12-26T10:38:22.712Z"
+  },
+  {
+    "number": 6358,
+    "title": "[New Game]: Cup Tower Counterweight",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6358",
+    "published_at": "2026-12-26T10:54:03.261Z"
+  },
+  {
+    "number": 6359,
+    "title": "[New Game]: Gazebo Tension Lines",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6359",
+    "published_at": "2026-12-26T10:54:08.831Z"
+  },
+  {
+    "number": 6360,
+    "title": "[New Game]: Stone Ferry Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6360",
+    "published_at": "2026-12-26T10:54:14.291Z"
+  },
+  {
+    "number": 6361,
+    "title": "[New Game]: Sliding Soaphouse",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6361",
+    "published_at": "2026-12-26T10:54:19.825Z"
+  },
+  {
+    "number": 6362,
+    "title": "[New Game]: Reed Bed Resonance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6362",
+    "published_at": "2026-12-26T10:54:25.331Z"
+  },
+  {
+    "number": 6363,
+    "title": "[New Game]: Cushion Bridge Drop",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6363",
+    "published_at": "2026-12-26T10:54:30.827Z"
+  },
+  {
+    "number": 6364,
+    "title": "[New Game]: Broom Pendulum Painting",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6364",
+    "published_at": "2026-12-26T10:54:36.338Z"
+  },
+  {
+    "number": 6365,
+    "title": "[New Game]: Bottle Float Valve",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6365",
+    "published_at": "2026-12-26T10:54:41.836Z"
+  },
+  {
+    "number": 6366,
+    "title": "[New Game]: Bicycle Basket Cam",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6366",
+    "published_at": "2026-12-26T10:54:47.331Z"
+  },
+  {
+    "number": 6367,
+    "title": "[New Game]: Cupboard Spring Scale",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6367",
+    "published_at": "2026-12-26T10:54:52.862Z"
+  },
+  {
+    "number": 6368,
+    "title": "[New Game]: Wax Drop Crosswinds",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6368",
+    "published_at": "2026-12-26T11:03:45.052Z"
+  },
+  {
+    "number": 6369,
+    "title": "[New Game]: Porch Wind Chime Maze",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6369",
+    "published_at": "2026-12-26T11:03:50.782Z"
+  },
+  {
+    "number": 6370,
+    "title": "[New Game]: Library Cart Suspension",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6370",
+    "published_at": "2026-12-26T11:03:56.408Z"
+  },
+  {
+    "number": 6371,
+    "title": "[New Game]: Sandglass Shuttle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6371",
+    "published_at": "2026-12-26T11:04:02.057Z"
+  },
+  {
+    "number": 6372,
+    "title": "[New Game]: Soap Bubble Elevator",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6372",
+    "published_at": "2026-12-26T11:04:07.628Z"
+  },
+  {
+    "number": 6373,
+    "title": "[New Game]: Flexing Footbridge",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6373",
+    "published_at": "2026-12-26T11:04:13.241Z"
+  },
+  {
+    "number": 6374,
+    "title": "[New Game]: Paper Mobile Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6374",
+    "published_at": "2026-12-26T11:04:18.845Z"
+  },
+  {
+    "number": 6375,
+    "title": "[New Game]: Resonant Cup Spill",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6375",
+    "published_at": "2026-12-26T11:04:24.487Z"
+  },
+  {
+    "number": 6376,
+    "title": "[New Game]: Pebble Ramp Splitter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6376",
+    "published_at": "2026-12-26T11:04:30.085Z"
+  },
+  {
+    "number": 6377,
+    "title": "[New Game]: Wool Ball Friction Labyrinth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6377",
+    "published_at": "2026-12-26T11:04:35.667Z"
+  },
+  {
+    "number": 6378,
+    "title": "[New Game]: Moonlit Bookends",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6378",
+    "published_at": "2026-12-26T11:05:14.267Z"
+  },
+  {
+    "number": 6379,
+    "title": "[New Game]: Copper Tea Map",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6379",
+    "published_at": "2026-12-26T11:05:19.855Z"
+  },
+  {
+    "number": 6380,
+    "title": "[New Game]: Sandwich Stamp Menu",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6380",
+    "published_at": "2026-12-26T11:05:25.469Z"
+  },
+  {
+    "number": 6381,
+    "title": "[New Game]: Carpet Nail Paths",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6381",
+    "published_at": "2026-12-26T11:05:31.047Z"
+  },
+  {
+    "number": 6382,
+    "title": "[New Game]: Stage Light Patch List",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6382",
+    "published_at": "2026-12-26T11:05:36.634Z"
+  },
+  {
+    "number": 6383,
+    "title": "[New Game]: Snowbank Switchyard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6383",
+    "published_at": "2026-12-26T11:05:42.311Z"
+  },
+  {
+    "number": 6384,
+    "title": "[New Game]: Split Drawer Quilt",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6384",
+    "published_at": "2026-12-26T11:05:47.892Z"
+  },
+  {
+    "number": 6385,
+    "title": "[New Game]: Lantern Drying Rack",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6385",
+    "published_at": "2026-12-26T11:05:53.483Z"
+  },
+  {
+    "number": 6386,
+    "title": "[New Game]: Tile Mender's Coil",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6386",
+    "published_at": "2026-12-26T11:05:59.098Z"
+  },
+  {
+    "number": 6387,
+    "title": "[New Game]: Frosted Postcard Masks",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6387",
+    "published_at": "2026-12-26T11:06:04.678Z"
+  },
+  {
+    "number": 6388,
+    "title": "[New Game]: Wallplug Watercolors",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6388",
+    "published_at": "2026-12-26T11:11:22.275Z"
+  },
+  {
+    "number": 6389,
+    "title": "[New Game]: Window Pane Turntable",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6389",
+    "published_at": "2026-12-26T11:11:27.748Z"
+  },
+  {
+    "number": 6390,
+    "title": "[New Game]: Shoelace Sorting Grid",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6390",
+    "published_at": "2026-12-26T11:11:33.232Z"
+  },
+  {
+    "number": 6391,
+    "title": "[New Game]: Gallery Cart Labels",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6391",
+    "published_at": "2026-12-26T11:11:38.697Z"
+  },
+  {
+    "number": 6392,
+    "title": "[New Game]: Cupped Hand Fountain",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6392",
+    "published_at": "2026-12-26T11:11:44.209Z"
+  },
+  {
+    "number": 6393,
+    "title": "[New Game]: Blueprint Seal Stack",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6393",
+    "published_at": "2026-12-26T11:11:49.773Z"
+  },
+  {
+    "number": 6394,
+    "title": "[New Game]: Crosswalk Color Windows",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6394",
+    "published_at": "2026-12-26T11:11:55.287Z"
+  },
+  {
+    "number": 6395,
+    "title": "[New Game]: Compost Sieve Sort",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6395",
+    "published_at": "2026-12-26T11:12:00.750Z"
+  },
+  {
+    "number": 6396,
+    "title": "[New Game]: Cereal Box Labyrinth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6396",
+    "published_at": "2026-12-26T11:12:06.233Z"
+  },
+  {
+    "number": 6397,
+    "title": "[New Game]: Snowflake Post Office",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6397",
+    "published_at": "2026-12-26T11:12:11.688Z"
+  },
+  {
+    "number": 6398,
+    "title": "[New Game]: Poster Rail Reservations",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6398",
+    "published_at": "2026-12-26T11:14:28.818Z"
+  },
+  {
+    "number": 6399,
+    "title": "[New Game]: Garden Hose Allotment",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6399",
+    "published_at": "2026-12-26T11:14:34.227Z"
+  },
+  {
+    "number": 6400,
+    "title": "[New Game]: Tin Box Tool Bank",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6400",
+    "published_at": "2026-12-26T11:14:39.722Z"
+  },
+  {
+    "number": 6401,
+    "title": "[New Game]: Community Stove Queue",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6401",
+    "published_at": "2026-12-26T11:14:45.172Z"
+  },
+  {
+    "number": 6402,
+    "title": "[New Game]: Queue of Rolling Stairs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6402",
+    "published_at": "2026-12-26T11:14:50.625Z"
+  },
+  {
+    "number": 6403,
+    "title": "[New Game]: Pocket Atlas Map Fair",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6403",
+    "published_at": "2026-12-26T11:14:56.063Z"
+  },
+  {
+    "number": 6404,
+    "title": "[New Game]: Village Quilt Exchange",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6404",
+    "published_at": "2026-12-26T11:15:01.531Z"
+  },
+  {
+    "number": 6405,
+    "title": "[New Game]: Music Stand Library",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6405",
+    "published_at": "2026-12-26T11:15:07.033Z"
+  },
+  {
+    "number": 6406,
+    "title": "[New Game]: Bakery Cooling Turns",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6406",
+    "published_at": "2026-12-26T11:15:12.472Z"
+  },
+  {
+    "number": 6407,
+    "title": "[New Game]: Garden Cart Return",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6407",
+    "published_at": "2026-12-26T11:15:17.925Z"
+  },
+  {
+    "number": 6409,
+    "title": "[New Game]: Lantern Shade Auctions",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6409",
+    "published_at": "2026-12-26T13:20:52.346Z"
+  },
+  {
+    "number": 6410,
+    "title": "[New Game]: Paper Mill Scrap Days",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6410",
+    "published_at": "2026-12-26T13:20:57.972Z"
+  },
+  {
+    "number": 6411,
+    "title": "[New Game]: Floating Library Anchorage",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6411",
+    "published_at": "2026-12-26T13:21:03.580Z"
+  },
+  {
+    "number": 6412,
+    "title": "[New Game]: Craft Table Swap Meet",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6412",
+    "published_at": "2026-12-26T13:21:09.069Z"
+  },
+  {
+    "number": 6413,
+    "title": "[New Game]: Historic Map Conservation",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6413",
+    "published_at": "2026-12-26T13:21:14.600Z"
+  },
+  {
+    "number": 6414,
+    "title": "[New Game]: Basket Repair Stall",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6414",
+    "published_at": "2026-12-26T13:21:20.090Z"
+  },
+  {
+    "number": 6415,
+    "title": "[New Game]: Street Tree Water Audit",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6415",
+    "published_at": "2026-12-26T13:21:25.691Z"
+  },
+  {
+    "number": 6416,
+    "title": "[New Game]: Shoestring Lending Circle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6416",
+    "published_at": "2026-12-26T13:21:31.171Z"
+  },
+  {
+    "number": 6417,
+    "title": "[New Game]: Festival Cloud Cover",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6417",
+    "published_at": "2026-12-26T13:21:36.628Z"
+  },
+  {
+    "number": 6418,
+    "title": "[New Game]: Pantry Jar Lease",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6418",
+    "published_at": "2026-12-26T13:21:42.035Z"
+  },
+  {
+    "number": 6419,
+    "title": "[New Game]: Raindrop Chalk Bounce",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6419",
+    "published_at": "2026-12-26T13:22:42.812Z"
+  },
+  {
+    "number": 6420,
+    "title": "[New Game]: Window Pulley Glide",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6420",
+    "published_at": "2026-12-26T13:22:48.342Z"
+  },
+  {
+    "number": 6421,
+    "title": "[New Game]: Tote Bag Corner Race",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6421",
+    "published_at": "2026-12-26T13:22:53.796Z"
+  },
+  {
+    "number": 6425,
+    "title": "[New Game]: Pencil Eraser Hopper",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6425",
+    "published_at": "2026-12-26T13:22:59.344Z"
+  },
+  {
+    "number": 6428,
+    "title": "[New Game]: Wagon Wheel Tick",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6428",
+    "published_at": "2026-12-26T13:23:04.870Z"
+  },
+  {
+    "number": 6429,
+    "title": "[New Game]: Sidewalk Chalk Collector",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6429",
+    "published_at": "2026-12-26T13:23:10.372Z"
+  },
+  {
+    "number": 6430,
+    "title": "[New Game]: Fan Blade Bookmark",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6430",
+    "published_at": "2026-12-26T13:23:15.858Z"
+  },
+  {
+    "number": 6431,
+    "title": "[New Game]: Dandelion Puffs Trail",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6431",
+    "published_at": "2026-12-26T13:23:21.377Z"
+  },
+  {
+    "number": 6432,
+    "title": "[New Game]: Milk Bottle Lid Jumps",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6432",
+    "published_at": "2026-12-26T13:23:26.964Z"
+  },
+  {
+    "number": 6433,
+    "title": "[New Game]: Letter Slot Tilt",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6433",
+    "published_at": "2026-12-26T13:23:32.475Z"
+  },
+  {
+    "number": 6434,
+    "title": "[New Game]: Croquet Clockway",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6434",
+    "published_at": "2026-12-26T13:24:41.319Z"
+  },
+  {
+    "number": 6435,
+    "title": "[New Game]: Sunchair Grit Run",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6435",
+    "published_at": "2026-12-26T13:24:46.806Z"
+  },
+  {
+    "number": 6436,
+    "title": "[New Game]: Sticky Tag Counter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6436",
+    "published_at": "2026-12-26T13:24:52.235Z"
+  },
+  {
+    "number": 6437,
+    "title": "[New Game]: Staircase Tin Toss",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6437",
+    "published_at": "2026-12-26T13:24:57.681Z"
+  },
+  {
+    "number": 6438,
+    "title": "[New Game]: Grocery Hinge Turn",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6438",
+    "published_at": "2026-12-26T13:25:03.151Z"
+  },
+  {
+    "number": 6439,
+    "title": "[New Game]: Water Bucket Zigzag",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6439",
+    "published_at": "2026-12-26T13:25:08.615Z"
+  },
+  {
+    "number": 6440,
+    "title": "[New Game]: Laneway Bubble Skips",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6440",
+    "published_at": "2026-12-26T13:25:14.190Z"
+  },
+  {
+    "number": 6441,
+    "title": "[New Game]: Laundry Tube Spindrift",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6441",
+    "published_at": "2026-12-26T13:25:19.734Z"
+  },
+  {
+    "number": 6442,
+    "title": "[New Game]: Glove Rack Dash",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6442",
+    "published_at": "2026-12-26T13:25:25.172Z"
+  },
+  {
+    "number": 6443,
+    "title": "[New Game]: Coaster Corner Hop",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6443",
+    "published_at": "2026-12-26T13:25:30.634Z"
+  },
+  {
+    "number": 6444,
+    "title": "[New Game]: Turntable Map Overlay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6444",
+    "published_at": "2026-12-26T13:34:09.944Z"
+  },
+  {
+    "number": 6445,
+    "title": "[New Game]: Half-Fold Shelf Plan",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6445",
+    "published_at": "2026-12-26T13:34:15.497Z"
+  },
+  {
+    "number": 6446,
+    "title": "[New Game]: Windowbox Cube Faces",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6446",
+    "published_at": "2026-12-26T13:34:20.989Z"
+  },
+  {
+    "number": 6447,
+    "title": "[New Game]: Mirror Pinwheel Desk",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6447",
+    "published_at": "2026-12-26T13:34:26.456Z"
+  },
+  {
+    "number": 6448,
+    "title": "[New Game]: Open Drawer Prism",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6448",
+    "published_at": "2026-12-26T13:34:31.996Z"
+  },
+  {
+    "number": 6449,
+    "title": "[New Game]: Ink Sponge Volume",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6449",
+    "published_at": "2026-12-26T13:34:37.644Z"
+  },
+  {
+    "number": 6450,
+    "title": "[New Game]: Copper Hinge Net",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6450",
+    "published_at": "2026-12-26T13:34:43.256Z"
+  },
+  {
+    "number": 6451,
+    "title": "[New Game]: Turnip Crate Lift",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6451",
+    "published_at": "2026-12-26T13:34:48.995Z"
+  },
+  {
+    "number": 6452,
+    "title": "[New Game]: Canvas Slot Loom",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6452",
+    "published_at": "2026-12-26T13:34:54.598Z"
+  },
+  {
+    "number": 6453,
+    "title": "[New Game]: Rope Lift Parallax",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6453",
+    "published_at": "2026-12-26T13:35:00.201Z"
+  },
+  {
+    "number": 6454,
+    "title": "[New Game]: Interlocking Shoebox City",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6454",
+    "published_at": "2026-12-26T13:44:53.644Z"
+  },
+  {
+    "number": 6455,
+    "title": "[New Game]: Screw Top Map Grid",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6455",
+    "published_at": "2026-12-26T13:44:59.136Z"
+  },
+  {
+    "number": 6456,
+    "title": "[New Game]: Bench Shadow Grid",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6456",
+    "published_at": "2026-12-26T13:45:04.635Z"
+  },
+  {
+    "number": 6457,
+    "title": "[New Game]: Nested Frame Stamp",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6457",
+    "published_at": "2026-12-26T13:45:10.208Z"
+  },
+  {
+    "number": 6458,
+    "title": "[New Game]: Wall Tile Grid Cut",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6458",
+    "published_at": "2026-12-26T13:45:15.730Z"
+  },
+  {
+    "number": 6459,
+    "title": "[New Game]: Origami Parcel Roof",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6459",
+    "published_at": "2026-12-26T13:45:21.252Z"
+  },
+  {
+    "number": 6460,
+    "title": "[New Game]: Stacked Map Reading",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6460",
+    "published_at": "2026-12-26T13:45:26.733Z"
+  },
+  {
+    "number": 6461,
+    "title": "[New Game]: Round Socket Seating",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6461",
+    "published_at": "2026-12-26T13:45:32.216Z"
+  },
+  {
+    "number": 6462,
+    "title": "[New Game]: Magnifier Table Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6462",
+    "published_at": "2026-12-26T13:45:37.679Z"
+  },
+  {
+    "number": 6463,
+    "title": "[New Game]: Transparent Tag Towers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6463",
+    "published_at": "2026-12-26T13:45:43.188Z"
+  },
+  {
+    "number": 6464,
+    "title": "[New Game]: Laundry Peg Cadence",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6464",
+    "published_at": "2026-12-26T14:04:05.400Z"
+  },
+  {
+    "number": 6465,
+    "title": "[New Game]: Sand Timer Synchrony",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6465",
+    "published_at": "2026-12-26T14:04:10.913Z"
+  },
+  {
+    "number": 6466,
+    "title": "[New Game]: Fountain Pulse Painter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6466",
+    "published_at": "2026-12-26T14:04:16.367Z"
+  },
+  {
+    "number": 6467,
+    "title": "[New Game]: Street Lamp Cadence",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6467",
+    "published_at": "2026-12-26T14:04:21.849Z"
+  },
+  {
+    "number": 6468,
+    "title": "[New Game]: Pinwheel Flash Track",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6468",
+    "published_at": "2026-12-26T14:04:27.397Z"
+  },
+  {
+    "number": 6469,
+    "title": "[New Game]: Porch Swing Phase Match",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6469",
+    "published_at": "2026-12-26T14:04:32.912Z"
+  },
+  {
+    "number": 6470,
+    "title": "[New Game]: Turn Signal Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6470",
+    "published_at": "2026-12-26T14:04:38.383Z"
+  },
+  {
+    "number": 6471,
+    "title": "[New Game]: Paper Dial Semaphore",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6471",
+    "published_at": "2026-12-26T14:04:43.823Z"
+  },
+  {
+    "number": 6472,
+    "title": "[New Game]: Cup Stack Beatboard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6472",
+    "published_at": "2026-12-26T14:04:49.235Z"
+  },
+  {
+    "number": 6473,
+    "title": "[New Game]: Drying Rack Clock Stops",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6473",
+    "published_at": "2026-12-26T14:04:54.917Z"
+  },
+  {
+    "number": 6474,
+    "title": "[New Game]: Ticket Roller Counter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6474",
+    "published_at": "2026-12-26T14:07:15.025Z"
+  },
+  {
+    "number": 6475,
+    "title": "[New Game]: Rain Chain Timing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6475",
+    "published_at": "2026-12-26T14:07:20.597Z"
+  },
+  {
+    "number": 6476,
+    "title": "[New Game]: Kitchen Trivet Turns",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6476",
+    "published_at": "2026-12-26T14:07:26.212Z"
+  },
+  {
+    "number": 6477,
+    "title": "[New Game]: Offset Windmills",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6477",
+    "published_at": "2026-12-26T14:07:31.796Z"
+  },
+  {
+    "number": 6478,
+    "title": "[New Game]: Ticker Tape Handoffs",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6478",
+    "published_at": "2026-12-26T14:07:37.387Z"
+  },
+  {
+    "number": 6479,
+    "title": "[New Game]: Footstep Color Meter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6479",
+    "published_at": "2026-12-26T14:07:43.010Z"
+  },
+  {
+    "number": 6480,
+    "title": "[New Game]: Pocket Sundial Chase",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6480",
+    "published_at": "2026-12-26T14:07:48.626Z"
+  },
+  {
+    "number": 6481,
+    "title": "[New Game]: Watch Strap Pacer",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6481",
+    "published_at": "2026-12-26T14:07:54.252Z"
+  },
+  {
+    "number": 6482,
+    "title": "[New Game]: Copper Wire Pulse Course",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6482",
+    "published_at": "2026-12-26T14:07:59.858Z"
+  },
+  {
+    "number": 6483,
+    "title": "[New Game]: Paper Flag Metronome",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6483",
+    "published_at": "2026-12-26T14:08:05.424Z"
+  },
+  {
+    "number": 6484,
+    "title": "[New Game]: Borrowed Letter Lockers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6484",
+    "published_at": "2026-12-26T14:09:16.830Z"
+  },
+  {
+    "number": 6485,
+    "title": "[New Game]: Portable Sign Typesetter",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6485",
+    "published_at": "2026-12-26T14:09:22.351Z"
+  },
+  {
+    "number": 6486,
+    "title": "[New Game]: Harbor Alias Puzzle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6486",
+    "published_at": "2026-12-26T14:09:27.929Z"
+  },
+  {
+    "number": 6487,
+    "title": "[New Game]: Margin Note Weave",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6487",
+    "published_at": "2026-12-26T14:09:33.454Z"
+  },
+  {
+    "number": 6488,
+    "title": "[New Game]: Caption Salvage Yard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6488",
+    "published_at": "2026-12-26T14:09:39.013Z"
+  },
+  {
+    "number": 6489,
+    "title": "[New Game]: Paper Strip Editorial",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6489",
+    "published_at": "2026-12-26T14:09:44.529Z"
+  },
+  {
+    "number": 6490,
+    "title": "[New Game]: Alphabet Receipt Swap",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6490",
+    "published_at": "2026-12-26T14:09:50.014Z"
+  },
+  {
+    "number": 6491,
+    "title": "[New Game]: Shelfmark Word Ladder",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6491",
+    "published_at": "2026-12-26T14:09:55.504Z"
+  },
+  {
+    "number": 6492,
+    "title": "[New Game]: Ink Blot Caption",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6492",
+    "published_at": "2026-12-26T14:10:01.037Z"
+  },
+  {
+    "number": 6493,
+    "title": "[New Game]: Abbreviation Garden",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6493",
+    "published_at": "2026-12-26T14:10:06.616Z"
+  },
+  {
+    "number": 6494,
+    "title": "[New Game]: Folding Label Lexicon",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6494",
+    "published_at": "2026-12-26T14:21:24.317Z"
+  },
+  {
+    "number": 6495,
+    "title": "[New Game]: Tag Cloud Spelling Board",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6495",
+    "published_at": "2026-12-26T14:21:29.898Z"
+  },
+  {
+    "number": 6496,
+    "title": "[New Game]: Missing Consonant Exchange",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6496",
+    "published_at": "2026-12-26T14:21:35.520Z"
+  },
+  {
+    "number": 6497,
+    "title": "[New Game]: Library Hold Slip",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6497",
+    "published_at": "2026-12-26T14:21:41.127Z"
+  },
+  {
+    "number": 6498,
+    "title": "[New Game]: Decanter Label Pairing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6498",
+    "published_at": "2026-12-26T14:21:46.666Z"
+  },
+  {
+    "number": 6499,
+    "title": "[New Game]: Ribbon Letter Crossing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6499",
+    "published_at": "2026-12-26T14:21:52.178Z"
+  },
+  {
+    "number": 6500,
+    "title": "[New Game]: Syllable Postmark Race",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6500",
+    "published_at": "2026-12-26T14:21:57.716Z"
+  },
+  {
+    "number": 6501,
+    "title": "[New Game]: Door Plaque Transliteration",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6501",
+    "published_at": "2026-12-26T14:22:03.258Z"
+  },
+  {
+    "number": 6502,
+    "title": "[New Game]: Adjective Ticket Booth",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6502",
+    "published_at": "2026-12-26T14:22:08.853Z"
+  },
+  {
+    "number": 6503,
+    "title": "[New Game]: Phoneme Paper Route",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6503",
+    "published_at": "2026-12-26T14:22:14.454Z"
+  },
+  {
+    "number": 6504,
+    "title": "[New Game]: Sugar Tin Rationing",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6504",
+    "published_at": "2026-12-26T14:27:00.074Z"
+  },
+  {
+    "number": 6505,
+    "title": "[New Game]: Porch Paint Jug",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6505",
+    "published_at": "2026-12-26T14:27:05.590Z"
+  },
+  {
+    "number": 6506,
+    "title": "[New Game]: Three-Lever Cart Loader",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6506",
+    "published_at": "2026-12-26T14:27:11.051Z"
+  },
+  {
+    "number": 6507,
+    "title": "[New Game]: Short Season Orchard",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6507",
+    "published_at": "2026-12-26T14:27:16.690Z"
+  },
+  {
+    "number": 6508,
+    "title": "[New Game]: Seed Packet Split",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6508",
+    "published_at": "2026-12-26T14:27:22.198Z"
+  },
+  {
+    "number": 6509,
+    "title": "[New Game]: Camping Cup Chain",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6509",
+    "published_at": "2026-12-26T14:27:27.720Z"
+  },
+  {
+    "number": 6510,
+    "title": "[New Game]: Recycled Thread Workshop",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6510",
+    "published_at": "2026-12-26T14:27:33.237Z"
+  },
+  {
+    "number": 6511,
+    "title": "[New Game]: Coaster Stock Shuffle",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6511",
+    "published_at": "2026-12-26T14:27:38.799Z"
+  },
+  {
+    "number": 6512,
+    "title": "[New Game]: Railing Post Balance",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6512",
+    "published_at": "2026-12-26T14:27:44.574Z"
+  },
+  {
+    "number": 6513,
+    "title": "[New Game]: Gasket Stacking Orders",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6513",
+    "published_at": "2026-12-26T14:27:50.132Z"
+  },
+  {
+    "number": 6514,
+    "title": "[New Game]: Thermos Cap Resource",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6514",
+    "published_at": "2026-12-26T14:32:17.875Z"
+  },
+  {
+    "number": 6515,
+    "title": "[New Game]: Shared Lens Assembly",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6515",
+    "published_at": "2026-12-26T14:32:23.365Z"
+  },
+  {
+    "number": 6516,
+    "title": "[New Game]: Sponge Basin Portions",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6516",
+    "published_at": "2026-12-26T14:32:28.879Z"
+  },
+  {
+    "number": 6517,
+    "title": "[New Game]: Ribbon Length Exchange",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6517",
+    "published_at": "2026-12-26T14:32:34.366Z"
+  },
+  {
+    "number": 6518,
+    "title": "[New Game]: Spare Carton Filling",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6518",
+    "published_at": "2026-12-26T14:32:39.866Z"
+  },
+  {
+    "number": 6519,
+    "title": "[New Game]: Staggered Bucket Fill",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6519",
+    "published_at": "2026-12-26T14:32:45.570Z"
+  },
+  {
+    "number": 6520,
+    "title": "[New Game]: Glaze Brush Allotment",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6520",
+    "published_at": "2026-12-26T14:32:51.109Z"
+  },
+  {
+    "number": 6521,
+    "title": "[New Game]: Sewing Kit Ledger",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6521",
+    "published_at": "2026-12-26T14:32:56.587Z"
+  },
+  {
+    "number": 6522,
+    "title": "[New Game]: Cooler Tray Switch",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6522",
+    "published_at": "2026-12-26T14:33:02.092Z"
+  },
+  {
+    "number": 6523,
+    "title": "[New Game]: Atrium Shade Budget",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6523",
+    "published_at": "2026-12-26T14:33:07.537Z"
+  },
+  {
+    "number": 6524,
+    "title": "[New Game]: Two-Handle Tea Table",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6524",
+    "published_at": "2026-12-26T14:35:46.212Z"
+  },
+  {
+    "number": 6525,
+    "title": "[New Game]: Shared Lantern Search",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6525",
+    "published_at": "2026-12-26T14:35:51.739Z"
+  },
+  {
+    "number": 6526,
+    "title": "[New Game]: Countertop Parcel Handoff",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6526",
+    "published_at": "2026-12-26T14:35:57.245Z"
+  },
+  {
+    "number": 6527,
+    "title": "[New Game]: Clock Hands in Tandem",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6527",
+    "published_at": "2026-12-26T14:36:02.815Z"
+  },
+  {
+    "number": 6528,
+    "title": "[New Game]: Herb Garden Partners",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6528",
+    "published_at": "2026-12-26T14:36:08.357Z"
+  },
+  {
+    "number": 6529,
+    "title": "[New Game]: Folding Roof Duo",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6529",
+    "published_at": "2026-12-26T14:36:13.930Z"
+  },
+  {
+    "number": 6530,
+    "title": "[New Game]: Shoebox Elevator Team",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6530",
+    "published_at": "2026-12-26T14:36:19.476Z"
+  },
+  {
+    "number": 6531,
+    "title": "[New Game]: Window Grid Duet",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6531",
+    "published_at": "2026-12-26T14:36:24.974Z"
+  },
+  {
+    "number": 6532,
+    "title": "[New Game]: Two-Pointer Picnic",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6532",
+    "published_at": "2026-12-26T14:36:30.483Z"
+  },
+  {
+    "number": 6533,
+    "title": "[New Game]: Signal Booth Partners",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6533",
+    "published_at": "2026-12-26T14:36:36.072Z"
+  },
+  {
+    "number": 6537,
+    "title": "[New Game]: Sidewalk Chalk Couriers",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6537",
+    "published_at": "2026-12-26T15:48:17.288Z"
+  },
+  {
+    "number": 6538,
+    "title": "[New Game]: Spool Pair Challenge",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6538",
+    "published_at": "2026-12-26T15:48:22.832Z"
+  },
+  {
+    "number": 6539,
+    "title": "[New Game]: Twin Ramp Catch",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6539",
+    "published_at": "2026-12-26T15:48:28.356Z"
+  },
+  {
+    "number": 6540,
+    "title": "[New Game]: Potted Plant Relay",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6540",
+    "published_at": "2026-12-26T15:48:33.850Z"
+  },
+  {
+    "number": 6541,
+    "title": "[New Game]: Shade Sail Partners",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6541",
+    "published_at": "2026-12-26T15:48:39.427Z"
+  },
+  {
+    "number": 6542,
+    "title": "[New Game]: Workshop Drawer Pair",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6542",
+    "published_at": "2026-12-26T15:48:44.949Z"
+  },
+  {
+    "number": 6543,
+    "title": "[New Game]: Parallel Fold Race",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6543",
+    "published_at": "2026-12-26T15:48:50.503Z"
+  },
+  {
+    "number": 6544,
+    "title": "[New Game]: Studio Cable Duo",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6544",
+    "published_at": "2026-12-26T15:48:55.991Z"
+  },
+  {
+    "number": 6545,
+    "title": "[New Game]: Lunchbox Carousel Team",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6545",
+    "published_at": "2026-12-26T15:49:01.560Z"
+  },
+  {
+    "number": 6546,
+    "title": "[New Game]: Balanced Window Wash",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6546",
+    "published_at": "2026-12-26T15:49:07.086Z"
+  },
+  {
+    "number": 6547,
+    "title": "[New Game]: Receipt Cabinet Recall",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6547",
+    "published_at": "2026-12-26T15:53:39.408Z"
+  },
+  {
+    "number": 6548,
+    "title": "[New Game]: Marble Pocket Recall",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6548",
+    "published_at": "2026-12-26T15:53:44.930Z"
+  },
+  {
+    "number": 6549,
+    "title": "[New Game]: Curtain Desk Recall",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6549",
+    "published_at": "2026-12-26T15:53:50.451Z"
+  },
+  {
+    "number": 6550,
+    "title": "[New Game]: Shop Bell Map",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6550",
+    "published_at": "2026-12-26T15:53:55.931Z"
+  },
+  {
+    "number": 6551,
+    "title": "[New Game]: Relative Lamp Recall",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6551",
+    "published_at": "2026-12-26T15:54:01.343Z"
+  },
+  {
+    "number": 6552,
+    "title": "[New Game]: Borrowed Tile Motif",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6552",
+    "published_at": "2026-12-26T15:54:06.782Z"
+  },
+  {
+    "number": 6553,
+    "title": "[New Game]: Festival Booth Index",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6553",
+    "published_at": "2026-12-26T15:54:12.251Z"
+  },
+  {
+    "number": 6554,
+    "title": "[New Game]: Chalk Scribble Mirror",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6554",
+    "published_at": "2026-12-26T15:54:17.739Z"
+  },
+  {
+    "number": 6555,
+    "title": "[New Game]: Lunch Tray Partition",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6555",
+    "published_at": "2026-12-26T15:54:23.190Z"
+  },
+  {
+    "number": 6556,
+    "title": "[New Game]: Window Sticker Sequence",
+    "url": "https://github.com/DebasmitaBose0/ArcadeVerse/issues/6556",
+    "published_at": "2026-12-26T15:54:28.662Z"
   }
 ]

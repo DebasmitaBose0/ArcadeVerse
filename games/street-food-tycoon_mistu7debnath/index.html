@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Street Food Tycoon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-app">
+    <!-- TOP NAVIGATION BAR -->
+    <header id="top-nav" class="top-nav">
+      <div class="nav-brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+          <path d="M7 2v20"></path>
+          <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+        </svg>
+        <span class="brand-title">STREET FOOD TYCOON</span>
+      </div>
+
+      <div class="nav-stats">
+        <div class="stat-chip level-chip">
+          <span class="chip-lbl">LEVEL</span>
+          <strong id="hud-level">1/5</strong>
+        </div>
+        <div class="stat-chip goal-chip">
+          <span class="chip-lbl">SERVED</span>
+          <strong id="hud-served">0/5</strong>
+        </div>
+        <div class="stat-chip score-chip">
+          <span class="chip-lbl">SCORE</span>
+          <strong id="hud-score">0</strong>
+        </div>
+        <div class="stat-chip coin-chip">
+          <svg class="chip-svg coin-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 7v10"></path>
+          </svg>
+          <strong id="hud-coins">0</strong>
+        </div>
+        <div class="stat-chip time-chip">
+          <svg class="chip-svg time-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 14"></polyline>
+          </svg>
+          <strong id="hud-time">90s</strong>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="btn-shop" class="nav-btn shop-btn" type="button" title="Upgrades Shop">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="btn-txt">SHOP</span>
+        </button>
+        <button id="btn-recipes" class="nav-btn" type="button" title="Recipe Book">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+          </svg>
+          <span class="btn-txt">RECIPES</span>
+        </button>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg id="icon-sound-on" class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg id="icon-sound-off" class="btn-svg hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="btn-help" class="icon-btn" type="button" aria-label="How to Play" title="Help">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause Game" title="Pause (P / ESC)">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN GAMEPLAY STAGE -->
+    <main class="main-stage">
+      <!-- Animated Restaurant Canvas -->
+      <div class="canvas-wrapper">
+        <canvas id="stall-canvas"></canvas>
+        <div id="feedback-toast" class="feedback-toast hidden" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Active Customer Orders & Prep Counter Strip -->
+      <section class="orders-strip" aria-label="Customer Orders and Ready Dishes">
+        <div class="orders-panel">
+          <div class="panel-heading">CUSTOMER ORDERS (CLICK CUSTOMER OR PRESS SERVE)</div>
+          <div id="orders-list" class="orders-list"></div>
+        </div>
+        <div class="ready-panel">
+          <div class="panel-heading">SERVING COUNTER (READY DISHES)</div>
+          <div id="ready-list" class="ready-list"></div>
+        </div>
+      </section>
+
+      <!-- BOTTOM KITCHEN CONTROLS -->
+      <section class="kitchen-controls" aria-label="Cooking Controls">
+        <div class="stations-row">
+          <div class="stations-tabs" id="stations-tabs" role="tablist" aria-label="Cooking Stations"></div>
+          <div class="prep-status-box">
+            <div class="prep-label-row">
+              <span id="prep-station-name">Chaat Counter</span>
+              <span id="prep-status-text">Select ingredients to begin</span>
+            </div>
+            <div class="prep-bar-track">
+              <div id="prep-bar-fill" class="prep-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ingredients-and-actions">
+          <div id="ingredients-grid" class="ingredients-grid" aria-label="Ingredients"></div>
+
+          <div class="action-buttons">
+            <button id="btn-prepare" class="act-btn act-prepare" type="button">PREPARE</button>
+            <button id="btn-serve" class="act-btn act-serve" type="button">SERVE</button>
+            <button id="btn-clear" class="act-btn act-clear" type="button">CLEAR</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MAIN MENU OVERLAY -->
+    <div id="screen-menu" class="overlay-screen" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <div class="modal-card menu-card">
+        <div class="stall-badge">INDIAN STREET FOOD SIMULATION</div>
+        <h1 id="menu-title" class="game-title">STREET FOOD TYCOON</h1>
+        <p class="menu-sub">Master authentic Indian street food recipes, serve hungry customers before patience runs out, and grow your stall across 5 levels!</p>
+
+        <div class="menu-progress-row">
+          <div class="prog-pill"><span>COINS:</span> <strong id="menu-coins">0</strong></div>
+          <div class="prog-pill"><span>BEST SCORE:</span> <strong id="menu-best">0</strong></div>
+        </div>
+
+        <div class="level-select-box">
+          <div class="level-select-lbl">SELECT LEVEL</div>
+          <div id="level-select-grid" class="level-select-grid"></div>
+        </div>
+
+        <div class="menu-btns">
+          <button id="btn-start-game" class="btn btn-primary" type="button">START COOKING</button>
+          <button id="btn-menu-how" class="btn btn-secondary" type="button">HOW TO PLAY &amp; RECIPES</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TUTORIAL / HOW TO PLAY MODAL -->
+    <div id="screen-help" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="modal-card wide-card">
+        <div class="modal-hdr">
+          <h2 id="help-title">CHEF'S HANDBOOK &amp; RECIPES</h2>
+          <button id="btn-close-help" class="icon-btn" type="button" aria-label="Close">
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-bdy">
+          <div class="tutorial-banner">
+            <strong>QUICK START:</strong> 1) Check a Customer Order card for the dish &amp; station. 2) Click the matching Cooking Station tab. 3) Select the required ingredients and click <strong>PREPARE</strong>. 4) Once cooked, click <strong>SERVE</strong> (or click the customer card)!
+          </div>
+          <div id="recipe-book-grid" class="recipe-book-grid"></div>
+        </div>
+        <div class="modal-ftr">
+          <button id="btn-start-from-help" class="btn btn-primary" type="button">GOT IT - LET'S COOK!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPGRADES SHOP MODAL -->
+    <div id="screen-shop" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+      <div class="modal-card wide-card">
+        <div class="modal-hdr">
+          <h2 id="shop-title">STALL UPGRADES SHOP</h2>
+          <div class="shop-coins-pill">COINS: <strong id="shop-coins">0</strong></div>
+          <button id="btn-close-shop" class="icon-btn" type="button" aria-label="Close Shop">
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-bdy">
+          <div id="shop-grid" class="shop-grid"></div>
+        </div>
+        <div class="modal-ftr">
+          <button id="btn-back-shop" class="btn btn-secondary" type="button">BACK TO STALL</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE MODAL -->
+    <div id="screen-pause" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card compact-card">
+        <h2 id="pause-title">KITCHEN PAUSED</h2>
+        <p class="menu-sub">Customers are waiting patiently while the stove cools.</p>
+        <div class="menu-btns">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME</button>
+          <button id="btn-restart-lvl" class="btn btn-secondary" type="button">RESTART LEVEL</button>
+          <button id="btn-menu-pause" class="btn btn-outline" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL COMPLETE / FAILED / VICTORY MODAL -->
+    <div id="screen-result" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="res-title">
+      <div class="modal-card compact-card">
+        <div id="res-badge" class="stall-badge">LEVEL COMPLETE</div>
+        <h2 id="res-title">SHIFT FINISHED!</h2>
+        <p id="res-sub" class="menu-sub">Great service today!</p>
+        <div class="res-stats-grid">
+          <div class="res-stat"><span>SERVED</span><strong id="res-served">0</strong></div>
+          <div class="res-stat"><span>COINS EARNED</span><strong id="res-coins">0</strong></div>
+          <div class="res-stat"><span>SCORE</span><strong id="res-score">0</strong></div>
+          <div class="res-stat"><span>FAST BONUSES</span><strong id="res-bonus">0</strong></div>
+        </div>
+        <div class="menu-btns">
+          <button id="btn-res-primary" class="btn btn-primary" type="button">NEXT LEVEL</button>
+          <button id="btn-res-menu" class="btn btn-outline" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
+

@@ -36,3 +36,55 @@
   document.getElementById('gc-close-modal').addEventListener('click', () => { modal.hidden = true; });
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.hidden = true; });
 })();
+
+
+/* ARCADEVERSE_TEARDOWN Loop, Timer & Listener Cleanup (#5249: geyser-conduit) */
+(function initDestroyGuard_5249_geyser_conduit() {
+  if (typeof globalThis === "undefined") return;
+  const listeners = [];
+  const timers = new Set();
+  const rafIds = new Set();
+  const audioContexts = new Set();
+  let destroyed = false;
+
+  function trackListener(target, type, handler, options) {
+    if (!target || typeof target.addEventListener !== "function" || typeof handler !== "function") return;
+    target.addEventListener(type, handler, options);
+    listeners.push({ target, type, handler, options });
+  }
+  function trackTimer(id) { if (id != null) timers.add(id); return id; }
+  function trackRaf(id) { if (id != null) rafIds.add(id); return id; }
+  function trackAudioContext(ctx) { if (ctx) audioContexts.add(ctx); return ctx; }
+
+  function destroy() {
+    if (destroyed) return { alreadyDestroyed: true };
+    destroyed = true;
+    while (listeners.length > 0) {
+      const rec = listeners.pop();
+      try { rec.target.removeEventListener(rec.type, rec.handler, rec.options); } catch (_) {}
+    }
+    timers.forEach(function (id) {
+      try { clearTimeout(id); } catch (_) {}
+      try { clearInterval(id); } catch (_) {}
+    });
+    timers.clear();
+    rafIds.forEach(function (id) {
+      if (typeof cancelAnimationFrame === "function") { try { cancelAnimationFrame(id); } catch (_) {} }
+    });
+    rafIds.clear();
+    audioContexts.forEach(function (ctx) {
+      if (ctx && ctx.state !== "closed" && typeof ctx.close === "function") { try { ctx.close(); } catch (_) {} }
+    });
+    audioContexts.clear();
+    return { alreadyDestroyed: false };
+  }
+
+  if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    trackListener(window, "message", function (event) {
+      if (event && event.data && event.data.type === "ARCADEVERSE_TEARDOWN") destroy();
+    });
+    trackListener(window, "pagehide", destroy, { once: true });
+  }
+
+  globalThis.__avDestroyGuard_5249 = { trackListener, trackTimer, trackRaf, trackAudioContext, destroy, isDestroyed: () => destroyed };
+})();

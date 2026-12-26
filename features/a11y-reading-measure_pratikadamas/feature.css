@@ -1,0 +1,56 @@
+.a11y-reading-measure p,
+.a11y-reading-measure li,
+.a11y-reading-measure blockquote {
+  max-width: 65ch;
+  margin-inline: auto;
+  line-height: 1.65;
+}
+
+.a11y-reading-measure pre,
+.a11y-reading-measure code,
+.a11y-reading-measure table {
+  max-width: none;
+}
+
+.arm-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.arm-toggle.is-active {
+  border-color: #38bdf8;
+  color: #7dd3fc;
+}
+
+/* Issue #5312: [data-theme="light"] WCAG AA Contrast Overrides (a11y-reading-measure) */
+[data-theme="light"] .a11y-reading-measure blockquote { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .a11y-reading-measure blockquote:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .a11y-reading-measure blockquote:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .a11y-reading-measure code,
+.a11y-reading-measure table { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .a11y-reading-measure code,
+.a11y-reading-measure table:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .a11y-reading-measure code,
+.a11y-reading-measure table:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .arm-toggle { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .arm-toggle:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .arm-toggle:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .arm-toggle.is-active { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .arm-toggle.is-active:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .arm-toggle.is-active:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+@media (prefers-contrast: more) {
+  [data-theme="light"] .a11y-reading-measure blockquote { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .a11y-reading-measure code,
+.a11y-reading-measure table { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .arm-toggle { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .arm-toggle.is-active { color: #000000; border-color: #0f172a; }
+}

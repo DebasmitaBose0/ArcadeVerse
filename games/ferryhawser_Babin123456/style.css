@@ -92,3 +92,83 @@ input[type="range"] { accent-color: var(--accent); cursor: pointer; }
 .modal-body { font-size: 0.9rem; line-height: 1.5; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
 .modal-body strong { color: var(--text); }
 .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5699 (ferryhawser)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-ferryhawser-focus-color: #38bdf8;
+  --av-ferryhawser-focus-offset: 2px;
+  --av-ferryhawser-focus-width: 2px;
+  --av-ferryhawser-min-target: 44px;
+  --av-ferryhawser-surface: rgba(15, 23, 42, 0.92);
+  --av-ferryhawser-text: #f8fafc;
+  --av-ferryhawser-muted: #cbd5e1;
+}
+
+.av-ferryhawser:focus-visible,
+.av-ferryhawser button:focus-visible,
+.av-ferryhawser a:focus-visible,
+.av-ferryhawser [tabindex]:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-ferryhawser-focus-width) solid var(--av-ferryhawser-focus-color);
+  outline-offset: var(--av-ferryhawser-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-ferryhawser button,
+.av-ferryhawser [role="button"],
+.av-ferryhawser [role="tab"] {
+  min-width: var(--av-ferryhawser-min-target);
+  min-height: var(--av-ferryhawser-min-target);
+}
+
+.av-ferryhawser-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"], [role="status"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root { --av-ferryhawser-focus-width: 3px; }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-ferryhawser-focus-color: #0369a1;
+    --av-ferryhawser-surface: #f8fafc;
+    --av-ferryhawser-text: #0f172a;
+    --av-ferryhawser-muted: #334155;
+  }
+}

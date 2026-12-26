@@ -1,0 +1,318 @@
+/* Navier-Stokes Incompressible Smoke & Dye Fluid Simulation Styles */
+:root {
+  --fluid-bg: #030712;
+  --fluid-panel-bg: rgba(15, 23, 42, 0.95);
+  --fluid-border: #1e293b;
+  --fluid-cyan: #06b6d4;
+  --fluid-violet: #8b5cf6;
+  --fluid-pink: #ec4899;
+  --fluid-text: #f8fafc;
+  --fluid-muted: #94a3b8;
+}
+
+.fluid-sim-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--fluid-bg);
+  color: var(--fluid-text);
+  border-radius: 12px;
+  border: 1px solid var(--fluid-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.fluid-sim-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--fluid-border);
+  padding-bottom: 0.75rem;
+}
+
+.fluid-sim-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--fluid-cyan), var(--fluid-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fluid-sim-workspace {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.fluid-sim-canvas-wrap {
+  position: relative;
+  background: #000000;
+  border: 1px solid var(--fluid-border);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 480px;
+  cursor: crosshair;
+}
+
+.fluid-sim-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: auto;
+}
+
+.fluid-sim-controls {
+  background: var(--fluid-panel-bg);
+  border: 1px solid var(--fluid-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fluid-sim-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.fluid-sim-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fluid-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+.fluid-sim-range {
+  width: 100%;
+  accent-color: var(--fluid-cyan);
+}
+
+.fluid-sim-select {
+  background: #0b1329;
+  border: 1px solid var(--fluid-border);
+  color: var(--fluid-text);
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  outline: none;
+}
+
+.fluid-sim-btn-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.fluid-sim-btn {
+  flex: 1;
+  padding: 0.65rem 1rem;
+  background: linear-gradient(135deg, var(--fluid-cyan), var(--fluid-violet));
+  color: #030712;
+  font-weight: 700;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.fluid-sim-btn:hover {
+  opacity: 0.9;
+}
+
+.fluid-sim-btn:active {
+  transform: scale(0.98);
+}
+
+.fluid-sim-btn-secondary {
+  background: #1e293b;
+  color: var(--fluid-text);
+  border: 1px solid var(--fluid-border);
+}
+
+.fluid-sim-hint {
+  font-size: 0.78rem;
+  color: var(--fluid-muted);
+  line-height: 1.4;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 860px) {
+  .fluid-sim-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5302 (fluid-smoke-canvas)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-fluid-smoke-canvas-focus-color: #38bdf8;
+  --av-fluid-smoke-canvas-focus-offset: 2px;
+  --av-fluid-smoke-canvas-focus-width: 2px;
+  --av-fluid-smoke-canvas-min-target: 44px;
+  --av-fluid-smoke-canvas-high-contrast-border: 1px solid currentColor;
+  --av-fluid-smoke-canvas-surface-elevated: rgba(15, 23, 42, 0.92);
+  --av-fluid-smoke-canvas-text-primary: #f8fafc;
+  --av-fluid-smoke-canvas-text-muted: #cbd5e1;
+  --av-fluid-smoke-canvas-motion-duration: 150ms;
+  --av-fluid-smoke-canvas-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.av-fluid-smoke-canvas:focus-visible,
+.av-fluid-smoke-canvas button:focus-visible,
+.av-fluid-smoke-canvas a:focus-visible,
+.av-fluid-smoke-canvas input:focus-visible,
+.av-fluid-smoke-canvas select:focus-visible,
+.av-fluid-smoke-canvas textarea:focus-visible,
+.av-fluid-smoke-canvas [tabindex]:focus-visible,
+[data-feature="fluid-smoke-canvas"]:focus-visible,
+[data-feature="fluid-smoke-canvas"] button:focus-visible,
+[data-feature="fluid-smoke-canvas"] a:focus-visible,
+[data-feature="fluid-smoke-canvas"] [role="button"]:focus-visible {
+  outline: var(--av-fluid-smoke-canvas-focus-width) solid var(--av-fluid-smoke-canvas-focus-color);
+  outline-offset: var(--av-fluid-smoke-canvas-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-fluid-smoke-canvas:focus:not(:focus-visible),
+.av-fluid-smoke-canvas button:focus:not(:focus-visible),
+[data-feature="fluid-smoke-canvas"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.av-fluid-smoke-canvas button,
+.av-fluid-smoke-canvas [role="button"],
+.av-fluid-smoke-canvas [role="menuitem"],
+.av-fluid-smoke-canvas [role="tab"],
+[data-feature="fluid-smoke-canvas"] button,
+[data-feature="fluid-smoke-canvas"] [role="button"] {
+  min-width: var(--av-fluid-smoke-canvas-min-target);
+  min-height: var(--av-fluid-smoke-canvas-min-target);
+}
+
+.av-fluid-smoke-canvas-sr-only,
+[data-feature="fluid-smoke-canvas"] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.av-fluid-smoke-canvas-skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--av-fluid-smoke-canvas-surface-elevated);
+  color: var(--av-fluid-smoke-canvas-text-primary);
+  border: var(--av-fluid-smoke-canvas-high-contrast-border);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.av-fluid-smoke-canvas-skip-link:focus,
+.av-fluid-smoke-canvas-skip-link:focus-visible {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.av-fluid-smoke-canvas [aria-disabled="true"],
+.av-fluid-smoke-canvas button:disabled,
+[data-feature="fluid-smoke-canvas"] [aria-disabled="true"],
+[data-feature="fluid-smoke-canvas"] button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-fluid-smoke-canvas,
+  .av-fluid-smoke-canvas *,
+  .av-fluid-smoke-canvas *::before,
+  .av-fluid-smoke-canvas *::after,
+  [data-feature="fluid-smoke-canvas"],
+  [data-feature="fluid-smoke-canvas"] *,
+  [data-feature="fluid-smoke-canvas"] *::before,
+  [data-feature="fluid-smoke-canvas"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .av-fluid-smoke-canvas,
+  .av-fluid-smoke-canvas button,
+  .av-fluid-smoke-canvas [role="button"],
+  .av-fluid-smoke-canvas [role="dialog"],
+  .av-fluid-smoke-canvas [role="status"],
+  [data-feature="fluid-smoke-canvas"],
+  [data-feature="fluid-smoke-canvas"] button,
+  [data-feature="fluid-smoke-canvas"] [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .av-fluid-smoke-canvas:focus-visible,
+  .av-fluid-smoke-canvas button:focus-visible,
+  [data-feature="fluid-smoke-canvas"]:focus-visible,
+  [data-feature="fluid-smoke-canvas"] button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .av-fluid-smoke-canvas [aria-selected="true"],
+  .av-fluid-smoke-canvas [aria-pressed="true"],
+  [data-feature="fluid-smoke-canvas"] [aria-selected="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .av-fluid-smoke-canvas,
+  [data-feature="fluid-smoke-canvas"] {
+    --av-fluid-smoke-canvas-focus-width: 3px;
+    border-width: 2px;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-fluid-smoke-canvas-focus-color: #0369a1;
+    --av-fluid-smoke-canvas-surface-elevated: #f8fafc;
+    --av-fluid-smoke-canvas-text-primary: #0f172a;
+    --av-fluid-smoke-canvas-text-muted: #334155;
+  }
+}
+
+@media print {
+  .av-fluid-smoke-canvas button,
+  [data-feature="fluid-smoke-canvas"] button {
+    border: 1px solid #000000;
+    background: transparent;
+    color: #000000;
+  }
+}

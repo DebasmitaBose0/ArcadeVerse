@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <title>Glasshouse Keeper: Biome in Balance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M18 29V16m0 6c-8 0-11-4-11-10 7 0 11 3 11 10Zm0-4c0-7 3-11 10-11 0 7-3 11-10 11Zm-8 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><p class="eyebrow">BIOME RESEARCH STATION</p><h1>Glasshouse Keeper</h1><p class="subtitle">Grow a garden that can weather the seasons.</p></div>
+      </div>
+      <div class="top-actions">
+        <button id="help-button" class="quiet-button" type="button">Field Guide</button>
+        <button id="motion-button" class="quiet-button" type="button" aria-pressed="false">Motion: On</button>
+        <button id="sound-button" class="icon-button" type="button" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4 5 6m0-6-5 6"/></svg></button>
+      </div>
+    </header>
+
+    <section class="mission-bar" aria-label="Current garden objective">
+      <div class="mission-copy"><span class="kicker">CURRENT STUDY</span><h2 id="level-title">Fern Hollow</h2><p id="level-description">Set up the first stable garden and keep each plant healthy.</p></div>
+      <div class="mission-stats"><span>GARDEN <b id="level-number">01 / 10</b></span><span>DAY <b id="day-count">0 / 3</b></span><span>BEST <b id="best-score">--</b></span></div>
+    </section>
+
+    <div class="workspace">
+      <section class="garden-panel" aria-labelledby="garden-heading">
+        <div class="section-heading"><div class="heading-label"><span class="step-number">01</span><h2 id="garden-heading">Greenhouse Bed</h2></div><span id="season-pill" class="season-pill">SPRING · MILD</span></div>
+        <div class="garden-frame"><div id="garden-grid" class="garden-grid" role="grid" aria-label="Greenhouse planting grid"></div></div>
+        <div class="garden-foot"><span id="garden-message" aria-live="polite">Choose a plant or feature, then tap an open bed.</span><div class="garden-buttons"><button id="undo-button" class="text-button" type="button" disabled>Undo</button><button id="reset-button" class="text-button" type="button">Reset bed</button></div></div>
+      </section>
+
+      <aside class="control-column">
+        <section class="tool-panel" aria-labelledby="inventory-heading">
+          <div class="section-heading"><div class="heading-label"><span class="step-number">02</span><h2 id="inventory-heading">Seed &amp; Supply Tray</h2></div></div>
+          <p class="panel-copy">Stock is limited for each study. Remove a placed item to return it to the tray.</p>
+          <div id="inventory" class="inventory-grid"></div>
+          <button id="erase-button" class="quiet-button erase-button" type="button" aria-pressed="false">Select Eraser</button>
+          <button id="advance-button" class="primary-button" type="button">Advance Day</button>
+          <div id="climate-preview" class="climate-preview" aria-live="polite">Conditions update as you arrange the garden.</div>
+        </section>
+
+        <section class="objective-panel" aria-labelledby="objective-heading">
+          <div class="section-heading"><div class="heading-label"><span class="step-number">03</span><h2 id="objective-heading">Study Targets</h2></div></div>
+          <div id="objective-list" class="objective-list"></div>
+          <div class="biome-meter"><div class="meter-copy"><span>BIODIVERSITY</span><b id="diversity-score">0 species</b></div><div class="meter-track"><span id="diversity-fill"></span></div></div>
+        </section>
+
+        <section class="field-note-panel">
+          <div class="section-heading"><div class="heading-label"><span class="step-number">04</span><h2>Keeper's Notes</h2></div><button id="hint-button" class="text-button" type="button">Show hint</button></div>
+          <p id="hint-text" class="hint-copy" aria-live="polite">A field note is available when you need a nudge.</p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="campaign-panel" aria-label="Greenhouse studies">
+      <div class="campaign-caption"><span class="step-number">CAMPAIGN</span><span>Seasonal studies</span></div>
+      <div id="level-selector" class="level-selector"></div>
+    </section>
+    <footer class="legend"><span><i class="legend-dot light"></i>Light: low to high</span><span><i class="legend-dot moisture"></i>Moisture: dry to wet</span><span>Tap a bed to inspect its conditions</span></footer>
+  </main>
+
+  <dialog id="help-dialog" class="help-dialog">
+    <div class="dialog-heading"><div><p class="eyebrow">GROWER'S FIELD GUIDE</p><h2>Balance the greenhouse</h2></div><button id="close-help" class="icon-button close-button" type="button" aria-label="Close guide">×</button></div>
+    <ol>
+      <li>Choose a plant or fixture from the tray and place it in an open bed. Remove a tile to return it to inventory.</li>
+      <li>Each species has a preferred light and moisture range. Grow lights and water sources affect nearby beds.</li>
+      <li>Preview the garden to see environmental readings. Advance a day to apply seasonal weather and plant growth.</li>
+      <li>Keep the required number of plants healthy and meet the biodiversity target for the required study days.</li>
+      <li>Use Undo, Reset, and Keeper's Notes to explore placements without losing campaign progress.</li>
+    </ol>
+    <p class="manual-note">Use Tab and Enter to operate the tray and garden. Arrow keys move between bed cells. Press Delete to remove a tile.</p>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="game.js"></script>
+</body>
+</html>

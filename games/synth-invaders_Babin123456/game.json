@@ -1,0 +1,22 @@
+{
+  "id": "synth-invaders_Babin123456",
+  "title": "Synth Invaders",
+  "description": "Audio-reactive CRT vector formation shooter featuring rhythmic shield parries that reflect enemy plasma salvos",
+  "category": "arcade",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "arcade",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

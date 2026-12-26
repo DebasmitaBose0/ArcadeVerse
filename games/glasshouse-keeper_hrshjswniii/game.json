@@ -1,0 +1,12 @@
+{
+  "id": "glasshouse-keeper_hrshjswniii",
+  "title": "Glasshouse Keeper: Biome in Balance",
+  "description": "A greenhouse ecosystem puzzle about arranging plant species, managing light and moisture, and adapting a garden to changing seasons.",
+  "category": "Strategy",
+  "author": "hrshjswniii",
+  "github": "hrshjswniii",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": "Choose a plant or fixture, then click or tap an empty bed. Select Erase to remove a tile. Use arrow keys to move between grid cells.",
+  "tags": ["strategy", "puzzle", "ecosystem", "garden", "simulation", "climate"]
+}

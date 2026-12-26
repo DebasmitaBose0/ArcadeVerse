@@ -63,3 +63,83 @@ body {
   border: 1px solid rgba(249, 115, 22, 0.3);
 }
 .et-modal-card h2 { margin-top: 0; }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5694 (ember-trail)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-ember-trail-focus-color: #38bdf8;
+  --av-ember-trail-focus-offset: 2px;
+  --av-ember-trail-focus-width: 2px;
+  --av-ember-trail-min-target: 44px;
+  --av-ember-trail-surface: rgba(15, 23, 42, 0.92);
+  --av-ember-trail-text: #f8fafc;
+  --av-ember-trail-muted: #cbd5e1;
+}
+
+.av-ember-trail:focus-visible,
+.av-ember-trail button:focus-visible,
+.av-ember-trail a:focus-visible,
+.av-ember-trail [tabindex]:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-ember-trail-focus-width) solid var(--av-ember-trail-focus-color);
+  outline-offset: var(--av-ember-trail-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-ember-trail button,
+.av-ember-trail [role="button"],
+.av-ember-trail [role="tab"] {
+  min-width: var(--av-ember-trail-min-target);
+  min-height: var(--av-ember-trail-min-target);
+}
+
+.av-ember-trail-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"], [role="status"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root { --av-ember-trail-focus-width: 3px; }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-ember-trail-focus-color: #0369a1;
+    --av-ember-trail-surface: #f8fafc;
+    --av-ember-trail-text: #0f172a;
+    --av-ember-trail-muted: #334155;
+  }
+}

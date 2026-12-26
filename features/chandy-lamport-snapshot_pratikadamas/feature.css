@@ -1,0 +1,58 @@
+.cls-panel {
+  padding: 16px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.cls-panel h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.cls-stats {
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.cls-stats strong {
+  color: #38bdf8;
+}
+
+.cls-out {
+  margin: 0;
+  padding: 10px;
+  background: #090e1a;
+  color: #93c5fd;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+/* Issue #5317: [data-theme="light"] WCAG AA Contrast Overrides (chandy-lamport-snapshot) */
+[data-theme="light"] .cls-panel { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .cls-panel:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .cls-panel:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .cls-panel h3 { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .cls-panel h3:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .cls-panel h3:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .cls-stats { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .cls-stats:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .cls-stats:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .cls-stats strong { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .cls-stats strong:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .cls-stats strong:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .cls-out { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .cls-out:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .cls-out:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+@media (prefers-contrast: more) {
+  [data-theme="light"] .cls-panel { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .cls-panel h3 { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .cls-stats { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .cls-stats strong { color: #000000; border-color: #0f172a; }
+}

@@ -32,6 +32,13 @@
   const STORAGE_KEY_ACTIVE_THEME = 'arcadeverse_active_custom_theme';
   const STORAGE_KEY_DMG_GHOSTING = 'arcadeverse_dmg_ghosting_active';
 
+  function clearInlinePalette(rootEl) {
+    [
+      '--bg-main', '--bg-card', '--accent-primary', '--accent-secondary',
+      '--text-primary', '--text-secondary', '--border-focus'
+    ].forEach(prop => rootEl.style.removeProperty(prop));
+  }
+
   // Authentic 1982 Vector Green Palette (#1362)
   const VECTOR_GREEN_PALETTE = {
     id: 'vector_green',
@@ -131,6 +138,15 @@
     buttonText: '#ffffff'
   };
 
+  function clearSeasonalIfPersisting(persist) {
+    if (!persist || typeof document === 'undefined' || !document.documentElement) return;
+    if (document.documentElement.getAttribute('data-seasonal') === 'christmas' &&
+        typeof window !== 'undefined' && window.ArcadeChristmas &&
+        typeof window.ArcadeChristmas.deactivate === 'function') {
+      window.ArcadeChristmas.deactivate(true);
+    }
+  }
+
   /**
    * Injects or removes the pure CSS animated horizon grid beneath the catalog header.
    * @param {boolean} enable
@@ -171,6 +187,7 @@
    * @param {boolean} persist
    */
   function applyVectorGreenTheme(persist = true) {
+    clearSeasonalIfPersisting(persist);
     toggleHorizonGrid(false);
     const palette = VECTOR_GREEN_PALETTE;
     const rootEl = typeof document !== 'undefined' ? document.documentElement : null;
@@ -271,6 +288,7 @@
    * @param {boolean} persist
    */
   function applySynthwaveOutrun(persist = true) {
+    clearSeasonalIfPersisting(persist);
     const palette = SYNTHWAVE_OUTRUN_PALETTE;
     const rootEl = typeof document !== 'undefined' ? document.documentElement : null;
 
@@ -310,6 +328,7 @@
    * @param {boolean} persist
    */
   function applySolarizedMode(mode, persist = true) {
+    clearSeasonalIfPersisting(persist);
     toggleHorizonGrid(false);
     const targetMode = mode === 'light' ? 'light' : 'dark';
     const palette = SOLARIZED_PALETTES[targetMode];
@@ -362,10 +381,12 @@
    * @param {boolean} persist
    */
   function applyAmberTerminal(persist = true) {
+    clearSeasonalIfPersisting(persist);
     const rootEl = typeof document !== 'undefined' ? document.documentElement : null;
 
     if (rootEl) {
       toggleHorizonGrid(false);
+      clearInlinePalette(rootEl);
       rootEl.setAttribute('data-theme', 'amber-terminal');
     }
 
@@ -390,11 +411,13 @@
    * @param {boolean} persist
    */
   function applyGameBoyDMGTheme(persist = true) {
+    clearSeasonalIfPersisting(persist);
     const palette = GAMEBOY_DMG_PALETTE;
     const rootEl = typeof document !== 'undefined' ? document.documentElement : null;
 
     if (rootEl) {
       toggleHorizonGrid(false);
+      rootEl.style.removeProperty('--text-secondary');
       rootEl.setAttribute('data-theme', 'gameboy-dmg');
       rootEl.style.setProperty('--bg-main', palette.bgMain);
       rootEl.style.setProperty('--bg-card', palette.bgCard);
@@ -477,7 +500,22 @@
     if (themeKey === 'solarized-dark' || themeKey === 'solarized_cyber_dark') {
       return applySolarizedMode('dark', persist);
     }
+    clearSeasonalIfPersisting(persist);
     toggleHorizonGrid(false);
+    if (typeof document !== 'undefined' && document.documentElement) {
+      const rootEl = document.documentElement;
+      const baseMode = themeKey === 'light' || themeKey === 'daylight_accessible' ? 'light' : 'dark';
+      rootEl.setAttribute('data-theme', baseMode);
+      rootEl.removeAttribute('data-dmg-ghosting');
+      rootEl.classList.remove('dmg-ghosting-active');
+      clearInlinePalette(rootEl);
+    }
+    if (persist && typeof localStorage !== 'undefined') {
+      try {
+        localStorage.removeItem(STORAGE_KEY_ACTIVE_THEME);
+        localStorage.removeItem(STORAGE_KEY_THEME);
+      } catch (_) {}
+    }
     return null;
   }
 
@@ -565,6 +603,9 @@
    */
   function init() {
     if (typeof document === 'undefined') return;
+    if (document.documentElement && document.documentElement.getAttribute('data-seasonal') === 'christmas') {
+      return;
+    }
 
     try {
       const savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || localStorage.getItem(STORAGE_KEY_ACTIVE_THEME) || localStorage.getItem('arcadeverse_theme');

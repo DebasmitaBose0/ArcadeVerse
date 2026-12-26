@@ -239,3 +239,49 @@ input[type="range"] {
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5716 (gaff-halyard)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-gaff-halyard-focus-color: #38bdf8;
+  --av-gaff-halyard-focus-offset: 2px;
+  --av-gaff-halyard-focus-width: 2px;
+  --av-gaff-halyard-min-target: 44px;
+}
+
+.av-gaff-halyard:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-gaff-halyard-focus-width) solid var(--av-gaff-halyard-focus-color);
+  outline-offset: var(--av-gaff-halyard-focus-offset);
+}
+
+.av-gaff-halyard button,
+.av-gaff-halyard [role="button"] {
+  min-width: var(--av-gaff-halyard-min-target);
+  min-height: var(--av-gaff-halyard-min-target);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

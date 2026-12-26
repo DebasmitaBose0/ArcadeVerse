@@ -138,6 +138,15 @@
       accentPrimary: '#0f380f',
       accentSecondary: '#306230',
       textPrimary: '#0f380f'
+    },
+    {
+      id: 'christmas_special',
+      name: 'Christmas Special',
+      bgMain: '#051410',
+      bgCard: '#0c2219',
+      accentPrimary: '#fbbf24',
+      accentSecondary: '#e11d48',
+      textPrimary: '#f8fafc'
     }
   ];
 
@@ -482,31 +491,134 @@
 
     const p = palette || DEFAULT_THEME;
 
+    if (p.id === 'christmas_special') {
+      if (typeof window !== 'undefined' && window.ArcadeChristmas && typeof window.ArcadeChristmas.activate === 'function') {
+        window.ArcadeChristmas.activate(true);
+      }
+      window.dispatchEvent(new CustomEvent('arcadeverse:theme-customized', { detail: p }));
+      return;
+    }
+
+    if (rootEl.getAttribute('data-seasonal') === 'christmas' &&
+        typeof window !== 'undefined' && window.ArcadeChristmas &&
+        typeof window.ArcadeChristmas.deactivate === 'function') {
+      window.ArcadeChristmas.deactivate(true);
+    }
+
+    const customizer = typeof window !== 'undefined' ? window.ThemeCustomizer : null;
     if (p.id === 'synthwave_outrun') {
-      rootEl.setAttribute('data-theme', 'synthwave-outrun');
-      if (typeof window !== 'undefined' && window.ThemeCustomizer && typeof window.ThemeCustomizer.toggleHorizonGrid === 'function') {
-        window.ThemeCustomizer.toggleHorizonGrid(true);
-      }
+      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('synthwave-outrun', true);
+      else rootEl.setAttribute('data-theme', 'synthwave-outrun');
     } else if (p.id === 'gameboy_dmg') {
-      rootEl.setAttribute('data-theme', 'gameboy-dmg');
-      if (typeof window !== 'undefined' && window.ThemeCustomizer && typeof window.ThemeCustomizer.toggleHorizonGrid === 'function') {
-        window.ThemeCustomizer.toggleHorizonGrid(false);
-      }
+      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('gameboy-dmg', true);
+      else rootEl.setAttribute('data-theme', 'gameboy-dmg');
+    } else if (p.id === 'amber_terminal') {
+      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('amber-terminal', true);
+      else rootEl.setAttribute('data-theme', 'amber-terminal');
+    } else if (p.id === 'vector_green') {
+      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('vector-green', true);
+      else rootEl.setAttribute('data-theme', 'vector-green');
+    } else if (p.id === 'solarized_cyber_light') {
+      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('solarized-light', true);
+      else rootEl.setAttribute('data-theme', 'light');
+    } else if (p.id === 'solarized_cyber_dark') {
+      if (customizer && typeof customizer.switchTheme === 'function') customizer.switchTheme('solarized-dark', true);
+      else rootEl.setAttribute('data-theme', 'dark');
     } else {
-      if (typeof window !== 'undefined' && window.ThemeCustomizer && typeof window.ThemeCustomizer.toggleHorizonGrid === 'function') {
-        window.ThemeCustomizer.toggleHorizonGrid(false);
+      const isLight = p.id === 'daylight_accessible' || getRelativeLuminance(p.bgMain) > 0.45;
+      if (customizer && typeof customizer.switchTheme === 'function') {
+        customizer.switchTheme(isLight ? 'light' : 'dark', true);
+      } else {
+        rootEl.setAttribute('data-theme', isLight ? 'light' : 'dark');
+      }
+      if (typeof window !== 'undefined' && window.ArcadeTheme && typeof window.ArcadeTheme.setTheme === 'function') {
+        window.ArcadeTheme.setTheme(isLight ? 'light' : 'dark');
       }
     }
 
-    rootEl.style.setProperty('--bg-main', p.bgMain);
-    rootEl.style.setProperty('--bg-card', p.bgCard);
-    rootEl.style.setProperty('--accent-primary', p.accentPrimary);
-    rootEl.style.setProperty('--text-primary', p.textPrimary);
-
-    // Synchronize hover and accent variations
-    rootEl.style.setProperty('--border-focus', p.accentWarm || p.accentSecondary || p.accentPrimary);
+    if (p.id !== 'default_dark' && p.id !== 'daylight_accessible') {
+      rootEl.style.setProperty('--bg-main', p.bgMain);
+      rootEl.style.setProperty('--bg-card', p.bgCard);
+      rootEl.style.setProperty('--accent-primary', p.accentPrimary);
+      rootEl.style.setProperty('--text-primary', p.textPrimary);
+      rootEl.style.setProperty('--border-focus', p.accentWarm || p.accentSecondary || p.accentPrimary);
+    }
 
     window.dispatchEvent(new CustomEvent('arcadeverse:theme-customized', { detail: p }));
+  }
+
+  function syncChristmasStudioState() {
+    const active = (typeof window !== 'undefined' && window.ArcadeChristmas && window.ArcadeChristmas.isActive()) ||
+      (typeof document !== 'undefined' && document.documentElement && document.documentElement.getAttribute('data-seasonal') === 'christmas');
+    const activateBtn = document.getElementById('studio-christmas-activate-btn');
+    const deactivateBtn = document.getElementById('studio-christmas-deactivate-btn');
+    const badge = document.getElementById('studio-christmas-badge');
+    if (activateBtn) {
+      activateBtn.classList.toggle('active', active);
+      activateBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+    if (deactivateBtn) {
+      deactivateBtn.style.display = active ? 'inline-flex' : 'none';
+    }
+    if (badge) {
+      const now = new Date();
+      const isDec25 = now.getMonth() === 11 && now.getDate() === 25;
+      badge.textContent = active ? (isDec25 ? 'DEC 25 ACTIVE' : 'ACTIVE') : 'OPTIONAL';
+    }
+  }
+
+  function ensureChristmasSpecialLoaded(callback) {
+    if (typeof window !== 'undefined' && window.ArcadeChristmas) {
+      callback(window.ArcadeChristmas);
+      return;
+    }
+    if (typeof document === 'undefined') return;
+    const cssHref = 'features/christmas-special_DebasmitaBose0/feature.css?v=20261225f';
+    const jsSrc = 'features/christmas-special_DebasmitaBose0/feature.js?v=20261225f';
+    if (document.head && !document.querySelector('link[href^="features/christmas-special_DebasmitaBose0/feature.css"]')) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = cssHref;
+      document.head.appendChild(link);
+    }
+    let script = document.querySelector('script[src^="features/christmas-special_DebasmitaBose0/feature.js"]');
+    if (!script) {
+      script = document.createElement('script');
+      script.src = jsSrc;
+      script.defer = true;
+      script.addEventListener('load', () => {
+        if (window.ArcadeChristmas) callback(window.ArcadeChristmas);
+      }, { once: true });
+      document.body.appendChild(script);
+    } else {
+      script.addEventListener('load', () => {
+        if (window.ArcadeChristmas) callback(window.ArcadeChristmas);
+      }, { once: true });
+    }
+  }
+
+  function applyThemeById(id) {
+    if (id === 'christmas_special') {
+      const found = PRESET_PALETTES.find(p => p.id === 'christmas_special');
+      if (found) {
+        syncPaletteToControls(found);
+        updateStudioAudit();
+      }
+      ensureChristmasSpecialLoaded((xmas) => {
+        xmas.activate(true);
+        if (typeof syncChristmasStudioState === 'function') syncChristmasStudioState();
+      });
+      return true;
+    }
+    const found = id === 'default_dark'
+      ? { ...DEFAULT_THEME, id, name: 'Dark' }
+      : PRESET_PALETTES.find(p => p.id === id);
+    if (!found) return false;
+    syncPaletteToControls(found);
+    updateStudioAudit();
+    applyThemeToDocument(found);
+    saveThemeToStorage(found);
+    return true;
   }
 
   /**
@@ -525,6 +637,10 @@
 
     if (typeof localStorage !== 'undefined') {
       localStorage.removeItem(STORAGE_KEY);
+    }
+
+    if (typeof window !== 'undefined' && window.ArcadeChristmas && typeof window.ArcadeChristmas.deactivate === 'function') {
+      window.ArcadeChristmas.deactivate(true);
     }
 
     window.dispatchEvent(new CustomEvent('arcadeverse:theme-customized', { detail: DEFAULT_THEME }));
@@ -565,12 +681,17 @@
   function initUI() {
     if (typeof document === 'undefined') return;
 
-    // Load any saved custom theme on startup
+    const isChristmasPrimary = document.documentElement &&
+      document.documentElement.getAttribute('data-seasonal') === 'christmas';
+
+    // Load any saved custom theme on startup (yields to Dec 25 Christmas Special when primary)
     const saved = loadThemeFromStorage();
     if (saved) {
       const check = validateThemeAccessibility(saved);
       if (check.isValid) {
-        applyThemeToDocument(saved);
+        if (!isChristmasPrimary) {
+          applyThemeToDocument(saved);
+        }
         studioState.current = Object.assign({}, saved);
       }
     }
@@ -763,6 +884,32 @@
                 </button>
               </div>
             </div>
+
+            <!-- Christmas Special Seasonal Theme & Web Audio Chimes -->
+            <div class="christmas-subtoggle-group" id="studio-christmas-subtoggle">
+              <div class="christmas-subtoggle-header">
+                <span class="christmas-subtoggle-title">CHRISTMAS SPECIAL &amp; JINGLE BELLS</span>
+                <span class="christmas-subtoggle-badge" id="studio-christmas-badge">OPTIONAL</span>
+              </div>
+              <div class="christmas-subtoggle-actions">
+                <button type="button" class="christmas-studio-btn" id="studio-christmas-activate-btn" aria-label="Activate Christmas Special Theme">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" />
+                  </svg>
+                  <span>Activate Christmas Special</span>
+                </button>
+                <button type="button" class="christmas-studio-btn secondary" id="studio-christmas-chime-btn" aria-label="Play Web Audio Jingle Bells Chime">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                  </svg>
+                  <span>Jingle Bells</span>
+                </button>
+                <button type="button" class="christmas-studio-btn secondary" id="studio-christmas-deactivate-btn" aria-label="Turn Off Christmas Special Theme">
+                  <span>Turn Off</span>
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- Right Diagnostics & Live Preview Column -->
@@ -907,23 +1054,29 @@
       }
     });
 
-    // Preset Buttons
+    // Preset Buttons — immediately apply and persist on click
     const presetBtns = modal.querySelectorAll('.preset-pill-btn');
     presetBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-preset-id');
+        if (!id) return;
         const found = PRESET_PALETTES.find(p => p.id === id);
         if (found) {
+          presetBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
           syncPaletteToControls(found);
           updateStudioAudit();
-          // Amber Phosphor Terminal switches instantly via data-theme (#1371)
-          if (id === 'amber_terminal') {
-            if (window.ThemeCustomizer && typeof window.ThemeCustomizer.switchTheme === 'function') {
-              window.ThemeCustomizer.switchTheme('amber-terminal');
-            }
-            showStudioToast('Activated Amber Phosphor CRT Terminal Theme!');
+          if (id === 'christmas_special') {
+            ensureChristmasSpecialLoaded((xmas) => {
+              xmas.activate(true);
+              xmas.playBellChime(true);
+              syncChristmasStudioState();
+              showStudioToast('Activated Christmas Special Theme & Carols!');
+            });
           } else {
-            showStudioToast(`Loaded "${found.name}" preset!`);
+            applyThemeToDocument(found);
+            saveThemeToStorage(found);
+            showStudioToast(`Activated "${found.name}" theme!`);
           }
         }
       });
@@ -937,13 +1090,9 @@
         if (found) {
           syncPaletteToControls(found);
           updateStudioAudit();
-          if (window.ThemeCustomizer && typeof window.ThemeCustomizer.applyVectorGreenTheme === 'function') {
-            window.ThemeCustomizer.applyVectorGreenTheme(true);
-          } else {
-            applyThemeToDocument(found);
-            saveThemeToStorage(found);
-          }
-          showStudioToast('Loaded & Activated 1982 Vector Green Theme!');
+          applyThemeToDocument(found);
+          saveThemeToStorage(found);
+          showStudioToast('Activated 1982 Vector Green Theme!');
         }
       });
     }
@@ -958,11 +1107,13 @@
         if (found) {
           syncPaletteToControls(found);
           updateStudioAudit();
+          applyThemeToDocument(found);
+          saveThemeToStorage(found);
           subtoggleDark.classList.add('active');
           subtoggleDark.setAttribute('aria-pressed', 'true');
           subtoggleLight.classList.remove('active');
           subtoggleLight.setAttribute('aria-pressed', 'false');
-          showStudioToast('Loaded Solarized Cyber Dark mode (WCAG AAA)!');
+          showStudioToast('Activated Solarized Cyber Dark mode (WCAG AAA)!');
         }
       });
 
@@ -971,11 +1122,13 @@
         if (found) {
           syncPaletteToControls(found);
           updateStudioAudit();
+          applyThemeToDocument(found);
+          saveThemeToStorage(found);
           subtoggleLight.classList.add('active');
           subtoggleLight.setAttribute('aria-pressed', 'true');
           subtoggleDark.classList.remove('active');
           subtoggleDark.setAttribute('aria-pressed', 'false');
-          showStudioToast('Loaded Solarized Cyber Light mode (WCAG AAA)!');
+          showStudioToast('Activated Solarized Cyber Light mode (WCAG AAA)!');
         }
       });
     }
@@ -988,8 +1141,10 @@
         if (found) {
           syncPaletteToControls(found);
           updateStudioAudit();
+          applyThemeToDocument(found);
+          saveThemeToStorage(found);
           synthwaveBtn.classList.add('active');
-          showStudioToast('Loaded Synthwave Outrun Neon Matrix!');
+          showStudioToast('Activated Synthwave Outrun Neon Matrix!');
         }
       });
     }
@@ -1002,8 +1157,10 @@
         if (found) {
           syncPaletteToControls(found);
           updateStudioAudit();
+          applyThemeToDocument(found);
+          saveThemeToStorage(found);
           dmgBtn.classList.add('active');
-          showStudioToast('Loaded Game Boy DMG-01 Olive LCD Matrix!');
+          showStudioToast('Activated Game Boy DMG-01 Olive LCD Matrix!');
         }
       });
     }
@@ -1035,6 +1192,63 @@
         }
       });
     }
+
+    // Christmas Special Seasonal Theme Integration
+    const xmasActivateBtn = document.getElementById('studio-christmas-activate-btn');
+    const xmasDeactivateBtn = document.getElementById('studio-christmas-deactivate-btn');
+    const xmasChimeBtn = document.getElementById('studio-christmas-chime-btn');
+
+    if (xmasActivateBtn) {
+      xmasActivateBtn.addEventListener('click', () => {
+        const found = PRESET_PALETTES.find(p => p.id === 'christmas_special');
+        if (found) {
+          syncPaletteToControls(found);
+          updateStudioAudit();
+        }
+        ensureChristmasSpecialLoaded((xmas) => {
+          xmas.activate(true);
+          xmas.playBellChime(true);
+          syncChristmasStudioState();
+          showStudioToast('Activated Christmas Special Theme & Snowfall!');
+        });
+      });
+    }
+
+    if (xmasDeactivateBtn) {
+      xmasDeactivateBtn.addEventListener('click', () => {
+        if (window.ArcadeChristmas && typeof window.ArcadeChristmas.deactivate === 'function') {
+          window.ArcadeChristmas.deactivate(true);
+        } else if (document.documentElement) {
+          document.documentElement.removeAttribute('data-seasonal');
+          document.documentElement.classList.remove('theme-christmas-special');
+        }
+        syncChristmasStudioState();
+        showStudioToast('Returned to default website theme!');
+      });
+    }
+
+    if (xmasChimeBtn) {
+      xmasChimeBtn.addEventListener('click', () => {
+        ensureChristmasSpecialLoaded((xmas) => {
+          if (typeof localStorage !== 'undefined') {
+            try {
+              localStorage.setItem(xmas.STORAGE_CHIME_MUTE_KEY, 'false');
+              localStorage.setItem('arcadeverse_muted', 'false');
+            } catch (_) {}
+          }
+          if (window.soundEngine && typeof window.soundEngine.setMuted === 'function') {
+            window.soundEngine.setMuted(false);
+          }
+          xmas.playJingleBellsMelody(true);
+          showStudioToast('Playing Web Audio Jingle Bells Carol!');
+        });
+      });
+    }
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('arcadeverse:christmas-changed', syncChristmasStudioState);
+    }
+    syncChristmasStudioState();
 
     // Auto-Fix Button
     const autofixBtn = document.getElementById('btn-studio-autofix');
@@ -1238,6 +1452,14 @@
 
     modal.style.display = 'flex';
     document.body.classList.add('theme-studio-open');
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('arcadeverse:christmas-changed', {
+        detail: {
+          active: (window.ArcadeChristmas && window.ArcadeChristmas.isActive()) ||
+            document.documentElement.getAttribute('data-seasonal') === 'christmas'
+        }
+      }));
+    }
   }
 
   /**
@@ -1252,42 +1474,14 @@
   }
 
   /**
-   * Binds navbar and shortcut triggers.
+   * Binds shortcut triggers.
    */
   function bindLaunchButtons() {
     if (typeof document === 'undefined') return;
 
-    // Trigger button in navigation actions
-    const navActions = document.querySelector('.nav-actions');
-    const themeToggleBtn = document.getElementById('theme-toggle-btn');
-
-    if (navActions && !document.getElementById('theme-studio-trigger-btn')) {
-      const studioBtn = document.createElement('button');
-      studioBtn.id = 'theme-studio-trigger-btn';
-      studioBtn.className = 'theme-studio-btn';
-      studioBtn.type = 'button';
-      studioBtn.title = 'Open Theme Studio & WCAG Contrast Checker (Shift+T)';
-      studioBtn.setAttribute('aria-label', 'Open Theme Studio & WCAG Contrast Checker');
-      studioBtn.innerHTML = `
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
-          <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
-          <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
-          <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
-          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
-        </svg>
-      `;
-
-      if (themeToggleBtn) {
-        navActions.insertBefore(studioBtn, themeToggleBtn);
-      } else {
-        navActions.appendChild(studioBtn);
-      }
-
-      studioBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        openModal();
-      });
+    const existingBtn = document.getElementById('theme-studio-trigger-btn');
+    if (existingBtn && existingBtn.parentElement) {
+      existingBtn.parentElement.removeChild(existingBtn);
     }
 
     // Keyboard shortcut Shift+T
@@ -1353,6 +1547,7 @@
     exportToJson,
     importFromJson,
     applyThemeToDocument,
+    applyThemeById,
     resetDocumentTheme,
     saveThemeToStorage,
     loadThemeFromStorage,

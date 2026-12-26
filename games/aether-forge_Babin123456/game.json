@@ -1,0 +1,22 @@
+{
+  "id": "aether-forge_Babin123456",
+  "title": "Aether Forge",
+  "description": "12-stage alchemy reaction-grid puzzle combining thermal conduits, pressure valves, catalyst prisms, and undo/redo history",
+  "category": "puzzle",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "puzzle",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

@@ -1,0 +1,58 @@
+.csf-panel {
+  padding: 16px;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.csf-panel h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.csf-summary {
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.csf-summary strong {
+  color: #38bdf8;
+}
+
+.csf-phases {
+  margin: 0;
+  padding: 10px;
+  background: #090e1a;
+  color: #93c5fd;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+/* Issue #5315: [data-theme="light"] WCAG AA Contrast Overrides (capacity-scaling-flow) */
+[data-theme="light"] .csf-panel { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .csf-panel:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .csf-panel:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .csf-panel h3 { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .csf-panel h3:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .csf-panel h3:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .csf-summary { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .csf-summary:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .csf-summary:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .csf-summary strong { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .csf-summary strong:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .csf-summary strong:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .csf-phases { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .csf-phases:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .csf-phases:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+@media (prefers-contrast: more) {
+  [data-theme="light"] .csf-panel { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .csf-panel h3 { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .csf-summary { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .csf-summary strong { color: #000000; border-color: #0f172a; }
+}

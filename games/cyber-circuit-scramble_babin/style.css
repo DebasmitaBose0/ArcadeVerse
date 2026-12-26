@@ -310,3 +310,31 @@ canvas {
   touch-action: none;
   transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+/* Issue #5267: Keyboard :focus-visible Outlines & forced-colors (cyber-circuit-scramble) */
+.game-container:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35); }
+[data-theme="light"] .game-container:focus-visible { outline-color: #0369a1; }
+.game-header:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35); }
+[data-theme="light"] .game-header:focus-visible { outline-color: #0369a1; }
+.header-left:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35); }
+[data-theme="light"] .header-left:focus-visible { outline-color: #0369a1; }
+.nav-btn:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35); }
+[data-theme="light"] .nav-btn:focus-visible { outline-color: #0369a1; }
+.nav-btn:hover:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35); }
+[data-theme="light"] .nav-btn:hover:focus-visible { outline-color: #0369a1; }
+.game-title:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35); }
+[data-theme="light"] .game-title:focus-visible { outline-color: #0369a1; }
+.header-controls:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35); }
+[data-theme="light"] .header-controls:focus-visible { outline-color: #0369a1; }
+.icon-btn:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35); }
+[data-theme="light"] .icon-btn:focus-visible { outline-color: #0369a1; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, canvas:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

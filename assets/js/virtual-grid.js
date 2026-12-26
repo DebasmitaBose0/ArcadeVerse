@@ -124,7 +124,7 @@
   VirtualGrid.prototype.measureLayout = function () {
     if (!this.container) return;
 
-    var containerWidth = this.container.clientWidth || (this.container.getBoundingClientRect && this.container.getBoundingClientRect().width) || 1200;
+    this.containerWidth = this.container.clientWidth || (this.container.getBoundingClientRect && this.container.getBoundingClientRect().width);
     var isList = this.mode === 'list' || this.container.classList.contains('view-list');
 
     if (isList) {
@@ -147,7 +147,7 @@
 
       var gap = DEFAULT_CONFIG.gridGap;
       // In CSS: grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 2rem (32px);
-      var availableWidth = containerWidth;
+      var availableWidth = this.containerWidth || 1200;
       var calculatedCols = Math.floor((availableWidth + gap) / (minWidth + gap));
       this.cols = Math.max(1, calculatedCols);
       this.rowHeight = DEFAULT_CONFIG.gridEstimatedRowHeight;
@@ -157,9 +157,10 @@
     this.totalRows = Math.ceil(totalItems / this.cols);
     this.totalHeight = this.totalRows * this.rowHeight;
 
-    if (this.spacer) {
-      this.spacer.style.height = this.totalHeight + 'px';
-      this.spacer.style.minHeight = this.totalHeight + 'px';
+    var spacerHeight = this.totalHeight + 'px';
+    if (this.spacer && this.spacer.style.height !== spacerHeight) {
+      this.spacer.style.height = spacerHeight;
+      this.spacer.style.minHeight = spacerHeight;
     }
   };
 
@@ -224,6 +225,8 @@
     var isGridModeChanged = this._lastRenderMode !== (isList ? 'list' : 'grid');
     if (
       !isGridModeChanged &&
+      this.containerWidth === this._lastRenderWidth &&
+      this.cols === this._lastRenderColumns &&
       range.startIndex === this.renderedRange.startIndex &&
       range.endIndex === this.renderedRange.endIndex &&
       this.activeNodes.size > 0
@@ -232,6 +235,8 @@
     }
 
     this._lastRenderMode = isList ? 'list' : 'grid';
+    this._lastRenderWidth = this.containerWidth;
+    this._lastRenderColumns = this.cols;
     this.renderedRange = range;
 
     var neededKeys = new Set();
@@ -326,7 +331,7 @@
     } else {
       var gap = DEFAULT_CONFIG.gridGap;
       if (this.cols > 1) {
-        var containerW = (this.container && (this.container.clientWidth || (this.container.getBoundingClientRect && this.container.getBoundingClientRect().width))) || 0;
+        var containerW = this.containerWidth;
         if (containerW > 0) {
           var colW = Math.floor((containerW - (gap * (this.cols - 1))) / this.cols);
           var xOffset = colIndex * (colW + gap);

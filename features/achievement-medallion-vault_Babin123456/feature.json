@@ -1,0 +1,16 @@
+{
+  "id": "achievement-medallion-vault_Babin123456",
+  "name": "Achievement Medallion Vault",
+  "title": "Achievement Medallion Vault",
+  "category": "UI",
+  "description": "Interactive 3D-tilt SVG achievement medallion vault",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true,
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}

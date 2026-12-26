@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Moonlight Lighthouse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <!-- Main 2D Adventure Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- In-Game HUD -->
+    <header id="hud" class="hud-layer hidden" aria-label="Game Status">
+      <div class="hud-left">
+        <div class="hud-card objective-card">
+          <div class="hud-card-header">
+            <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+            <span class="hud-label">OBJECTIVE</span>
+            <span id="hud-progress-pill" class="hud-progress-pill">0 / 3 PARTS</span>
+          </div>
+          <p id="hud-objective" class="hud-objective-text">Explore the moonlit beach for clues.</p>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-card inventory-card" aria-label="Collected Items">
+          <div class="inv-slot key-slot" id="slot-key" title="Rusty Brass Key">
+            <svg class="inv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="7.5" cy="15.5" r="5.5"></circle>
+              <path d="m21 2-9.6 9.6"></path>
+              <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
+            </svg>
+            <span class="inv-name">Key</span>
+          </div>
+          <div class="inv-divider"></div>
+          <div class="inv-slot" id="slot-coil" title="Dynamo Copper Coil">
+            <svg class="inv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+            <span class="inv-name">Coil</span>
+          </div>
+          <div class="inv-slot" id="slot-lens" title="Prismatic Fresnel Lens">
+            <svg class="inv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path d="M12 1v2"></path>
+              <path d="M12 21v2"></path>
+              <path d="m4.22 4.22 1.42 1.42"></path>
+              <path d="m18.36 18.36 1.42 1.42"></path>
+              <path d="M1 12h2"></path>
+              <path d="M21 12h2"></path>
+              <path d="m4.22 19.78 1.42-1.42"></path>
+              <path d="m18.36 5.64 1.42-1.42"></path>
+            </svg>
+            <span class="inv-name">Lens</span>
+          </div>
+          <div class="inv-slot" id="slot-core" title="Aether Fuel Core">
+            <svg class="inv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span class="inv-name">Core</span>
+          </div>
+          <div class="inv-count-pill">
+            <span id="hud-parts-count">0</span>/3
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-card timer-card" title="Exploration Time">
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="hud-timer" class="timer-val">00:00</span>
+        </div>
+
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+          <svg id="icon-sound-on" class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="btn-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause Game" title="Pause (P / ESC)">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dialogue / Story Toast Box -->
+    <div id="dialogue-box" class="dialogue-box hidden" role="status" aria-live="polite">
+      <div class="dialogue-content">
+        <div id="dialogue-speaker" class="dialogue-speaker">EXPLORER</div>
+        <p id="dialogue-text" class="dialogue-text"></p>
+      </div>
+      <button id="btn-dialogue-next" class="dialogue-next-btn" type="button">
+        <span>[SPACE] Continue</span>
+      </button>
+    </div>
+
+    <!-- Mobile Touch Controls (Visible on touch / narrow screens) -->
+    <div id="touch-controls" class="touch-controls hidden" aria-label="Touch Controls">
+      <div class="touch-dpad">
+        <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Move Up">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        </button>
+        <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Move Left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Move Right">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+        <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Move Down">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+      <button id="btn-touch-interact" type="button" class="touch-interact-btn" aria-label="Interact">
+        <span>INTERACT</span>
+      </button>
+    </div>
+
+    <!-- MAIN MENU OVERLAY -->
+    <div id="screen-menu" class="overlay-screen active" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+      <div class="menu-card">
+        <div class="moon-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="24" fill="url(#moonGrad)" />
+            <path d="M24 54 L28 24 L36 24 L40 54 Z" fill="#1e293b" />
+            <rect x="27" y="18" width="10" height="6" rx="1" fill="#facc15" />
+            <polygon points="32,12 25,18 39,18" fill="#0f172a" />
+            <defs>
+              <radialGradient id="moonGrad" cx="40%" cy="35%" r="60%">
+                <stop offset="0%" stop-color="#fef9c3" />
+                <stop offset="65%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.2" />
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <h1 id="menu-title" class="game-title">MOONLIGHT LIGHTHOUSE</h1>
+        <p class="tagline">Explore the Silent Isle. Solve Ancient Puzzles. Reignite the Beacon.</p>
+
+        <div class="best-time-pill">
+          <svg class="hud-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+          <span>BEST RESTORATION TIME:</span>
+          <strong id="menu-best-time">--:--</strong>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btn-start" class="btn btn-primary" type="button">
+            <svg class="btn-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>BEGIN EXPEDITION</span>
+          </button>
+          <button id="btn-how-to-play" class="btn btn-secondary" type="button">
+            <svg class="btn-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span>HOW TO PLAY</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO PLAY MODAL -->
+    <div id="screen-how" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="how-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="how-title" class="modal-title">EXPLORER'S FIELD GUIDE</h2>
+          <button id="btn-close-how" class="icon-btn" type="button" aria-label="Close Guide">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="guide-grid">
+            <div class="guide-item">
+              <div class="guide-badge cyan-badge">WASD / ARROWS</div>
+              <h3>Navigate the Island</h3>
+              <p>Walk across the moonlit beach, ancient pine forest, cliffside steps, and echoing sea cave.</p>
+            </div>
+            <div class="guide-item">
+              <div class="guide-badge gold-badge">E KEY</div>
+              <h3>Interact &amp; Collect</h3>
+              <p>Press E near glowing items, locked gates, ancient stone levers, and the lighthouse console.</p>
+            </div>
+            <div class="guide-item">
+              <div class="guide-badge emerald-badge">SPACE / ENTER</div>
+              <h3>Continue &amp; Confirm</h3>
+              <p>Advance explorer notes and confirm actions inside puzzle panels.</p>
+            </div>
+            <div class="guide-item">
+              <div class="guide-badge slate-badge">P / ESC / R</div>
+              <h3>Pause &amp; Restart</h3>
+              <p>Press P or Escape to pause anytime. Press R inside menus or after completion to restart.</p>
+            </div>
+          </div>
+
+          <div class="mission-summary">
+            <h3>EXPEDITION GOALS</h3>
+            <ul>
+              <li>Search the beach for the Rusty Brass Key to unlock the Echoing Sea Cave.</li>
+              <li>Pull the 3 Moonstone Levers in the Ancient Forest to open the Shrine Alcove.</li>
+              <li>Recover all 3 missing parts: Dynamo Coil, Fresnel Lens, and Aether Core.</li>
+              <li>Return to the Lighthouse entrance, align the beacon circuits, and ignite the light!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-back-how" class="btn btn-primary" type="button">RETURN TO CAMP</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIGHTHOUSE REPAIR PUZZLE MODAL -->
+    <div id="screen-repair" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="repair-title">
+      <div class="modal-card repair-card">
+        <div class="modal-header">
+          <h2 id="repair-title" class="modal-title">LIGHTHOUSE BEACON CONSOLE</h2>
+          <button id="btn-close-repair" class="icon-btn" type="button" aria-label="Close Console">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p class="repair-instructions">Install all 3 recovered components, then align each power conduit dial to channel energy to the lantern room.</p>
+
+          <div class="repair-slots-row">
+            <button type="button" class="repair-slot" id="repair-slot-core" data-part="core">
+              <span class="slot-title">1. Aether Core</span>
+              <span class="slot-status" id="status-core">MISSING</span>
+            </button>
+            <button type="button" class="repair-slot" id="repair-slot-coil" data-part="coil">
+              <span class="slot-title">2. Dynamo Coil</span>
+              <span class="slot-status" id="status-coil">MISSING</span>
+            </button>
+            <button type="button" class="repair-slot" id="repair-slot-lens" data-part="lens">
+              <span class="slot-title">3. Fresnel Lens</span>
+              <span class="slot-status" id="status-lens">MISSING</span>
+            </button>
+          </div>
+
+          <div class="circuit-panel">
+            <div class="circuit-label">ALIGN POWER CONDUITS (MATCH TARGET ANGLE: UP / 0 DEG)</div>
+            <div class="dials-row">
+              <button type="button" class="dial-btn" id="dial-0" data-dial="0">
+                <div class="dial-ring"><div class="dial-needle"></div></div>
+                <span class="dial-caption">Primary Relay</span>
+              </button>
+              <button type="button" class="dial-btn" id="dial-1" data-dial="1">
+                <div class="dial-ring"><div class="dial-needle"></div></div>
+                <span class="dial-caption">Coil Coupler</span>
+              </button>
+              <button type="button" class="dial-btn" id="dial-2" data-dial="2">
+                <div class="dial-ring"><div class="dial-needle"></div></div>
+                <span class="dial-caption">Beacon Focus</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="btn-ignite" class="btn btn-primary" type="button" disabled>IGNITE LIGHTHOUSE BEACON</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE MENU OVERLAY -->
+    <div id="screen-pause" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="menu-card compact-card">
+        <h2 id="pause-title" class="screen-heading">EXPEDITION PAUSED</h2>
+        <p class="pause-sub">The night sea waits quietly.</p>
+
+        <div class="menu-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">RESUME EXPLORATION</button>
+          <button id="btn-restart-pause" class="btn btn-secondary" type="button">RESTART ISLAND (R)</button>
+          <button id="btn-menu-pause" class="btn btn-outline" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VICTORY SCREEN OVERLAY -->
+    <div id="screen-victory" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <div class="menu-card compact-card victory-card">
+        <div class="victory-badge">LIGHTHOUSE RESTORED</div>
+        <h2 id="victory-title" class="screen-heading victory-heading">BEACON REIGNITED</h2>
+        <p class="pause-sub">The golden beam sweeps across the midnight sea once more, guiding lost ships safely home.</p>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <span class="stat-lbl">RESTORATION TIME</span>
+            <strong id="vic-time" class="stat-num">00:00</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-lbl">BEST TIME</span>
+            <strong id="vic-best" class="stat-num">00:00</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-lbl">COMPONENTS</span>
+            <strong class="stat-num">3 / 3</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-lbl">PUZZLES SOLVED</span>
+            <strong class="stat-num">3 / 3</strong>
+          </div>
+        </div>
+
+        <div class="menu-actions">
+          <button id="btn-play-again" class="btn btn-primary" type="button">EXPLORE AGAIN (R)</button>
+          <button id="btn-menu-victory" class="btn btn-outline" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
+

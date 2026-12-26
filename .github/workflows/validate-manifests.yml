@@ -1,18 +1,44 @@
 name: Validate Manifests
+
 on:
   pull_request:
     paths:
       - 'games/**/game.json'
+      - 'schemas/game.schema.json'
+      - '.github/workflows/validate-manifests.yml'
+
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    env:
+      npm_config_ignore_scripts: 'true'
     steps:
-      - uses: actions/checkout@v3
-      - name: Set up Node
-        uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
         with:
-          node-version: '20'
-      - name: Install dependencies
-        run: npm ci
-      - name: Validate game manifests
-        run: npm run validate:manifests
+          fetch-depth: 2
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate changed game manifests
+        shell: bash
+        run: |
+          manifest_list="$RUNNER_TEMP/arcade-changed-manifests"
+          git diff --name-only --diff-filter=ACMR -z HEAD^1 HEAD -- 'games/*/game.json' > "$manifest_list"
+          mapfile -d '' -t manifests < "$manifest_list"
+          if (( ! ${#manifests[@]} )); then
+            echo "No added or updated game manifests."
+            exit 0
+          fi
+
+          args=()
+          for manifest in "${manifests[@]}"; do
+            args+=(-d "$manifest")
+          done
+          npm exec --yes --package=ajv-cli@5.0.0 --package=ajv-formats@3.0.1 -- \
+            ajv validate -c ajv-formats -s schemas/game.schema.json "${args[@]}"

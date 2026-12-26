@@ -1,0 +1,22 @@
+{
+  "id": "cyber-billiards_Babin123456",
+  "title": "Cyber Billiards",
+  "description": "Magnetic neon cushion pool featuring warp portals, phase bumpers, and limited-shot trick clearances",
+  "category": "sports",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "sports",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

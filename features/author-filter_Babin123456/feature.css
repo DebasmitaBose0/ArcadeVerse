@@ -1,0 +1,75 @@
+/* ==========================================================================
+   GAME AUTHOR FILTER DROPDOWN & CREATOR ATTRIBUTION (#1551)
+   Filter dropdown listing game authors and contributors with portfolio counts
+   ========================================================================== */
+
+.author-filter-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.author-filter-select {
+  background: #0d1117;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  outline: none;
+  max-width: 200px;
+}
+
+.author-filter-select:focus {
+  border-color: #58a6ff;
+}
+
+.author-attribution-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: #8b949e;
+  margin-top: 4px;
+}
+
+.author-attribution-link {
+  color: #58a6ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.author-attribution-link:hover {
+  text-decoration: underline;
+}
+
+/* Issue #5313: [data-theme="light"] WCAG AA Contrast Overrides (author-filter) */
+[data-theme="light"] .author-filter-wrapper { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .author-filter-wrapper:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .author-filter-wrapper:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .author-filter-select { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .author-filter-select:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .author-filter-select:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .author-filter-select:focus { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .author-filter-select:focus:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .author-filter-select:focus:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .author-attribution-badge { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .author-attribution-badge:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .author-attribution-badge:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .author-attribution-link { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .author-attribution-link:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .author-attribution-link:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+[data-theme="light"] .author-attribution-link:hover { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+[data-theme="light"] .author-attribution-link:hover:hover { background-color: #f8fafc; border-color: #94a3b8; }
+[data-theme="light"] .author-attribution-link:hover:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
+@media (prefers-contrast: more) {
+  [data-theme="light"] .author-filter-wrapper { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .author-filter-select { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .author-filter-select:focus { color: #000000; border-color: #0f172a; }
+  [data-theme="light"] .author-attribution-badge { color: #000000; border-color: #0f172a; }
+}

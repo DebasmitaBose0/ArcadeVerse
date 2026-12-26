@@ -1,0 +1,22 @@
+{
+  "id": "pixel-quarry_Babin123456",
+  "title": "Pixel Quarry",
+  "description": "Retro 8-bit drill-tank excavator digging falling boulder chains while dodging subterranean magma pockets",
+  "category": "arcade",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "arcade",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

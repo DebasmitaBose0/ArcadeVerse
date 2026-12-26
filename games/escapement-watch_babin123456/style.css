@@ -137,3 +137,83 @@ button:hover {
   font-size: 1rem;
   color: #e09f3e;
 }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5697 (escapement-watch)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-escapement-watch-focus-color: #38bdf8;
+  --av-escapement-watch-focus-offset: 2px;
+  --av-escapement-watch-focus-width: 2px;
+  --av-escapement-watch-min-target: 44px;
+  --av-escapement-watch-surface: rgba(15, 23, 42, 0.92);
+  --av-escapement-watch-text: #f8fafc;
+  --av-escapement-watch-muted: #cbd5e1;
+}
+
+.av-escapement-watch:focus-visible,
+.av-escapement-watch button:focus-visible,
+.av-escapement-watch a:focus-visible,
+.av-escapement-watch [tabindex]:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-escapement-watch-focus-width) solid var(--av-escapement-watch-focus-color);
+  outline-offset: var(--av-escapement-watch-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-escapement-watch button,
+.av-escapement-watch [role="button"],
+.av-escapement-watch [role="tab"] {
+  min-width: var(--av-escapement-watch-min-target);
+  min-height: var(--av-escapement-watch-min-target);
+}
+
+.av-escapement-watch-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"], [role="status"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root { --av-escapement-watch-focus-width: 3px; }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-escapement-watch-focus-color: #0369a1;
+    --av-escapement-watch-surface: #f8fafc;
+    --av-escapement-watch-text: #0f172a;
+    --av-escapement-watch-muted: #334155;
+  }
+}

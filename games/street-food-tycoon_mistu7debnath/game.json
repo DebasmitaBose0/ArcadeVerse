@@ -1,0 +1,21 @@
+{
+  "title": "Street Food Tycoon",
+  "category": "Simulation",
+  "lucideIcon": "utensils",
+  "description": "Run a bustling Indian street food stall! Prepare Pani Puri, Masala Dosa, Veg Momos, Samosa, and Pav Bhaji to serve hungry customers on time.",
+  "author": "Manisha Debnath",
+  "github": "mistu7debnath",
+  "role": "Arcade Developer",
+  "tags": [
+    "Simulation",
+    "Cooking",
+    "Strategy",
+    "Tycoon",
+    "Management",
+    "NSOC26"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-26"
+}

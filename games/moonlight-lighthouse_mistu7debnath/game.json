@@ -1,0 +1,21 @@
+{
+  "title": "Moonlight Lighthouse",
+  "category": "Adventure",
+  "lucideIcon": "compass",
+  "description": "Explore a mysterious moonlit island, solve ancient environmental puzzles, gather missing components, and restore the abandoned lighthouse beacon.",
+  "author": "Manisha Debnath",
+  "github": "mistu7debnath",
+  "role": "Arcade Developer",
+  "tags": [
+    "Adventure",
+    "Puzzle",
+    "Exploration",
+    "Atmospheric",
+    "Story",
+    "NSOC26"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-26"
+}

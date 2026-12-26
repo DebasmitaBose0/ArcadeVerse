@@ -1,0 +1,22 @@
+{
+  "id": "glacier-drift_Babin123456",
+  "title": "Glacier Drift",
+  "description": "Top-down Arctic ice-sheet rally racer featuring counter-steer slip physics, dynamic snowbank grip, and thermal turbo strips",
+  "category": "racing",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "racing",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

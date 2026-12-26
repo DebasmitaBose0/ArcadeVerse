@@ -1,0 +1,22 @@
+{
+  "id": "hover-slalom_Babin123456",
+  "title": "Hover Slalom",
+  "description": "Anti-gravity repulsor craft racing neon canyon chicanes using boost pads and plasma drift shields",
+  "category": "racing",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "racing",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

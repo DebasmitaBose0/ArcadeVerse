@@ -1,0 +1,22 @@
+{
+  "id": "vanguard-bastion_Babin123456",
+  "title": "Vanguard Bastion",
+  "description": "6-wave modular turret and power-conduit tower defense with branching enemy routes and upgrade tiers",
+  "category": "strategy",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "strategy",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

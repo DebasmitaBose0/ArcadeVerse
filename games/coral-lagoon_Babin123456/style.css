@@ -77,3 +77,12 @@ body {
   .cl-main { grid-template-columns: 1fr; }
   .cl-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Issue #5265: prefers-reduced-motion Support (coral-lagoon) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

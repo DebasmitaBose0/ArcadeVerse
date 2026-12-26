@@ -1,0 +1,22 @@
+{
+  "id": "sunken-foundry_Babin123456",
+  "title": "Sunken Foundry",
+  "description": "Brass valve and pneumatic pipe pressure puzzle balancing water levels to float sunken gears into dry dock",
+  "category": "puzzle",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "puzzle",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

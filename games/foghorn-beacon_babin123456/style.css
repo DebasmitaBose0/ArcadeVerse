@@ -42,3 +42,83 @@ canvas { width: 100%; height: auto; display: block; }
 .modal-header { display: flex; justify-content: space-between; align-items: center; }
 .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: var(--muted); }
 @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5708 (foghorn-beacon)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-foghorn-beacon-focus-color: #38bdf8;
+  --av-foghorn-beacon-focus-offset: 2px;
+  --av-foghorn-beacon-focus-width: 2px;
+  --av-foghorn-beacon-min-target: 44px;
+  --av-foghorn-beacon-surface: rgba(15, 23, 42, 0.92);
+  --av-foghorn-beacon-text: #f8fafc;
+  --av-foghorn-beacon-muted: #cbd5e1;
+}
+
+.av-foghorn-beacon:focus-visible,
+.av-foghorn-beacon button:focus-visible,
+.av-foghorn-beacon a:focus-visible,
+.av-foghorn-beacon [tabindex]:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-foghorn-beacon-focus-width) solid var(--av-foghorn-beacon-focus-color);
+  outline-offset: var(--av-foghorn-beacon-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-foghorn-beacon button,
+.av-foghorn-beacon [role="button"],
+.av-foghorn-beacon [role="tab"] {
+  min-width: var(--av-foghorn-beacon-min-target);
+  min-height: var(--av-foghorn-beacon-min-target);
+}
+
+.av-foghorn-beacon-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"], [role="status"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root { --av-foghorn-beacon-focus-width: 3px; }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-foghorn-beacon-focus-color: #0369a1;
+    --av-foghorn-beacon-surface: #f8fafc;
+    --av-foghorn-beacon-text: #0f172a;
+    --av-foghorn-beacon-muted: #334155;
+  }
+}

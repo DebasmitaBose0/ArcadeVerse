@@ -38,3 +38,49 @@ body {
 .fr-modal-card { width: min(480px, 100%); background: var(--fr-panel); border: 1px solid var(--fr-border); border-radius: 14px; padding: 18px; }
 .fr-modal-head { display: flex; justify-content: space-between; align-items: center; }
 @media (max-width: 640px) { .fr-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5710 (foucault-ring)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-foucault-ring-focus-color: #38bdf8;
+  --av-foucault-ring-focus-offset: 2px;
+  --av-foucault-ring-focus-width: 2px;
+  --av-foucault-ring-min-target: 44px;
+}
+
+.av-foucault-ring:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-foucault-ring-focus-width) solid var(--av-foucault-ring-focus-color);
+  outline-offset: var(--av-foucault-ring-focus-offset);
+}
+
+.av-foucault-ring button,
+.av-foucault-ring [role="button"] {
+  min-width: var(--av-foucault-ring-min-target);
+  min-height: var(--av-foucault-ring-min-target);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

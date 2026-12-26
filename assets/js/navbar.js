@@ -31,6 +31,9 @@
 
   function applyThemeMode(mode, persist = true) {
     const root = document.documentElement;
+    if (!persist && root.getAttribute("data-seasonal") === "christmas") {
+      mode = "dark";
+    }
     root.setAttribute("data-theme", mode);
     if (persist) {
       try {
@@ -68,8 +71,30 @@
   }
 
   function toggleThemeMode() {
-    const current = document.documentElement.getAttribute("data-theme") || getStoredTheme();
+    const root = document.documentElement;
+    if (root.getAttribute("data-seasonal") === "christmas") {
+      if (typeof window !== "undefined" && window.ArcadeChristmas && typeof window.ArcadeChristmas.deactivate === "function") {
+        window.ArcadeChristmas.deactivate(true);
+      } else {
+        root.removeAttribute("data-seasonal");
+        root.classList.remove("theme-christmas-special");
+      }
+      if (typeof window !== "undefined" && window.ThemeCustomizer && typeof window.ThemeCustomizer.switchTheme === "function") {
+        window.ThemeCustomizer.switchTheme("light", true);
+      }
+      applyThemeMode("light", true);
+      return;
+    }
+    const current = root.getAttribute("data-theme") || getStoredTheme();
     const next = current === "light" ? "dark" : "light";
+    if (typeof window !== "undefined" && window.ThemeCustomizer && typeof window.ThemeCustomizer.switchTheme === "function") {
+      window.ThemeCustomizer.switchTheme(next, true);
+    } else {
+      ["--bg-main", "--bg-card", "--accent-primary", "--accent-secondary", "--text-primary", "--text-secondary", "--border-focus"].forEach((p) => {
+        root.style.removeProperty(p);
+      });
+    }
+    try { localStorage.removeItem("arcadeverse_theme_studio_v1"); } catch (_) {}
     applyThemeMode(next, true);
   }
 
@@ -77,13 +102,66 @@
   const initialMode = getStoredTheme();
   document.documentElement.setAttribute("data-theme", initialMode);
 
+  // Seasonal Christmas Theme Bootstrap (Auto-active on Dec 25; manual off-season via Theme Studio)
+  function isChristmasSeasonalActiveNow() {
+    try {
+      const params = typeof window !== "undefined" && window.location
+        ? new URLSearchParams(window.location.search)
+        : null;
+      const seasonalParam = params ? (params.get("seasonal") || "").toLowerCase() : "";
+      if (seasonalParam === "off" || seasonalParam === "none" || seasonalParam === "default") return false;
+      if (seasonalParam === "christmas") return true;
+      const now = new Date();
+      if (now.getMonth() === 11 && now.getDate() === 25) {
+        const key = `${now.getFullYear()}-12-25`;
+        return localStorage.getItem("arcadeverse_christmas_dismissed_date") !== key;
+      }
+      return localStorage.getItem("arcadeverse_christmas_manual") === "true";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function loadChristmasSpecialAssets() {
+    if (typeof document === "undefined") return;
+    const cssHref = "features/christmas-special_DebasmitaBose0/feature.css?v=20261225f";
+    const jsSrc = "features/christmas-special_DebasmitaBose0/feature.js?v=20261225f";
+    if (document.head && !document.querySelector('link[href^="features/christmas-special_DebasmitaBose0/feature.css"]')) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = cssHref;
+      document.head.appendChild(link);
+    }
+    const attachScript = () => {
+      if (document.body && !document.querySelector('script[src^="features/christmas-special_DebasmitaBose0/feature.js"]')) {
+        const script = document.createElement("script");
+        script.src = jsSrc;
+        script.defer = true;
+        document.body.appendChild(script);
+      }
+    };
+    if (document.body) {
+      attachScript();
+    } else {
+      document.addEventListener("DOMContentLoaded", attachScript, { once: true });
+    }
+  }
+
+  if (isChristmasSeasonalActiveNow()) {
+    document.documentElement.setAttribute("data-prev-theme", initialMode);
+    document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.setAttribute("data-seasonal", "christmas");
+    document.documentElement.classList.add("theme-christmas-special");
+    loadChristmasSpecialAssets();
+  }
+
   // Respect system color preference changes dynamically if no custom manual preference is saved (#896)
   if (typeof window !== "undefined" && window.matchMedia) {
     const colorSchemeMedia = window.matchMedia("(prefers-color-scheme: light)");
     const onSystemThemeChange = (e) => {
       try {
         const isManual = localStorage.getItem(THEME_MANUAL_KEY) === "true";
-        if (!isManual) {
+        if (!isManual && document.documentElement.getAttribute("data-seasonal") !== "christmas") {
           applyThemeMode(e.matches ? "light" : "dark", false);
         }
       } catch (_) {}
@@ -103,7 +181,8 @@
   };
 
   document.addEventListener("DOMContentLoaded", () => {
-    applyThemeMode(initialMode, false);
+    const startMode = document.documentElement.getAttribute("data-seasonal") === "christmas" ? "dark" : initialMode;
+    applyThemeMode(startMode, false);
 
     // Bind all theme toggle buttons
     document.querySelectorAll(".theme-toggle-btn").forEach((btn) => {
@@ -261,48 +340,332 @@
       }
     }
 
-    // Back to Top Button Engine
+    // Smart Scroll Button Engine: Down arrow while scrolling down -> Up arrow at footer
     const backToTopBtn = document.getElementById("back-to-top-btn");
     if (backToTopBtn) {
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 300) {
-          backToTopBtn.classList.add("visible");
-        } else {
-          backToTopBtn.classList.remove("visible");
+      const docsContentEl = document.querySelector(".docs-content");
+      const docsScrollContainer =
+        docsContentEl && docsContentEl.scrollHeight - docsContentEl.clientHeight > 60
+          ? docsContentEl
+          : document.querySelector(".docs-content-pane") || docsContentEl;
+      const footerEl = document.querySelector("footer.footer, footer, .footer");
+
+      const isReducedScrollMotion = () => {
+        try {
+          return (
+            document.documentElement.classList.contains("a11y-reduced-motion") ||
+            (typeof window.matchMedia === "function" &&
+              window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+          );
+        } catch (_) {
+          return false;
         }
-      }, { passive: true });
+      };
+
+      let isUpMode = false;
+      let hasScrolledDown = false;
+
+      const syncScrollArrowState = () => {
+        const winY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        const paneY = docsScrollContainer ? docsScrollContainer.scrollTop || 0 : 0;
+        const usePane =
+          Boolean(docsScrollContainer) &&
+          docsScrollContainer.scrollHeight - docsScrollContainer.clientHeight > 60 &&
+          winY <= 120;
+
+        const currentPos = usePane && docsScrollContainer ? paneY : winY;
+        const maxScroll =
+          usePane && docsScrollContainer
+            ? Math.max(0, docsScrollContainer.scrollHeight - docsScrollContainer.clientHeight)
+            : Math.max(
+                0,
+                Math.max(
+                  document.documentElement.scrollHeight || 0,
+                  document.body ? document.body.scrollHeight : 0
+                ) - window.innerHeight
+              );
+
+        if (maxScroll <= 80) {
+          isUpMode = false;
+          hasScrolledDown = false;
+          backToTopBtn.classList.remove("visible", "is-scroll-down");
+          backToTopBtn.style.display = "";
+          backToTopBtn.setAttribute("aria-label", "Back to top");
+          backToTopBtn.setAttribute("title", "Back to top");
+          return;
+        }
+
+        const topNavbarThreshold = 36;
+        const atNavbar = currentPos <= topNavbarThreshold;
+        if (currentPos > 80) {
+          hasScrolledDown = true;
+        }
+
+        let atFooter = false;
+        if (usePane && docsScrollContainer) {
+          atFooter =
+            docsScrollContainer.scrollTop + docsScrollContainer.clientHeight >=
+            docsScrollContainer.scrollHeight - 140;
+        } else {
+          const docHeight = Math.max(
+            document.documentElement.scrollHeight || 0,
+            document.body ? document.body.scrollHeight : 0
+          );
+          const nearBottom = winY + window.innerHeight >= docHeight - 140;
+          const footerVisible = footerEl
+            ? footerEl.getBoundingClientRect().top <= window.innerHeight - 80
+            : false;
+          atFooter = nearBottom || footerVisible;
+        }
+
+        if (atFooter) {
+          isUpMode = true;
+        } else if (atNavbar) {
+          isUpMode = false;
+        }
+
+        if (!hasScrolledDown && !isUpMode) {
+          backToTopBtn.classList.remove("visible", "is-scroll-down");
+          backToTopBtn.style.display = "";
+          backToTopBtn.setAttribute("aria-label", "Scroll down");
+          backToTopBtn.setAttribute("title", "Scroll to footer");
+          return;
+        }
+
+        backToTopBtn.classList.add("visible");
+        if (docsContentEl) backToTopBtn.style.display = "flex";
+
+        if (isUpMode) {
+          backToTopBtn.classList.remove("is-scroll-down");
+          backToTopBtn.setAttribute("aria-label", "Back to top");
+          backToTopBtn.setAttribute("title", "Back to top");
+        } else {
+          backToTopBtn.classList.add("is-scroll-down");
+          backToTopBtn.setAttribute("aria-label", "Scroll to bottom");
+          backToTopBtn.setAttribute("title", "Scroll to footer");
+        }
+      };
+
+      window.addEventListener("scroll", syncScrollArrowState, { passive: true });
+      window.addEventListener("resize", syncScrollArrowState, { passive: true });
+      if (docsScrollContainer) {
+        docsScrollContainer.addEventListener("scroll", syncScrollArrowState, { passive: true });
+      }
+      if (docsContentEl && docsContentEl !== docsScrollContainer) {
+        docsContentEl.addEventListener("scroll", syncScrollArrowState, { passive: true });
+      }
 
       backToTopBtn.addEventListener("click", () => {
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
+        const behavior = isReducedScrollMotion() ? "auto" : "smooth";
+        const winY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        const usePane =
+          Boolean(docsScrollContainer) &&
+          docsScrollContainer.scrollHeight - docsScrollContainer.clientHeight > 60 &&
+          winY <= 120;
+
+        if (backToTopBtn.classList.contains("is-scroll-down")) {
+          if (usePane && docsScrollContainer) {
+            docsScrollContainer.scrollTo({
+              top: Math.max(0, docsScrollContainer.scrollHeight - docsScrollContainer.clientHeight),
+              behavior
+            });
+          } else if (footerEl) {
+            const footerBottom = footerEl.getBoundingClientRect().bottom + winY;
+            window.scrollTo({
+              top: Math.max(0, footerBottom - window.innerHeight),
+              behavior
+            });
+          } else {
+            const docHeight = Math.max(
+              document.documentElement.scrollHeight || 0,
+              document.body ? document.body.scrollHeight : 0
+            );
+            window.scrollTo({
+              top: Math.max(0, docHeight - window.innerHeight),
+              behavior
+            });
+          }
+        } else {
+          if (docsScrollContainer && docsScrollContainer.scrollTop > 0) {
+            docsScrollContainer.scrollTo({ top: 0, behavior });
+          }
+          if (docsContentEl && docsContentEl !== docsScrollContainer && docsContentEl.scrollTop > 0) {
+            docsContentEl.scrollTo({ top: 0, behavior });
+          }
+          if (winY > 0) {
+            window.scrollTo({ top: 0, behavior });
+          }
+        }
       });
+
+      backToTopBtn.__avSyncScrollArrow = syncScrollArrowState;
+      syncScrollArrowState();
     }
 
+    // Back navigation button on non-home subpages (supports standalone PWA & multi-page navigation)
+    (function injectSubpageBackButton() {
+      const pathFile = ((window.location.pathname || "").split("/").pop() || "index.html").toLowerCase();
+      if (pathFile === "index.html" || pathFile === "") return;
+      if (document.getElementById("av-page-back-btn")) return;
+
+      const host =
+        document.querySelector(".docs-hero-panel") ||
+        document.querySelector("#main-content .page-hero") ||
+        document.querySelector(".page-container > .section-header") ||
+        document.getElementById("main-content") ||
+        document.querySelector("main");
+      if (!host) return;
+
+      const wrap = document.createElement("div");
+      wrap.className = "av-back-nav-wrap";
+
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.id = "av-page-back-btn";
+      backBtn.className = "av-page-back-btn";
+      backBtn.setAttribute("aria-label", "Go back to previous page");
+      backBtn.innerHTML =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Back</span>';
+
+      backBtn.addEventListener("click", () => {
+        try {
+          if (window.history.length > 1 && document.referrer && new URL(document.referrer).origin === window.location.origin) {
+            window.history.back();
+            return;
+          }
+        } catch (_) {}
+        window.location.href = "index.html";
+      });
+
+      wrap.appendChild(backBtn);
+      host.insertBefore(wrap, host.firstChild);
+    })();
+
+    // Persistent Top-Left Theme Quick Switcher when Christmas bar is inactive (never crowds bottom navbar)
+    (function initTopLeftThemeSwitcher() {
+      if (document.getElementById("av-top-theme-pill")) return;
+      const pill = document.createElement("div");
+      pill.id = "av-top-theme-pill";
+      pill.className = "av-top-theme-pill";
+      pill.setAttribute("role", "region");
+      pill.setAttribute("aria-label", "Quick Theme Switcher");
+
+      const sel = document.createElement("select");
+      sel.id = "av-top-theme-select";
+      sel.className = "av-top-theme-select";
+      sel.setAttribute("aria-label", "Switch Theme");
+      [
+        ["default_dark", "Theme: Dark"],
+        ["daylight_accessible", "Light Theme"],
+        ["christmas_special", "Christmas Special"],
+        ["synthwave_outrun", "Synthwave Outrun"],
+        ["amber_terminal", "Amber Terminal"],
+        ["vector_green", "Vector Green"],
+        ["gameboy_dmg", "Game Boy DMG"],
+        ["solarized_cyber_dark", "Solarized Dark"],
+        ["solarized_cyber_light", "Solarized Light"],
+        ["open_studio", "Theme Studio..."]
+      ].forEach((entry) => {
+        const opt = document.createElement("option");
+        opt.value = entry[0];
+        opt.textContent = entry[1];
+        sel.appendChild(opt);
+      });
+
+      const xmasBtn = document.createElement("button");
+      xmasBtn.type = "button";
+      xmasBtn.className = "av-top-theme-xmas-btn";
+      xmasBtn.textContent = "Christmas";
+      xmasBtn.title = "Turn on Christmas Special Theme & Carols";
+
+      function syncPillVisibility() {
+        const isXmas = document.documentElement.getAttribute("data-seasonal") === "christmas";
+        const hasModal =
+          document.documentElement.classList.contains("av-xmas-modal-open") ||
+          document.body.classList.contains("modal-open") ||
+          document.body.classList.contains("theme-studio-open");
+        pill.style.display = isXmas || hasModal ? "none" : "inline-flex";
+        document.documentElement.classList.toggle("av-top-bar-active", !isXmas && !hasModal);
+
+        const dt = document.documentElement.getAttribute("data-theme") || "dark";
+        if (dt === "light") sel.value = "daylight_accessible";
+        else if (dt === "synthwave-outrun") sel.value = "synthwave_outrun";
+        else if (dt === "amber-terminal") sel.value = "amber_terminal";
+        else if (dt === "vector-green") sel.value = "vector_green";
+        else if (dt === "gameboy-dmg") sel.value = "gameboy_dmg";
+        else if (dt === "solarized-light") sel.value = "solarized_cyber_light";
+        else if (dt === "solarized-dark") sel.value = "solarized_cyber_dark";
+        else sel.value = "default_dark";
+      }
+
+      sel.addEventListener("change", () => {
+        const val = sel.value;
+        if (val === "open_studio") {
+          syncPillVisibility();
+          if (window.ArcadeThemeStudio && typeof window.ArcadeThemeStudio.openModal === "function") {
+            window.ArcadeThemeStudio.openModal();
+          }
+          return;
+        }
+        if (val === "christmas_special") {
+          xmasBtn.click();
+          return;
+        }
+        if (window.ArcadeThemeStudio && typeof window.ArcadeThemeStudio.applyThemeById === "function") {
+          window.ArcadeThemeStudio.applyThemeById(val);
+        } else {
+          applyThemeMode(val === "daylight_accessible" ? "light" : "dark", true);
+        }
+        syncPillVisibility();
+      });
+
+      xmasBtn.addEventListener("click", () => {
+        if (window.ArcadeChristmas && typeof window.ArcadeChristmas.activate === "function") {
+          window.ArcadeChristmas.activate(true);
+          window.ArcadeChristmas.playBellChime(true);
+          syncPillVisibility();
+          return;
+        }
+        document.documentElement.setAttribute("data-seasonal", "christmas");
+        document.documentElement.classList.add("theme-christmas-special");
+        loadChristmasSpecialAssets();
+        const tryActivate = setInterval(() => {
+          if (window.ArcadeChristmas && typeof window.ArcadeChristmas.activate === "function") {
+            clearInterval(tryActivate);
+            window.ArcadeChristmas.activate(true);
+            syncPillVisibility();
+          }
+        }, 80);
+        setTimeout(() => clearInterval(tryActivate), 4000);
+        syncPillVisibility();
+      });
+
+      pill.append(sel, xmasBtn);
+      document.body.appendChild(pill);
+      window.addEventListener("arcadeverse:christmas-changed", syncPillVisibility);
+      window.addEventListener("arcadeverse:theme-mode-changed", syncPillVisibility);
+      window.addEventListener("arcadeverse:theme-customized", syncPillVisibility);
+      syncPillVisibility();
+    })();
+
     // Ensure active navbar pill matches the current active page
-    const currentPath = (window.location.pathname || "").toLowerCase();
-    const pageName = currentPath.split("/").pop() || "index.html";
+    const normalizePageToken = (p) => {
+      const cleaned = String(p || "").toLowerCase().split("#")[0].split("?")[0].replace(/^\.\//, "").replace(/^\/+/, "");
+      const seg = cleaned.split("/").pop() || "index.html";
+      return seg.includes(".") ? seg : seg + ".html";
+    };
+    const pageName = normalizePageToken(window.location.pathname || "index.html");
 
     document.querySelectorAll(".nav-item, .mobile-nav-item").forEach((link) => {
       const href = (link.getAttribute("href") || "").toLowerCase();
       if (!href || href.startsWith("http") || href.startsWith("#")) return;
-      const targetPage = href.split("#")[0].split("/").pop() || "index.html";
+      const targetPage = normalizePageToken(href);
 
-      let isActive = false;
-      if (pageName === "leaderboard.html" && targetPage === "leaderboard.html") {
-        isActive = true;
-      } else if (pageName === "docs.html" && targetPage === "docs.html") {
-        isActive = true;
-      } else if (pageName === "faqs.html" && targetPage === "faqs.html") {
-        isActive = true;
-      } else if (pageName === "terms.html" && targetPage === "terms.html") {
-        isActive = true;
-      } else if (pageName === "privacy.html" && targetPage === "privacy.html") {
-        isActive = true;
-      } else if ((pageName === "index.html" || pageName === "" || pageName === "/") && (targetPage === "index.html" || targetPage === "")) {
-        isActive = true;
-      }
+      const knownPages = new Set([
+        "index.html", "leaderboard.html", "docs.html", "faqs.html",
+        "contributing.html", "code-of-conduct.html", "terms.html", "privacy.html"
+      ]);
+      const isActive = knownPages.has(pageName) && pageName === targetPage;
 
       if (isActive) {
         link.classList.add("active");
@@ -313,7 +676,105 @@
       }
     });
 
-    // Smooth In-Page Anchor Scrolling with Fixed Navbar Offset (Redirect to Top of Section)
+    // Footer action buttons: Synth Studio & Storage cross-page bridge
+    const footerSynthBtn = document.getElementById("footer-synth-studio-btn");
+    if (footerSynthBtn) {
+      footerSynthBtn.addEventListener("click", (e) => {
+        if (window.ArcadeOtomataGridSynth && typeof window.ArcadeOtomataGridSynth.openModal === "function") {
+          e.preventDefault();
+          e.stopPropagation();
+          window.ArcadeOtomataGridSynth.openModal();
+          return;
+        }
+        const otmTrigger = document.getElementById("otm-trigger-btn");
+        if (otmTrigger) {
+          e.preventDefault();
+          e.stopPropagation();
+          otmTrigger.click();
+          return;
+        }
+        // Fallback from subpages: redirect cleanly to index.html?open=synth-studio
+        if (pageName !== "index.html") {
+          e.preventDefault();
+          window.location.assign("index.html?open=synth-studio");
+        }
+      });
+    }
+
+    const footerStorageBtn = document.getElementById("footer-storage-manager-btn");
+    if (footerStorageBtn) {
+      footerStorageBtn.addEventListener("click", (e) => {
+        setTimeout(() => {
+          const modal = document.getElementById("storage-manager-modal");
+          if (!modal && pageName !== "index.html") {
+            window.location.assign("index.html?open=storage-manager");
+          }
+        }, 40);
+      });
+    }
+
+    if (pageName === "index.html") {
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        const openParam = params.get("open");
+        const pollOpen = (fn, attempts = 12) => {
+          if (fn() || attempts <= 0) return;
+          setTimeout(() => pollOpen(fn, attempts - 1), 120);
+        };
+        if (openParam === "synth-studio") {
+          const tryOpenSynth = () => {
+            if (window.ArcadeOtomataGridSynth && typeof window.ArcadeOtomataGridSynth.openModal === "function") {
+              window.ArcadeOtomataGridSynth.openModal();
+              return true;
+            }
+            const t = document.getElementById("otm-trigger-btn");
+            if (t) { t.click(); return true; }
+            return false;
+          };
+          pollOpen(tryOpenSynth);
+          if (window.history && window.history.replaceState) {
+            params.delete("open");
+            const qs = params.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } else if (openParam === "storage-manager") {
+          const tryOpenStorage = () => {
+            const btn = document.getElementById("footer-storage-manager-btn");
+            const modal = document.getElementById("storage-manager-modal");
+            if (btn && modal) {
+              btn.click();
+              return !modal.classList.contains("hidden");
+            }
+            return false;
+          };
+          pollOpen(tryOpenStorage);
+          if (window.history && window.history.replaceState) {
+            params.delete("open");
+            const qs = params.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        }
+      } catch (_) {}
+    }
+
+    // The homepage uses native fragment navigation with a live fixed-header offset.
+    const root = document.documentElement;
+    if (root.classList.contains("arcade-home")) {
+      if (navbar) {
+        const updateAnchorOffset = () => {
+          root.style.setProperty("--arcade-nav-offset", `${navbar.offsetHeight + 16}px`);
+        };
+        updateAnchorOffset();
+        if (typeof ResizeObserver === "function") {
+          new ResizeObserver(updateAnchorOffset).observe(navbar, { box: "border-box" });
+        } else {
+          window.addEventListener("resize", updateAnchorOffset, { passive: true });
+        }
+      }
+      return;
+    }
+
+    // Smooth in-page anchor scrolling on secondary pages.
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener('click', (e) => {
         const hash = anchor.getAttribute('href');
@@ -341,40 +802,48 @@
     const loader = document.getElementById('page-transition-loader');
     if (!loader) return;
 
-    // Smoothly hide on page load & back-forward navigation cache restore
+    // Smooth hide on page load & back-forward navigation cache restore
     const hideLoader = () => loader.classList.remove('active');
     hideLoader();
     window.addEventListener('pageshow', hideLoader);
+    window.addEventListener('pagehide', hideLoader);
 
     // Global helper to trigger page transition programmatically
     window.triggerPageTransition = function (url) {
       if (!url) return;
       loader.classList.add('active');
-      setTimeout(hideLoader, 2500);
+      setTimeout(hideLoader, 1500);
       setTimeout(() => {
-        window.location.href = url;
+        window.location.assign(url);
       }, 140);
+    };
+
+    const normalizeTarget = (raw) => {
+      const seg = String(raw || '').split('#')[0].split('?')[0].replace(/^\.\//, '').replace(/^\/+/, '').split('/').pop() || 'index.html';
+      return seg.includes('.') ? seg : seg + '.html';
     };
 
     // Intercept clicks on links specifically moving from ONE PAGE TO ANOTHER
     document.querySelectorAll('a[href]').forEach((link) => {
       const href = link.getAttribute('href');
       if (!href) return;
-      if (link.target === '_blank') return;
+      if (link.target === '_blank' || link.id === 'footer-synth-studio-btn') return;
 
       // Never show loader for in-page anchors / subsections
-      if (href.startsWith('#')) return;
+      if (href.startsWith('#') || /^(?:https?:|mailto:|tel:|javascript:)/i.test(href)) return;
 
-      const currentFile = window.location.pathname.split('/').pop() || 'index.html';
-      const targetBase = href.split('#')[0].replace(/^\.\//, '');
-      const targetFile = targetBase === '' ? 'index.html' : targetBase;
+      const currentFile = normalizeTarget(window.location.pathname || 'index.html');
+      const targetFile = normalizeTarget(href);
 
-      const platformPages = ['index.html', 'leaderboard.html', 'docs.html', 'faqs.html', 'terms.html', 'privacy.html'];
+      const platformPages = [
+        'index.html', 'leaderboard.html', 'docs.html', 'faqs.html',
+        'contributing.html', 'code-of-conduct.html', 'terms.html', 'privacy.html', '404.html'
+      ];
 
       // Only trigger loader when genuinely navigating to a DIFFERENT platform page
       if (platformPages.includes(targetFile) && targetFile !== currentFile) {
         link.addEventListener('click', (e) => {
-          if (e.metaKey || e.ctrlKey || e.button !== 0) return;
+          if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
           e.preventDefault();
           window.triggerPageTransition(href);
         });
@@ -399,7 +868,6 @@
 
     const CORE_DESKTOP_IDS = [
       'a11y-trigger-btn',
-      'theme-studio-trigger-btn',
       'backup-restore-trigger-btn',
       'shortcuts-trigger-btn',
       'hardware-bridge-trigger-btn'
@@ -564,7 +1032,7 @@
         }
 
         // 3. Measure real horizontal fit and move overflowing desktop utilities if navbar still exceeds container
-        const demoteOrder = ['hardware-bridge-trigger-btn', 'shortcuts-trigger-btn', 'backup-restore-trigger-btn', 'theme-studio-trigger-btn', 'a11y-trigger-btn', 'sound-toggle-btn'];
+        const demoteOrder = ['hardware-bridge-trigger-btn', 'shortcuts-trigger-btn', 'backup-restore-trigger-btn', 'a11y-trigger-btn', 'sound-toggle-btn'];
         const maxAllowedRight = Math.min(vw - 8, navContainer.getBoundingClientRect().right - 12);
         for (const id of demoteOrder) {
           const actionsChildren = Array.from(navActions.children);
@@ -648,17 +1116,11 @@
   const pane = document.querySelector(".docs-content");
   if (!btn || !pane) return;
   function syncVisibility() {
-    const scrolled = (window.scrollY || 0) > 280 || (pane.scrollTop || 0) > 280;
-    btn.classList.toggle("visible", scrolled);
-    btn.style.display = scrolled ? "flex" : "";
+    if (typeof btn.__avSyncScrollArrow === "function") {
+      btn.__avSyncScrollArrow();
+    }
   }
-  pane.addEventListener("scroll", syncVisibility, { passive: true });
-  window.addEventListener("scroll", syncVisibility, { passive: true });
-  btn.addEventListener("click", function () {
-    if (pane.scrollTop > 0) pane.scrollTo({ top: 0, behavior: "smooth" });
-    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-  syncVisibility();
+  if (typeof pane.scrollTop === "number") syncVisibility();
 })();
 
 /* Issue #4534: Polish Navbar Active Page Indicator & Focus Ring */
