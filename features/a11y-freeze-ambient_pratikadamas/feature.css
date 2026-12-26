@@ -29,6 +29,7 @@
   color: #7dd3fc;
 }
 
+/* ==========================================================================
    WCAG 2.2 AA Accessibility Architecture - Issue #5295 (a11y-freeze-ambient)
    Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
    ========================================================================== */
@@ -214,7 +215,8 @@
     background: transparent;
     color: #000000;
   }
-=======
+}
+
 /* Issue #5310: [data-theme="light"] WCAG AA Contrast Overrides (a11y-freeze-ambient) */
 [data-theme="light"] .a11y-freeze-ambient .hub-shimmer { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
 [data-theme="light"] .a11y-freeze-ambient .hub-shimmer:hover { background-color: #f8fafc; border-color: #94a3b8; }
@@ -233,6 +235,4 @@
   [data-theme="light"] .a11y-freeze-ambient .game-card:hover { color: #000000; border-color: #0f172a; }
   [data-theme="light"] .afa-toggle { color: #000000; border-color: #0f172a; }
   [data-theme="light"] .afa-toggle.is-active { color: #000000; border-color: #0f172a; }
-
-/* ===================================================================
 }

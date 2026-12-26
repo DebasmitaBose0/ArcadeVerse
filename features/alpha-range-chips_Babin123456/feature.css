@@ -15,9 +15,14 @@
   gap: 0.5rem;
   padding: 0.5rem 0.25rem;
   overflow-x: auto;
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
+  -webkit-user-select: none;
   user-select: none;
+}
+
+@supports (scrollbar-width: thin) {
+  .alpha-range-chips-bar {
+    scrollbar-width: thin;
+  }
 }
 
 .alpha-range-chip {

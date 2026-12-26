@@ -9,8 +9,8 @@
   border: 1px solid rgba(34, 211, 238, 0.45);
   background: var(--bg-card, rgba(15, 23, 42, 0.96));
   color: var(--text-primary, #f8fafc);
-  backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.68), 0 0 22px rgba(34, 211, 238, 0.18);
   pointer-events: none;
   opacity: 0;
@@ -97,6 +97,7 @@
   color: #cbd5e1;
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

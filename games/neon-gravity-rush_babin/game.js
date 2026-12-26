@@ -155,7 +155,6 @@
   let particles = [];
   let spawnCooldown = 0;
   let warpTimer = null;
-  let animId = null;
   let lastTime = performance.now();
 
   function spawnWorldObjects(dt = 1) {

@@ -362,6 +362,9 @@
         }
       };
 
+      let isUpMode = false;
+      let hasScrolledDown = false;
+
       const syncScrollArrowState = () => {
         const winY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
         const paneY = docsScrollContainer ? docsScrollContainer.scrollTop || 0 : 0;
@@ -370,13 +373,32 @@
           docsScrollContainer.scrollHeight - docsScrollContainer.clientHeight > 60 &&
           winY <= 120;
 
-        const scrolled = winY > 120 || paneY > 120;
-        if (!scrolled) {
+        const currentPos = usePane && docsScrollContainer ? paneY : winY;
+        const maxScroll =
+          usePane && docsScrollContainer
+            ? Math.max(0, docsScrollContainer.scrollHeight - docsScrollContainer.clientHeight)
+            : Math.max(
+                0,
+                Math.max(
+                  document.documentElement.scrollHeight || 0,
+                  document.body ? document.body.scrollHeight : 0
+                ) - window.innerHeight
+              );
+
+        if (maxScroll <= 80) {
+          isUpMode = false;
+          hasScrolledDown = false;
           backToTopBtn.classList.remove("visible", "is-scroll-down");
           backToTopBtn.style.display = "";
-          backToTopBtn.setAttribute("aria-label", "Scroll down");
-          backToTopBtn.setAttribute("title", "Scroll to footer");
+          backToTopBtn.setAttribute("aria-label", "Back to top");
+          backToTopBtn.setAttribute("title", "Back to top");
           return;
+        }
+
+        const topNavbarThreshold = 36;
+        const atNavbar = currentPos <= topNavbarThreshold;
+        if (currentPos > 80) {
+          hasScrolledDown = true;
         }
 
         let atFooter = false;
@@ -396,10 +418,24 @@
           atFooter = nearBottom || footerVisible;
         }
 
+        if (atFooter) {
+          isUpMode = true;
+        } else if (atNavbar) {
+          isUpMode = false;
+        }
+
+        if (!hasScrolledDown && !isUpMode) {
+          backToTopBtn.classList.remove("visible", "is-scroll-down");
+          backToTopBtn.style.display = "";
+          backToTopBtn.setAttribute("aria-label", "Scroll down");
+          backToTopBtn.setAttribute("title", "Scroll to footer");
+          return;
+        }
+
         backToTopBtn.classList.add("visible");
         if (docsContentEl) backToTopBtn.style.display = "flex";
 
-        if (atFooter) {
+        if (isUpMode) {
           backToTopBtn.classList.remove("is-scroll-down");
           backToTopBtn.setAttribute("aria-label", "Back to top");
           backToTopBtn.setAttribute("title", "Back to top");
@@ -813,7 +849,6 @@
 
     const CORE_DESKTOP_IDS = [
       'a11y-trigger-btn',
-      'theme-studio-trigger-btn',
       'backup-restore-trigger-btn',
       'shortcuts-trigger-btn',
       'hardware-bridge-trigger-btn'
@@ -978,7 +1013,7 @@
         }
 
         // 3. Measure real horizontal fit and move overflowing desktop utilities if navbar still exceeds container
-        const demoteOrder = ['hardware-bridge-trigger-btn', 'shortcuts-trigger-btn', 'backup-restore-trigger-btn', 'theme-studio-trigger-btn', 'a11y-trigger-btn', 'sound-toggle-btn'];
+        const demoteOrder = ['hardware-bridge-trigger-btn', 'shortcuts-trigger-btn', 'backup-restore-trigger-btn', 'a11y-trigger-btn', 'sound-toggle-btn'];
         const maxAllowedRight = Math.min(vw - 8, navContainer.getBoundingClientRect().right - 12);
         for (const id of demoteOrder) {
           const actionsChildren = Array.from(navActions.children);

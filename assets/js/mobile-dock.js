@@ -71,9 +71,10 @@
         icon: 'sun',
         label: 'Theme Studio',
         action: () => {
-          const btn = document.getElementById('theme-studio-trigger-btn');
-          if (btn) {
-            btn.click();
+          if (window.ThemeStudio && typeof window.ThemeStudio.openModal === 'function') {
+            window.ThemeStudio.openModal();
+          } else if (window.ArcadeTheme && typeof window.ArcadeTheme.toggleTheme === 'function') {
+            window.ArcadeTheme.toggleTheme();
           }
           MobileDock.announce('Theme Studio');
         }

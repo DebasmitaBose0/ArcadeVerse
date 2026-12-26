@@ -19,8 +19,8 @@
 .network-toast {
   pointer-events: auto;
   background: rgba(19, 23, 34, 0.94);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border-radius: var(--radius-md, 12px);
   padding: 0.85rem 1.1rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);

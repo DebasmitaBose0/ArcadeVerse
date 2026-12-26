@@ -1,4 +1,5 @@
-.playtime-drawer{box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;width:min(780px,100%);max-width:100%;height:100dvh;max-height:100dvh;padding:28px;border:1px solid #245563;background:var(--bg-surface,#0c1824);color:var(--text-primary,#e2f5f5);overflow:auto;box-shadow:-12px 0 60px #0008}
+.playtime-drawer{box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;width:min(780px,100%);max-width:100%;height:100vh;max-height:100vh;padding:28px;border:1px solid #245563;background:var(--bg-surface,#0c1824);color:var(--text-primary,#e2f5f5);overflow:auto;box-shadow:-12px 0 60px #0008}
+@supports (height: 100dvh){.playtime-drawer{height:100dvh;max-height:100dvh}}
 .playtime-drawer::backdrop{background:#020b16ba}
 .playtime-drawer p{line-height:1.65;font-size:.9rem;color:var(--text-secondary,#bbd8df);margin:16px 0}
 .playtime-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}

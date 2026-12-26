@@ -78,8 +78,8 @@ html.theme-christmas-special .cyber-grid {
 html[data-seasonal="christmas"] .navbar,
 html.theme-christmas-special .navbar {
   background: linear-gradient(135deg, rgba(8, 28, 21, 0.96), rgba(28, 11, 18, 0.95)) !important;
-  backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
   border-bottom: 2px solid rgba(251, 191, 36, 0.42) !important;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5), 0 1px 14px rgba(225, 29, 72, 0.2) !important;
 }
@@ -88,8 +88,8 @@ html[data-seasonal="christmas"] .nav-links,
 html.theme-christmas-special .nav-links {
   background: rgba(5, 20, 16, 0.72) !important;
   border-color: rgba(251, 191, 36, 0.24) !important;
-  backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 html[data-seasonal="christmas"] .nav-item,
@@ -439,6 +439,7 @@ html.theme-christmas-special .hero-section {
 }
 
 .av-xmas-theme-select {
+  -webkit-appearance: auto;
   appearance: auto;
   padding: 0.3rem 0.55rem;
   border-radius: 999px;
