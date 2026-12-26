@@ -1,0 +1,21 @@
+{
+  "title": "Lost in the Mini Jungle",
+  "category": "Adventure",
+  "lucideIcon": "trees",
+  "description": "Explore lush jungle trails, hidden waterfalls, and ancient stone ruins. Collect treasures, solve switch puzzles, dodge hazards, and find the exit.",
+  "author": "Manisha Debnath",
+  "github": "mistu7debnath",
+  "role": "Arcade Developer",
+  "tags": [
+    "Adventure",
+    "Exploration",
+    "Puzzle",
+    "Jungle",
+    "Top-Down",
+    "NSOC26"
+  ],
+  "stars": 0,
+  "featured": false,
+  "difficulty": "Medium",
+  "releaseDate": "2026-12-26"
+}
