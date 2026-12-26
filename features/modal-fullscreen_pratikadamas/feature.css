@@ -182,7 +182,12 @@ html body [data-theme="light"] #fullscreen-btn:hover .fs-expand-paths {
   flex-shrink: 0;
   max-width: 100%;
   overflow-x: auto;
-  scrollbar-width: none;
+}
+
+@supports (scrollbar-width: none) {
+  .game-modal-header .modal-controls {
+    scrollbar-width: none;
+  }
 }
 
 .game-modal-header .modal-controls::-webkit-scrollbar {

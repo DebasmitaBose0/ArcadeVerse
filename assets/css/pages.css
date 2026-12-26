@@ -5,7 +5,7 @@
  */
 
 /* ===================================================
-   CONTRIBUTOR HOVER CARD POPOVER (#688)
+   CONTRIBUTOR HOVER CARD POPOVER (#688, #716)
    =================================================== */
 
 .contributor-hover-card {
@@ -17,6 +17,7 @@
   border-radius: var(--radius-md);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 243, 255, 0.15);
   padding: 1rem;
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   animation: hoverCardFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: auto;
@@ -176,6 +177,7 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 1.25rem;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -240,6 +242,7 @@
   font-size: 1rem;
   color: var(--text-primary);
   transition: all 0.25s ease;
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 
@@ -285,6 +288,7 @@
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease;
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
@@ -472,6 +476,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   text-align: center;
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   position: relative;
   overflow: hidden;
@@ -510,7 +515,12 @@
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 1.25rem;
-  scrollbar-width: thin;
+}
+
+@supports (scrollbar-width: thin) {
+  .docs-sidebar {
+    scrollbar-width: thin;
+  }
 }
 
 .docs-sidebar::-webkit-scrollbar {
@@ -525,14 +535,6 @@
 }
 .docs-sidebar::-webkit-scrollbar-thumb:hover {
   background: var(--accent-primary);
-}
-
-.docs-sidebar::-webkit-scrollbar {
-  width: 4px;
-}
-.docs-sidebar::-webkit-scrollbar-thumb {
-  background: var(--border-medium);
-  border-radius: 4px;
 }
 
 .docs-sidebar-header {
@@ -830,7 +832,6 @@
   color: var(--text-secondary);
   max-width: 100%;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
   box-sizing: border-box;
 }
 
@@ -849,66 +850,66 @@
 }
 
 /* Light Theme overrides for File Tree and Code Blocks */
-[data-theme="light"] .file-tree-box {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .file-tree-box {
   background: #f8fafc;
   border-color: #cbd5e1;
   color: #334155;
 }
 
-[data-theme="light"] .file-tree-box .folder {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .file-tree-box .folder {
   color: #0284c7;
   font-weight: 700;
 }
 
-[data-theme="light"] .file-tree-box .file {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .file-tree-box .file {
   color: #0f172a;
   font-weight: 600;
 }
 
-[data-theme="light"] .file-tree-box .comment {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .file-tree-box .comment {
   color: #64748b;
 }
 
-[data-theme="light"] .code-block-wrapper {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .code-block-wrapper {
   background: #f8fafc;
   border-color: #cbd5e1;
 }
 
-[data-theme="light"] .code-block-header {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .code-block-header {
   background: #f1f5f9;
   border-bottom-color: #cbd5e1;
 }
 
-[data-theme="light"] .code-block-lang {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .code-block-lang {
   color: #475569;
   font-weight: 600;
 }
 
-[data-theme="light"] .code-pre,
-[data-theme="light"] .code-pre code {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .code-pre,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .code-pre code {
   color: #0f172a;
 }
 
 /* Inline code tags in Light Mode (docs and FAQs) */
-[data-theme="light"] code:not(.code-pre code),
-[data-theme="light"] .faq-answer-text code,
-[data-theme="light"] .docs-content code,
-[data-theme="light"] .docs-section code,
-[data-theme="light"] .docs-callout code,
-[data-theme="light"] .storage-keys-table td code {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) code:not(.code-pre code),
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .faq-answer-text code,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-content code,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-section code,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-callout code,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .storage-keys-table td code {
   background: #f1f5f9 !important;
-  color: #0284c7 !important;
+  color: #075985 !important;
   border-color: #cbd5e1 !important;
   font-weight: 600;
 }
 
-[data-theme="light"] .btn-copy-code {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .btn-copy-code {
   color: #334155;
   border-color: #cbd5e1;
   background: #ffffff;
 }
 
-[data-theme="light"] .btn-copy-code:hover {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .btn-copy-code:hover {
   background: #e2e8f0;
   color: #0f172a;
   border-color: #94a3b8;
@@ -988,6 +989,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: 3rem;
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   box-shadow: var(--shadow-sm);
   margin-bottom: 2rem;
@@ -1152,7 +1154,6 @@
 
   .file-tree-box {
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     max-width: 100%;
     padding: 1rem;
     font-size: 0.8rem;
@@ -1162,11 +1163,14 @@
     justify-content: flex-start;
     flex-wrap: nowrap;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     padding-bottom: 0.6rem;
     margin-bottom: 1.5rem;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+  }
+
+  @supports (scrollbar-width: none) {
+    .faq-filter-pills {
+      scrollbar-width: none;
+    }
   }
 
   .faq-filter-pills::-webkit-scrollbar {
@@ -1231,7 +1235,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(19, 23, 34, 0.9);
+  background: var(--bg-surface);
   border: 1px solid var(--border-medium);
   color: var(--text-secondary);
   font-family: var(--font-code);
@@ -1245,14 +1249,14 @@
 }
 
 .docs-copy-btn:hover {
-  background: var(--accent-primary);
-  color: #fff;
+  background: var(--action-bg);
+  color: var(--action-text);
   border-color: var(--accent-primary);
   box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
 }
 
 .docs-copy-btn.copied {
-  background: #10b981 !important;
+  background: #047857 !important;
   color: #ffffff !important;
   border-color: #10b981 !important;
   box-shadow: 0 0 12px rgba(16, 185, 129, 0.5) !important;
@@ -1288,7 +1292,7 @@
   letter-spacing: 0.05em;
 }
 
-[data-theme="light"] .docs-spec-table th {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-spec-table th {
   background: #f1f5f9 !important;
   color: #0f172a !important;
   border-bottom: 2px solid #cbd5e1 !important;
@@ -1300,7 +1304,7 @@
   vertical-align: middle;
 }
 
-[data-theme="light"] .docs-spec-table td {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-spec-table td {
   color: #1e293b !important;
   border-bottom: 1px solid #e2e8f0 !important;
 }
@@ -1309,7 +1313,7 @@
   background: rgba(255, 255, 255, 0.02);
 }
 
-[data-theme="light"] .docs-spec-table tbody tr:nth-child(even) {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-spec-table tbody tr:nth-child(even) {
   background: rgba(0, 0, 0, 0.025);
 }
 
@@ -1317,7 +1321,7 @@
   background: rgba(59, 130, 246, 0.06);
 }
 
-[data-theme="light"] .docs-spec-table tbody tr:hover {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-spec-table tbody tr:hover {
   background: rgba(37, 99, 235, 0.05) !important;
 }
 
@@ -1329,31 +1333,31 @@
   font-size: 0.82rem;
 }
 
-[data-theme="light"] .docs-spec-table code {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-spec-table code {
   color: #0284c7 !important;
   background: #f1f5f9 !important;
   border: 1px solid #cbd5e1;
 }
 
 /* Light Theme Visibility Optimization for Documentation Sections */
-[data-theme="light"] .docs-section {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-section {
   color: #1e293b;
 }
 
-[data-theme="light"] .docs-section ul,
-[data-theme="light"] .docs-section ol,
-[data-theme="light"] .docs-section li {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-section ul,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-section ol,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-section li {
   color: #334155;
 }
 
-[data-theme="light"] .docs-callout {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-callout {
   color: #1e293b;
 }
 
-[data-theme="light"] .docs-callout ul,
-[data-theme="light"] .docs-callout ol,
-[data-theme="light"] .docs-callout li,
-[data-theme="light"] .docs-callout p {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-callout ul,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-callout ol,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-callout li,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-callout p {
   color: inherit;
 }
 
@@ -1388,13 +1392,6 @@ h3:hover .docs-heading-anchor {
   border-color: var(--border-medium);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
   transform: translateY(-2px);
-}
-
-.legal-section-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
 }
 
 .legal-header-icon {
@@ -1440,11 +1437,12 @@ h3:hover .docs-heading-anchor {
   background: rgba(15, 20, 32, 0.45);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
 }
 
-[data-theme="light"] .docs-sidebar {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-sidebar {
   background: rgba(255, 255, 255, 0.7);
   border-color: rgba(203, 213, 225, 0.8);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
@@ -1495,6 +1493,7 @@ h3:hover .docs-heading-anchor {
   padding: 2.5rem;
   margin-bottom: 2.5rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   transition: border-color 0.2s ease;
 }
@@ -1503,7 +1502,7 @@ h3:hover .docs-heading-anchor {
   border-color: var(--border-medium);
 }
 
-[data-theme="light"] .docs-section {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-section {
   background: #ffffff;
   border-color: #e2e8f0;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
@@ -1584,18 +1583,32 @@ body.docs-viewport-body {
   border-left: none;
   border-radius: 0;
   box-shadow: 2px 0 16px rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   flex-shrink: 0;
   z-index: 20;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.2) transparent;
 }
 
-[data-theme="light"] .docs-viewport-container .docs-sidebar {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-viewport-container .docs-sidebar {
   background: #ffffff;
   border-right-color: #e2e8f0; /* slate-200 */
   box-shadow: 2px 0 12px rgba(0, 0, 0, 0.03);
-  scrollbar-color: rgba(100, 116, 139, 0.2) transparent;
+}
+
+@supports (scrollbar-width: thin) {
+  .docs-viewport-container .docs-sidebar {
+    scrollbar-width: thin;
+  }
+}
+
+@supports (scrollbar-color: auto) {
+  .docs-viewport-container .docs-sidebar {
+    scrollbar-color: rgba(148, 163, 184, 0.2) transparent;
+  }
+
+  :is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-viewport-container .docs-sidebar {
+    scrollbar-color: rgba(100, 116, 139, 0.2) transparent;
+  }
 }
 
 /* Left Sidebar Custom Scrollbar */
@@ -1625,8 +1638,18 @@ body.docs-viewport-body {
   scroll-behavior: smooth;
   padding: 2.5rem 3.5rem 6rem;
   min-width: 0;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+
+@supports (scrollbar-width: thin) {
+  .docs-content-pane {
+    scrollbar-width: thin;
+  }
+}
+
+@supports (scrollbar-color: auto) {
+  .docs-content-pane {
+    scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+  }
 }
 
 /* Content Area Discreet Custom Scrollbar */
@@ -1682,7 +1705,7 @@ body.docs-viewport-body {
   margin-right: auto;
 }
 
-[data-theme="light"] .docs-hero-panel {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-hero-panel {
   border-bottom-color: #e2e8f0;
 }
 
@@ -1874,9 +1897,9 @@ body.docs-viewport-body {
 }
 
 .pagination-page-btn.active {
-  background: linear-gradient(135deg, var(--accent-primary, #3b82f6), #6366f1);
+  background: var(--action-bg);
   border-color: transparent;
-  color: #fff;
+  color: var(--action-text);
   font-weight: 700;
   box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
 }
@@ -1889,27 +1912,28 @@ body.docs-viewport-body {
   padding: 0 0.35rem;
   color: var(--text-muted);
   font-size: 0.85rem;
+  -webkit-user-select: none;
   user-select: none;
 }
 
 /* Light Theme Support */
-[data-theme="light"] .leaderboard-pagination-bar {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .leaderboard-pagination-bar {
   background: rgba(0, 0, 0, 0.02);
   border-top-color: var(--border-subtle);
 }
 
-[data-theme="light"] .page-size-select,
-[data-theme="light"] .pagination-btn,
-[data-theme="light"] .pagination-page-btn {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .page-size-select,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .pagination-btn,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .pagination-page-btn {
   background: #ffffff;
   border-color: var(--border-medium, #cbd5e1);
   color: var(--text-primary, #0f172a);
 }
 
-[data-theme="light"] .pagination-page-btn.active {
-  background: linear-gradient(135deg, var(--accent-primary, #3b82f6), #6366f1);
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .pagination-page-btn.active {
+  background: var(--action-bg);
   border-color: transparent;
-  color: #ffffff !important;
+  color: var(--action-text) !important;
   box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
 }
 
@@ -1940,6 +1964,7 @@ body.docs-viewport-body {
 
 .leaderboard-table th.sortable-th {
   cursor: pointer;
+  -webkit-user-select: none;
   user-select: none;
   transition: color 0.18s ease, background-color 0.18s ease;
   white-space: nowrap;
@@ -1998,17 +2023,17 @@ body.docs-viewport-body {
   color: var(--accent-cyan, #00f0ff);
 }
 
-[data-theme="light"] .leaderboard-table th.sortable-th:hover {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .leaderboard-table th.sortable-th:hover {
   color: #0f172a;
   background-color: rgba(14, 165, 233, 0.08);
 }
 
-[data-theme="light"] .leaderboard-table th.sortable-th.sort-active {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .leaderboard-table th.sortable-th.sort-active {
   color: #0284c7;
   background-color: rgba(14, 165, 233, 0.12);
 }
 
-[data-theme="light"] .leaderboard-table th.sortable-th.sort-active .sort-icon {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .leaderboard-table th.sortable-th.sort-active .sort-icon {
   color: #0284c7;
 }
 /* ========================================================
@@ -2147,13 +2172,13 @@ body.docs-viewport-body {
 }
 
 .sdk-btn-run {
-  background: #10b981;
+  background: #047857;
   color: #ffffff;
   box-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
 }
 
 .sdk-btn-run:hover {
-  background: #059669;
+  background: #065f46;
   box-shadow: 0 0 18px rgba(16, 185, 129, 0.5);
   transform: translateY(-1px);
 }
@@ -2184,6 +2209,7 @@ body.docs-viewport-body {
   line-height: 1.5;
   color: #4b5563;
   text-align: right;
+  -webkit-user-select: none;
   user-select: none;
   background: rgba(0, 0, 0, 0.25);
   border-right: 1px solid rgba(255, 255, 255, 0.05);
@@ -2293,10 +2319,10 @@ body.docs-viewport-body {
 }
 
 .sdk-hud-stat-item {
-  color: #f1f5f9;
+  color: var(--text-primary);
 }
 .sdk-hud-stat-item span {
-  color: var(--accent-primary, #3b82f6);
+  color: var(--text-primary);
   font-weight: 700;
 }
 
@@ -2411,7 +2437,7 @@ body.docs-viewport-body {
 }
 
 .sdk-log-time {
-  color: #4b5563;
+  color: #94a3b8;
   font-size: 0.7rem;
   flex-shrink: 0;
 }
@@ -2475,87 +2501,87 @@ body.docs-viewport-body {
 }
 
 /* Light Theme Styling */
-[data-theme="light"] .sdk-sandbox-wrapper {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-sandbox-wrapper {
   background: #ffffff;
   border-color: var(--border-medium, #cbd5e1);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
-[data-theme="light"] .sdk-sandbox-presets {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-sandbox-presets {
   background: #f1f5f9;
   border-bottom-color: var(--border-subtle, #e2e8f0);
 }
 
-[data-theme="light"] .sdk-preset-btn {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-preset-btn {
   background: #ffffff;
   border-color: var(--border-subtle, #e2e8f0);
   color: var(--text-secondary, #475569);
 }
 
-[data-theme="light"] .sdk-preset-btn:hover {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-preset-btn:hover {
   background: #f8fafc;
   color: var(--text-primary, #0f172a);
 }
 
-[data-theme="light"] .sdk-preset-btn.active {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-preset-btn.active {
   background: #eff6ff;
   border-color: var(--accent-primary, #3b82f6);
   color: #2563eb;
 }
 
-[data-theme="light"] .sdk-editor-pane {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-editor-pane {
   background: #f8fafc;
 }
 
-[data-theme="light"] .sdk-pane-header {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-pane-header {
   background: #f1f5f9;
   border-bottom-color: var(--border-subtle, #e2e8f0);
 }
 
-[data-theme="light"] .sdk-editor-body {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-editor-body {
   background: #ffffff;
 }
 
-[data-theme="light"] .sdk-code-input {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-code-input {
   color: #0f172a;
 }
 
-[data-theme="light"] .sdk-line-numbers {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-line-numbers {
   background: #f8fafc;
   color: #94a3b8;
   border-right-color: var(--border-subtle, #e2e8f0);
 }
 
-[data-theme="light"] .sdk-editor-footer {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-editor-footer {
   background: #f8fafc;
   border-top-color: var(--border-subtle, #e2e8f0);
 }
 
-[data-theme="light"] .sdk-chip-insert {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-chip-insert {
   background: #ffffff;
   border-color: var(--border-medium, #cbd5e1);
   color: var(--text-secondary, #475569);
 }
 
-[data-theme="light"] .sdk-preview-pane {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-preview-pane {
   background: #f8fafc;
 }
 
-[data-theme="light"] .sdk-canvas-wrapper {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-canvas-wrapper {
   background: #f1f5f9;
   border-bottom-color: var(--border-subtle, #e2e8f0);
 }
 
-[data-theme="light"] .sdk-preview-canvas {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-preview-canvas {
   background: #0f172a;
 }
 
-[data-theme="light"] .sdk-console-header {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-console-header {
   background: #f1f5f9;
   border-bottom-color: var(--border-subtle, #e2e8f0);
 }
 
-[data-theme="light"] .sdk-console-body {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .sdk-console-body {
   background: #0f172a;
 }
 
@@ -2753,6 +2779,7 @@ html.a11y-reduced-motion .stat-card {
   position: relative;
   height: 330px;
   overflow: hidden;
+  -webkit-user-select: none;
   user-select: none;
 }
 
@@ -2873,7 +2900,7 @@ html.a11y-reduced-motion .stat-card {
 }
 
 .preview-btn.primary.light {
-  background: #0284c7;
+  background: #0369a1;
   color: #ffffff;
   border: none;
   box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
@@ -2940,7 +2967,7 @@ html.a11y-reduced-motion .stat-card {
 }
 
 .preview-tag.light {
-  color: #0284c7;
+  color: #075985;
 }
 
 .preview-rating {
@@ -2953,7 +2980,7 @@ html.a11y-reduced-motion .stat-card {
 }
 
 .preview-rating.light {
-  color: #d97706;
+  color: #92400e;
 }
 
 .preview-metric-row {
@@ -3046,7 +3073,50 @@ html.a11y-reduced-motion .stat-card {
 }
 
 .contrast-hint strong {
-  color: #38bdf8;
+  color: var(--text-primary);
+}
+
+.docs-content-pane {
+  --docs-link-color: #93c5fd;
+  --sdk-ready-color: #6ee7b7;
+  --sdk-running-color: #93c5fd;
+  --sdk-error-color: #fda4af;
+}
+
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .docs-content-pane {
+  --docs-link-color: #0c4a6e;
+  --sdk-ready-color: #065f46;
+  --sdk-running-color: #1d4ed8;
+  --sdk-error-color: #991b1b;
+}
+
+.docs-paragraph a {
+  color: var(--docs-link-color);
+}
+
+.docs-content-pane :is(.docs-section-tag, .docs-section code:not(pre code), .sdk-sandbox-label) {
+  color: var(--docs-link-color);
+}
+
+.docs-build-warning {
+  color: var(--text-primary);
+}
+
+html[data-theme="gameboy-dmg"] .av-wallpaper-preview p {
+  color: #e2e8f0 !important;
+}
+
+.theme-dark-layer .preview-header :is(h4, p),
+.theme-dark-layer .preview-metric-row :is(span, code) {
+  color: #e2e8f0 !important;
+}
+
+.theme-light-layer .preview-metric-row :is(span, code) {
+  color: #334155 !important;
+}
+
+.theme-light-layer .preview-badge.wcag-aaa {
+  color: #166534;
 }
 
 .drag-hint {
@@ -3086,8 +3156,8 @@ html.a11y-reduced-motion .theme-light-layer {
 }
 
 button.authored-games-pill {
-  appearance: none;
   -webkit-appearance: none;
+  appearance: none;
 }
 
 .authored-games-pill:hover:not(.zero) {
@@ -3143,8 +3213,8 @@ button.authored-games-pill {
   position: fixed;
   inset: 0;
   background: rgba(10, 15, 30, 0.75);
-  backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   z-index: 10000;
   display: none;
   justify-content: flex-end;
@@ -3409,6 +3479,7 @@ body.author-drawer-open {
   line-height: 1.45;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -3519,75 +3590,75 @@ body.author-drawer-open {
 }
 
 /* Light Theme Styling */
-[data-theme="light"] .authored-games-pill {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .authored-games-pill {
   background: rgba(99, 102, 241, 0.08);
   color: #4f46e5;
   border-color: rgba(99, 102, 241, 0.25);
 }
 
-[data-theme="light"] .authored-games-pill:hover:not(.zero) {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .authored-games-pill:hover:not(.zero) {
   background: rgba(99, 102, 241, 0.15);
   border-color: #4f46e5;
   color: #3730a3;
   box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
 }
 
-[data-theme="light"] .authored-games-pill.zero {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .authored-games-pill.zero {
   background: rgba(0, 0, 0, 0.04);
   color: #64748b;
   border-color: rgba(0, 0, 0, 0.08);
 }
 
-[data-theme="light"] .author-drawer {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .author-drawer {
   background: #ffffff;
   border-color: #e2e8f0;
   box-shadow: -10px 0 35px rgba(0, 0, 0, 0.15);
 }
 
-[data-theme="light"] .author-drawer-header,
-[data-theme="light"] .author-drawer-footer {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .author-drawer-header,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .author-drawer-footer {
   background: #f8fafc;
   border-color: #e2e8f0;
 }
 
-[data-theme="light"] .author-drawer-title {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .author-drawer-title {
   color: #0f172a;
 }
 
-[data-theme="light"] .author-drawer-subtitle {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .author-drawer-subtitle {
   color: #4f46e5;
 }
 
-[data-theme="light"] .author-drawer-search-wrap {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .author-drawer-search-wrap {
   background: #f1f5f9;
   border-color: #e2e8f0;
 }
 
-[data-theme="light"] .author-drawer-search-input {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .author-drawer-search-input {
   background: #ffffff;
   border-color: #cbd5e1;
   color: #0f172a;
 }
 
-[data-theme="light"] .author-game-card {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .author-game-card {
   background: #ffffff;
   border-color: #e2e8f0;
 }
 
-[data-theme="light"] .author-game-card:hover {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .author-game-card:hover {
   background: #f8fafc;
   border-color: #818cf8;
 }
 
-[data-theme="light"] .author-game-title {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .author-game-title {
   color: #0f172a;
 }
 
-[data-theme="light"] .author-game-desc {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .author-game-desc {
   color: #475569;
 }
 
-[data-theme="light"] .author-game-actions {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .author-game-actions {
   border-color: #f1f5f9;
 }
 
@@ -3600,8 +3671,12 @@ body.author-drawer-open {
   border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
   background: rgba(255, 255, 255, 0.015);
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
+}
+
+@supports (scrollbar-width: thin) {
+  .leaderboard-tier-filters-wrap {
+    scrollbar-width: thin;
+  }
 }
 
 .leaderboard-tier-filters-wrap::-webkit-scrollbar {
@@ -3639,6 +3714,7 @@ body.author-drawer-open {
   border-radius: 9999px;
   cursor: pointer;
   white-space: nowrap;
+  -webkit-user-select: none;
   user-select: none;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -3665,16 +3741,16 @@ body.author-drawer-open {
 }
 
 .tier-pill-btn.active {
-  background: linear-gradient(135deg, var(--accent-primary, #3b82f6), #6366f1);
+  background: var(--action-bg);
   border-color: transparent;
-  color: #ffffff;
+  color: var(--action-text);
   font-weight: 700;
   box-shadow: 0 0 14px rgba(59, 130, 246, 0.4);
 }
 
 .tier-pill-btn.active .lucide,
 .tier-pill-btn.active svg {
-  stroke: #ffffff;
+  stroke: currentColor;
 }
 
 .tier-pill-count {
@@ -3687,47 +3763,47 @@ body.author-drawer-open {
   padding: 0.15rem 0.45rem;
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.12);
-  color: inherit;
+  color: var(--text-primary);
   min-width: 18px;
 }
 
 .tier-pill-btn.active .tier-pill-count {
-  background: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
+  background: var(--bg-surface);
+  color: var(--text-primary);
 }
 
 /* Light Theme Support */
-[data-theme="light"] .leaderboard-tier-filters-wrap {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .leaderboard-tier-filters-wrap {
   background: rgba(0, 0, 0, 0.02);
   border-bottom-color: var(--border-subtle, rgba(0, 0, 0, 0.08));
 }
 
-[data-theme="light"] .tier-pill-btn {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .tier-pill-btn {
   background: #ffffff;
   border-color: var(--border-medium, #cbd5e1);
   color: var(--text-secondary, #475569);
 }
 
-[data-theme="light"] .tier-pill-btn:hover {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .tier-pill-btn:hover {
   background: rgba(59, 130, 246, 0.08);
   border-color: var(--accent-primary, #3b82f6);
   color: var(--text-primary, #0f172a);
 }
 
-[data-theme="light"] .tier-pill-btn.active {
-  background: linear-gradient(135deg, var(--accent-primary, #3b82f6), #6366f1);
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .tier-pill-btn.active {
+  background: var(--action-bg);
   border-color: transparent;
-  color: #ffffff !important;
+  color: var(--action-text) !important;
   box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
 }
 
-[data-theme="light"] .tier-pill-count {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .tier-pill-count {
   background: rgba(0, 0, 0, 0.07);
 }
 
-[data-theme="light"] .tier-pill-btn.active .tier-pill-count {
-  background: rgba(255, 255, 255, 0.28);
-  color: #ffffff;
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .tier-pill-btn.active .tier-pill-count {
+  background: var(--bg-surface);
+  color: var(--text-primary);
 }
 
 /* Mobile Responsive Adjustments */
@@ -3742,59 +3818,13 @@ body.author-drawer-open {
   }
 }
 
-html.a11y-reduced-motion {
-  scroll-behavior: auto !important;
-}
-
-html.a11y-reduced-motion .docs-content-pane,
-html.a11y-reduced-motion .docs-sidebar,
-html.a11y-reduced-motion .faq-accordion-content,
-html.a11y-reduced-motion .leaderboard-table-container {
-  scroll-behavior: auto !important;
-}
-
-html.a11y-reduced-motion .faq-search-input,
-html.a11y-reduced-motion .faq-pill,
-html.a11y-reduced-motion .faq-pill:hover,
-html.a11y-reduced-motion .faq-accordion-item,
-html.a11y-reduced-motion .faq-accordion-item:hover,
-html.a11y-reduced-motion .faq-chevron,
-html.a11y-reduced-motion .faq-accordion-item.open .faq-chevron,
-html.a11y-reduced-motion .faq-accordion-content,
-html.a11y-reduced-motion .faq-accordion-inner,
-html.a11y-reduced-motion .podium-card,
-html.a11y-reduced-motion .podium-card:hover,
-html.a11y-reduced-motion .leaderboard-row,
-html.a11y-reduced-motion .leaderboard-row:hover,
-html.a11y-reduced-motion .docs-nav-link,
-html.a11y-reduced-motion .docs-nav-link:hover,
-html.a11y-reduced-motion .docs-heading-anchor,
-html.a11y-reduced-motion .docs-section-title:hover .docs-heading-anchor,
-html.a11y-reduced-motion .docs-feature-card,
-html.a11y-reduced-motion .docs-feature-card:hover,
-html.a11y-reduced-motion .docs-card-icon,
-html.a11y-reduced-motion .docs-card-icon:hover,
-html.a11y-reduced-motion .docs-sidebar-search input,
-html.a11y-reduced-motion .btn-copy-code,
-html.a11y-reduced-motion .btn-copy-code:hover,
-html.a11y-reduced-motion .pagination-btn,
-html.a11y-reduced-motion .pagination-btn:hover,
-html.a11y-reduced-motion .pagination-page-btn,
-html.a11y-reduced-motion .pagination-page-btn:hover,
-html.a11y-reduced-motion .page-size-select,
-html.a11y-reduced-motion .admin-spotlight-card,
-html.a11y-reduced-motion .stat-card {
-  transition: none !important;
-  transform: none !important;
-}
-
 /* ==========================================================================
    Hall of Fame Leaderboard - Multi-Column Sort Styling (#714)
    ========================================================================== */
 .leaderboard-table th[data-sort] {
   cursor: pointer;
-  user-select: none;
   -webkit-user-select: none;
+  user-select: none;
   transition: background-color 0.15s ease, color 0.15s ease;
   position: relative;
 }
@@ -3858,18 +3888,18 @@ html.a11y-reduced-motion .stat-card {
 }
 
 /* Light theme overrides */
-[data-theme="light"] .leaderboard-table th[data-sort]:hover {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .leaderboard-table th[data-sort]:hover {
   background: rgba(0, 0, 0, 0.04);
   color: #0f172a;
 }
 
-[data-theme="light"] .leaderboard-table th[data-sort][aria-sort="ascending"],
-[data-theme="light"] .leaderboard-table th[data-sort][aria-sort="descending"] {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .leaderboard-table th[data-sort][aria-sort="ascending"],
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .leaderboard-table th[data-sort][aria-sort="descending"] {
   color: #4f46e5;
 }
 
-[data-theme="light"] .leaderboard-table th[data-sort][aria-sort="ascending"] .sort-icon-wrap,
-[data-theme="light"] .leaderboard-table th[data-sort][aria-sort="descending"] .sort-icon-wrap {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .leaderboard-table th[data-sort][aria-sort="ascending"] .sort-icon-wrap,
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .leaderboard-table th[data-sort][aria-sort="descending"] .sort-icon-wrap {
   color: #4f46e5;
 }
 
@@ -3913,154 +3943,6 @@ html.a11y-reduced-motion .btn-export-markdown,
 html.a11y-reduced-motion .btn-export-markdown:hover {
   transition: none !important;
   transform: none !important;
-}
-
-/* ===================================================
-   CONTRIBUTOR HOVER CARD POPOVER (#716)
-   =================================================== */
-
-.contributor-hover-card {
-  position: absolute;
-  z-index: 10000;
-  width: 280px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 243, 255, 0.15);
-  padding: 1rem;
-  backdrop-filter: blur(16px);
-  animation: hoverCardFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: auto;
-}
-
-@keyframes hoverCardFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.hover-card-header {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.hover-card-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 2px solid var(--accent-primary);
-  object-fit: cover;
-  flex-shrink: 0;
-}
-
-.hover-card-meta {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.hover-card-name {
-  font-size: 0.95rem;
-  color: var(--text-primary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hover-card-handle {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.hover-card-tier-badge {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
-  margin-top: 0.25rem;
-  display: inline-block;
-  width: fit-content;
-}
-
-.hover-card-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 0.5rem;
-  border-radius: var(--radius-sm);
-  text-align: center;
-  margin-bottom: 0.75rem;
-}
-
-.hover-stat .stat-num {
-  display: block;
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--accent-primary);
-}
-
-.hover-stat .stat-lbl {
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.hover-card-games {
-  margin-bottom: 0.75rem;
-}
-
-.hover-games-title {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  margin-bottom: 0.35rem;
-}
-
-.hover-games-carousel {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-}
-
-.hover-game-chip {
-  font-size: 0.68rem;
-  padding: 0.2rem 0.5rem;
-  background: rgba(0, 243, 255, 0.08);
-  border: 1px solid rgba(0, 243, 255, 0.2);
-  border-radius: 9999px;
-  color: var(--text-secondary);
-}
-
-.hover-card-footer {
-  border-top: 1px solid var(--border-subtle);
-  padding-top: 0.6rem;
-  text-align: right;
-}
-
-.hover-github-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
-  color: var(--accent-primary);
-  text-decoration: none;
-  font-weight: 600;
-  transition: opacity 0.2s;
-}
-
-.hover-github-link:hover {
-  opacity: 0.85;
 }
 
 /* ===================================================
@@ -4126,9 +4008,9 @@ html.a11y-reduced-motion .btn-export-markdown:hover {
 }
 
 .sdk-sandbox-btn.primary {
-  background: var(--accent-primary);
-  color: #080d1c;
-  border-color: var(--accent-primary);
+  background: var(--action-bg);
+  color: var(--action-text);
+  border-color: var(--action-bg);
 }
 
 .sdk-sandbox-btn:hover {
@@ -4168,7 +4050,7 @@ html.a11y-reduced-motion .btn-export-markdown:hover {
 }
 
 .sandbox-log-info {
-  color: #64748b;
+  color: #94a3b8;
   font-style: italic;
 }
 
@@ -4188,7 +4070,7 @@ html.a11y-reduced-motion .btn-export-markdown:hover {
   box-sizing: border-box;
   max-width: 100%;
 }
-[data-theme="light"] .av-ui-4502-card {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .av-ui-4502-card {
   background-color: var(--av-ui-4502-surface-light);
   color: #0f172a;
   border-color: #cbd5e1;
@@ -4234,7 +4116,8 @@ html.a11y-reduced-motion .btn-export-markdown:hover {
   outline-offset: 2px;
 }
 
-[data-theme="light"] .podium-card {
+[data-theme="light"] .podium-card,
+:is([data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .podium-card {
   background: #ffffff;
   color: #0f172a;
   border-color: #cbd5e1;
@@ -4270,7 +4153,7 @@ html.a11y-reduced-motion .btn-export-markdown:hover {
   box-sizing: border-box;
   max-width: 100%;
 }
-[data-theme="light"] .av-ui-4506-card {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .av-ui-4506-card {
   background-color: var(--av-ui-4506-surface-light);
   color: #0f172a;
   border-color: #cbd5e1;
@@ -4298,7 +4181,7 @@ html.a11y-reduced-motion .btn-export-markdown:hover {
   box-sizing: border-box;
   max-width: 100%;
 }
-[data-theme="light"] .av-ui-4508-card {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .av-ui-4508-card {
   background-color: var(--av-ui-4508-surface-light);
   color: #0f172a;
   border-color: #cbd5e1;
@@ -4330,7 +4213,7 @@ html.a11y-reduced-motion .btn-export-markdown:hover {
   outline: 2px solid var(--av-ux-4509-accent);
   outline-offset: 2px;
 }
-[data-theme="light"] .av-ux-4509-panel {
+:is([data-theme="light"], [data-theme="solarized-light"], [data-theme="gameboy-dmg"]) .av-ux-4509-panel {
   background-color: var(--av-ux-4509-surface-light);
   color: #0f172a;
   border-color: #cbd5e1;
@@ -4340,4 +4223,12 @@ html.a11y-reduced-motion .btn-export-markdown:hover {
     animation: none;
     transition: none;
   }
+}
+
+/* =========================================================================
+ * Docs Content Pane Footer Framing
+ * ========================================================================= */
+.docs-content-pane .footer {
+  margin-top: 3rem;
+  border-radius: var(--radius-lg, 12px);
 }

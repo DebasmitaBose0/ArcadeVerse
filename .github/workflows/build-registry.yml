@@ -5,6 +5,7 @@ on:
     branches: [ main ]
     paths:
       - 'games/**'
+      - 'features/**'
       - 'scripts/**'
   pull_request:
     branches: [ main ]
@@ -46,6 +47,9 @@ jobs:
 
       - name: Validate Community Games Pre-Flight & Asset Integrity
         run: node scripts/validate-games.js --audit-hub --strict-assets
+
+      - name: Validate Feature Modules Schema & Isolation
+        run: node scripts/validate-features.js
 
       - name: Run Core Verification & Automated Test Suite
         run: npm test

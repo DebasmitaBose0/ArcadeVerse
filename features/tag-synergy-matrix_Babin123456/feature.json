@@ -1,0 +1,16 @@
+{
+  "id": "tag-synergy-matrix_Babin123456",
+  "name": "Tag Synergy Matrix",
+  "title": "Tag Synergy Matrix",
+  "category": "UX",
+  "description": "Multi-facet Boolean tag synergy matrix and deck builder",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true,
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}

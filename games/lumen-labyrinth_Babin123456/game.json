@@ -1,0 +1,22 @@
+{
+  "id": "lumen-labyrinth_Babin123456",
+  "title": "Lumen Labyrinth",
+  "description": "Procedural 10-floor raycast-shadow stealth dungeon with rotatable light mirrors, patrolling clockwork sentries, and keycards",
+  "category": "puzzle",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "puzzle",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

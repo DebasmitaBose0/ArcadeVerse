@@ -529,6 +529,7 @@ function buildRegistry() {
           continue;
         }
         const canonicalGh = resolveCanonicalUser(meta.github);
+        const autoload = meta.autoload === true;
         const featureObj = {
           id: folderName,
           title: meta.title.trim(),
@@ -540,6 +541,11 @@ function buildRegistry() {
           enabled: meta.enabled !== false,
           path: `features/${folderName}`
         };
+        if (autoload) {
+          featureObj.autoload = true;
+          featureObj.hasCss = fs.existsSync(path.join(FEATURES_DIR, folderName, 'feature.css'));
+          featureObj.hasJs = fs.existsSync(path.join(FEATURES_DIR, folderName, 'feature.js'));
+        }
         featuresRegistry.push(featureObj);
         if (canonicalGh && !canonicalGh.includes('bot')) {
           featuresByUser.set(canonicalGh, (featuresByUser.get(canonicalGh) || 0) + 1);

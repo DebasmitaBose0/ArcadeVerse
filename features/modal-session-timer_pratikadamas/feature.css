@@ -13,6 +13,7 @@
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.04em;
+  -webkit-user-select: none;
   user-select: none;
   transition: border-color 0.2s ease, opacity 0.2s ease;
 }

@@ -1,0 +1,22 @@
+{
+  "id": "magnet-chess_Babin123456",
+  "title": "Magnet Chess",
+  "description": "Turn-based 6x6 polarity tactics board where North and South pieces attract, repel, or knock rivals into edge pits",
+  "category": "strategy",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "strategy",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

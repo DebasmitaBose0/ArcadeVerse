@@ -42,3 +42,49 @@ canvas { width: 100%; height: auto; display: block; }
 .modal-header { display: flex; justify-content: space-between; align-items: center; }
 .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: var(--muted); }
 @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5719 (gearbox-shift)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-gearbox-shift-focus-color: #38bdf8;
+  --av-gearbox-shift-focus-offset: 2px;
+  --av-gearbox-shift-focus-width: 2px;
+  --av-gearbox-shift-min-target: 44px;
+}
+
+.av-gearbox-shift:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-gearbox-shift-focus-width) solid var(--av-gearbox-shift-focus-color);
+  outline-offset: var(--av-gearbox-shift-focus-offset);
+}
+
+.av-gearbox-shift button,
+.av-gearbox-shift [role="button"] {
+  min-width: var(--av-gearbox-shift-min-target);
+  min-height: var(--av-gearbox-shift-min-target);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

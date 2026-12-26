@@ -1,4 +1,5 @@
-.av-ticket-counter{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(680px,calc(100% - 24px));max-width:100%;max-height:calc(100dvh - 24px);padding:26px;border:2px dashed var(--border-medium,#475569);border-radius:12px;background:var(--bg-surface,#131722);color:var(--text-primary,#f8fafc);overflow:auto}
+.av-ticket-counter{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(680px,calc(100% - 24px));max-width:100%;max-height:calc(100vh - 24px);padding:26px;border:2px dashed var(--border-medium,#475569);border-radius:12px;background:var(--bg-surface,#131722);color:var(--text-primary,#f8fafc);overflow:auto}
+@supports (height: 100dvh){.av-ticket-counter{max-height:calc(100dvh - 24px)}}
 .av-ticket-counter::backdrop{background:#020617bd}
 .av-ticket-counter header{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .av-ticket-counter h2{margin:0;font-size:1.65rem}.av-ticket-counter h3{font-size:1.1rem;margin:26px 0 14px}

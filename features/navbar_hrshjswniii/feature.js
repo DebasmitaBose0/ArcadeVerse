@@ -362,6 +362,9 @@
         }
       };
 
+      let isUpMode = false;
+      let hasScrolledDown = false;
+
       const syncScrollArrowState = () => {
         const winY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
         const paneY = docsScrollContainer ? docsScrollContainer.scrollTop || 0 : 0;
@@ -370,13 +373,32 @@
           docsScrollContainer.scrollHeight - docsScrollContainer.clientHeight > 60 &&
           winY <= 120;
 
-        const scrolled = winY > 120 || paneY > 120;
-        if (!scrolled) {
+        const currentPos = usePane && docsScrollContainer ? paneY : winY;
+        const maxScroll =
+          usePane && docsScrollContainer
+            ? Math.max(0, docsScrollContainer.scrollHeight - docsScrollContainer.clientHeight)
+            : Math.max(
+                0,
+                Math.max(
+                  document.documentElement.scrollHeight || 0,
+                  document.body ? document.body.scrollHeight : 0
+                ) - window.innerHeight
+              );
+
+        if (maxScroll <= 80) {
+          isUpMode = false;
+          hasScrolledDown = false;
           backToTopBtn.classList.remove("visible", "is-scroll-down");
           backToTopBtn.style.display = "";
-          backToTopBtn.setAttribute("aria-label", "Scroll down");
-          backToTopBtn.setAttribute("title", "Scroll to footer");
+          backToTopBtn.setAttribute("aria-label", "Back to top");
+          backToTopBtn.setAttribute("title", "Back to top");
           return;
+        }
+
+        const topNavbarThreshold = 36;
+        const atNavbar = currentPos <= topNavbarThreshold;
+        if (currentPos > 80) {
+          hasScrolledDown = true;
         }
 
         let atFooter = false;
@@ -396,10 +418,24 @@
           atFooter = nearBottom || footerVisible;
         }
 
+        if (atFooter) {
+          isUpMode = true;
+        } else if (atNavbar) {
+          isUpMode = false;
+        }
+
+        if (!hasScrolledDown && !isUpMode) {
+          backToTopBtn.classList.remove("visible", "is-scroll-down");
+          backToTopBtn.style.display = "";
+          backToTopBtn.setAttribute("aria-label", "Scroll down");
+          backToTopBtn.setAttribute("title", "Scroll to footer");
+          return;
+        }
+
         backToTopBtn.classList.add("visible");
         if (docsContentEl) backToTopBtn.style.display = "flex";
 
-        if (atFooter) {
+        if (isUpMode) {
           backToTopBtn.classList.remove("is-scroll-down");
           backToTopBtn.setAttribute("aria-label", "Back to top");
           backToTopBtn.setAttribute("title", "Back to top");
@@ -613,28 +649,23 @@
     })();
 
     // Ensure active navbar pill matches the current active page
-    const currentPath = (window.location.pathname || "").toLowerCase();
-    const pageName = currentPath.split("/").pop() || "index.html";
+    const normalizePageToken = (p) => {
+      const cleaned = String(p || "").toLowerCase().split("#")[0].split("?")[0].replace(/^\.\//, "").replace(/^\/+/, "");
+      const seg = cleaned.split("/").pop() || "index.html";
+      return seg.includes(".") ? seg : seg + ".html";
+    };
+    const pageName = normalizePageToken(window.location.pathname || "index.html");
 
     document.querySelectorAll(".nav-item, .mobile-nav-item").forEach((link) => {
       const href = (link.getAttribute("href") || "").toLowerCase();
       if (!href || href.startsWith("http") || href.startsWith("#")) return;
-      const targetPage = href.split("#")[0].split("/").pop() || "index.html";
+      const targetPage = normalizePageToken(href);
 
-      let isActive = false;
-      if (pageName === "leaderboard.html" && targetPage === "leaderboard.html") {
-        isActive = true;
-      } else if (pageName === "docs.html" && targetPage === "docs.html") {
-        isActive = true;
-      } else if (pageName === "faqs.html" && targetPage === "faqs.html") {
-        isActive = true;
-      } else if (pageName === "terms.html" && targetPage === "terms.html") {
-        isActive = true;
-      } else if (pageName === "privacy.html" && targetPage === "privacy.html") {
-        isActive = true;
-      } else if ((pageName === "index.html" || pageName === "" || pageName === "/") && (targetPage === "index.html" || targetPage === "")) {
-        isActive = true;
-      }
+      const knownPages = new Set([
+        "index.html", "leaderboard.html", "docs.html", "faqs.html",
+        "contributing.html", "code-of-conduct.html", "terms.html", "privacy.html"
+      ]);
+      const isActive = knownPages.has(pageName) && pageName === targetPage;
 
       if (isActive) {
         link.classList.add("active");
@@ -644,6 +675,85 @@
         link.removeAttribute("aria-current");
       }
     });
+
+    const footerSynthBtn = document.getElementById("footer-synth-studio-btn");
+    if (footerSynthBtn) {
+      footerSynthBtn.addEventListener("click", (e) => {
+        if (window.ArcadeOtomataGridSynth && typeof window.ArcadeOtomataGridSynth.openModal === "function") {
+          e.preventDefault();
+          e.stopPropagation();
+          window.ArcadeOtomataGridSynth.openModal();
+          return;
+        }
+        const otmTrigger = document.getElementById("otm-trigger-btn");
+        if (otmTrigger) {
+          e.preventDefault();
+          e.stopPropagation();
+          otmTrigger.click();
+          return;
+        }
+        if (pageName !== "index.html") {
+          e.preventDefault();
+          window.location.assign("index.html?open=synth-studio");
+        }
+      });
+    }
+
+    const footerStorageBtn = document.getElementById("footer-storage-manager-btn");
+    if (footerStorageBtn) {
+      footerStorageBtn.addEventListener("click", () => {
+        setTimeout(() => {
+          const modal = document.getElementById("storage-manager-modal");
+          if (!modal && pageName !== "index.html") {
+            window.location.assign("index.html?open=storage-manager");
+          }
+        }, 40);
+      });
+    }
+
+    if (pageName === "index.html") {
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        const openParam = params.get("open");
+        const pollOpen = (fn, attempts = 12) => {
+          if (fn() || attempts <= 0) return;
+          setTimeout(() => pollOpen(fn, attempts - 1), 120);
+        };
+        if (openParam === "synth-studio") {
+          const tryOpenSynth = () => {
+            if (window.ArcadeOtomataGridSynth && typeof window.ArcadeOtomataGridSynth.openModal === "function") {
+              window.ArcadeOtomataGridSynth.openModal();
+              return true;
+            }
+            const t = document.getElementById("otm-trigger-btn");
+            if (t) { t.click(); return true; }
+            return false;
+          };
+          pollOpen(tryOpenSynth);
+          if (window.history && window.history.replaceState) {
+            params.delete("open");
+            const qs = params.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } else if (openParam === "storage-manager") {
+          const tryOpenStorage = () => {
+            const btn = document.getElementById("footer-storage-manager-btn");
+            const modal = document.getElementById("storage-manager-modal");
+            if (btn && modal) {
+              btn.click();
+              return !modal.classList.contains("hidden");
+            }
+            return false;
+          };
+          pollOpen(tryOpenStorage);
+          if (window.history && window.history.replaceState) {
+            params.delete("open");
+            const qs = params.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        }
+      } catch (_) {}
+    }
 
     // Smooth In-Page Anchor Scrolling with Fixed Navbar Offset (Redirect to Top of Section)
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -673,40 +783,48 @@
     const loader = document.getElementById('page-transition-loader');
     if (!loader) return;
 
-    // Smoothly hide on page load & back-forward navigation cache restore
+    // Smooth hide on page load & back-forward navigation cache restore
     const hideLoader = () => loader.classList.remove('active');
     hideLoader();
     window.addEventListener('pageshow', hideLoader);
+    window.addEventListener('pagehide', hideLoader);
 
     // Global helper to trigger page transition programmatically
     window.triggerPageTransition = function (url) {
       if (!url) return;
       loader.classList.add('active');
-      setTimeout(hideLoader, 2500);
+      setTimeout(hideLoader, 1500);
       setTimeout(() => {
-        window.location.href = url;
+        window.location.assign(url);
       }, 140);
+    };
+
+    const normalizeTarget = (raw) => {
+      const seg = String(raw || '').split('#')[0].split('?')[0].replace(/^\.\//, '').replace(/^\/+/, '').split('/').pop() || 'index.html';
+      return seg.includes('.') ? seg : seg + '.html';
     };
 
     // Intercept clicks on links specifically moving from ONE PAGE TO ANOTHER
     document.querySelectorAll('a[href]').forEach((link) => {
       const href = link.getAttribute('href');
       if (!href) return;
-      if (link.target === '_blank') return;
+      if (link.target === '_blank' || link.id === 'footer-synth-studio-btn') return;
 
       // Never show loader for in-page anchors / subsections
-      if (href.startsWith('#')) return;
+      if (href.startsWith('#') || /^(?:https?:|mailto:|tel:|javascript:)/i.test(href)) return;
 
-      const currentFile = window.location.pathname.split('/').pop() || 'index.html';
-      const targetBase = href.split('#')[0].replace(/^\.\//, '');
-      const targetFile = targetBase === '' ? 'index.html' : targetBase;
+      const currentFile = normalizeTarget(window.location.pathname || 'index.html');
+      const targetFile = normalizeTarget(href);
 
-      const platformPages = ['index.html', 'leaderboard.html', 'docs.html', 'faqs.html', 'terms.html', 'privacy.html'];
+      const platformPages = [
+        'index.html', 'leaderboard.html', 'docs.html', 'faqs.html',
+        'contributing.html', 'code-of-conduct.html', 'terms.html', 'privacy.html', '404.html'
+      ];
 
       // Only trigger loader when genuinely navigating to a DIFFERENT platform page
       if (platformPages.includes(targetFile) && targetFile !== currentFile) {
         link.addEventListener('click', (e) => {
-          if (e.metaKey || e.ctrlKey || e.button !== 0) return;
+          if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
           e.preventDefault();
           window.triggerPageTransition(href);
         });
@@ -731,7 +849,6 @@
 
     const CORE_DESKTOP_IDS = [
       'a11y-trigger-btn',
-      'theme-studio-trigger-btn',
       'backup-restore-trigger-btn',
       'shortcuts-trigger-btn',
       'hardware-bridge-trigger-btn'
@@ -896,7 +1013,7 @@
         }
 
         // 3. Measure real horizontal fit and move overflowing desktop utilities if navbar still exceeds container
-        const demoteOrder = ['hardware-bridge-trigger-btn', 'shortcuts-trigger-btn', 'backup-restore-trigger-btn', 'theme-studio-trigger-btn', 'a11y-trigger-btn', 'sound-toggle-btn'];
+        const demoteOrder = ['hardware-bridge-trigger-btn', 'shortcuts-trigger-btn', 'backup-restore-trigger-btn', 'a11y-trigger-btn', 'sound-toggle-btn'];
         const maxAllowedRight = Math.min(vw - 8, navContainer.getBoundingClientRect().right - 12);
         for (const id of demoteOrder) {
           const actionsChildren = Array.from(navActions.children);

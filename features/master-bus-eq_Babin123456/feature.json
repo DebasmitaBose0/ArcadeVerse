@@ -1,0 +1,16 @@
+{
+  "id": "master-bus-eq_Babin123456",
+  "name": "Master Bus Equalizer",
+  "title": "Master Bus Equalizer",
+  "category": "Audio",
+  "description": "5-band Web Audio master bus equalizer and preset console",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "all",
+  "enabled": true,
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}

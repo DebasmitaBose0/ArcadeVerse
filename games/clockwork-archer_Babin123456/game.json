@@ -1,0 +1,22 @@
+{
+  "id": "clockwork-archer_Babin123456",
+  "title": "Clockwork Archer",
+  "description": "Parabolic wind-compensated bow defender shooting brass arrows through flying clockwork wasps and shield balloons",
+  "category": "arcade",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "arcade",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

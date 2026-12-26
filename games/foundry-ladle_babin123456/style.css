@@ -15,3 +15,49 @@ button { display: inline-flex; align-items: center; gap: 6px; background: #2e1d1
 .modal-card { max-width: 460px; width: 100%; background: #241610; border: 1px solid #523526; border-radius: 12px; padding: 18px; }
 .modal-head { display: flex; justify-content: space-between; align-items: center; }
 .modal-head h2 { margin: 0; font-size: 1rem; color: #f0883e; }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5711 (foundry-ladle)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-foundry-ladle-focus-color: #38bdf8;
+  --av-foundry-ladle-focus-offset: 2px;
+  --av-foundry-ladle-focus-width: 2px;
+  --av-foundry-ladle-min-target: 44px;
+}
+
+.av-foundry-ladle:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-foundry-ladle-focus-width) solid var(--av-foundry-ladle-focus-color);
+  outline-offset: var(--av-foundry-ladle-focus-offset);
+}
+
+.av-foundry-ladle button,
+.av-foundry-ladle [role="button"] {
+  min-width: var(--av-foundry-ladle-min-target);
+  min-height: var(--av-foundry-ladle-min-target);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

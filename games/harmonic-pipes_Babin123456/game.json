@@ -1,0 +1,22 @@
+{
+  "id": "harmonic-pipes_Babin123456",
+  "title": "Harmonic Pipes",
+  "description": "Acoustic brass organ-pipe length and pressure divider puzzle matching target harmonic Web Audio chords",
+  "category": "puzzle",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "puzzle",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

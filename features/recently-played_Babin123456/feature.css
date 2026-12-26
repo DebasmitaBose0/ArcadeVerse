@@ -11,8 +11,8 @@
 
 .recently-played-container {
   background: var(--bg-card, rgba(15, 23, 42, 0.78));
-  backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   border: 1px solid var(--border-medium, rgba(255, 255, 255, 0.12));
   border-radius: var(--radius-lg, 14px);
   padding: 0.75rem 1.15rem;
@@ -123,7 +123,12 @@
   gap: 0.65rem;
   overflow-x: auto;
   padding-bottom: 2px;
-  scrollbar-width: thin;
+}
+
+@supports (scrollbar-width: thin) {
+  .recently-played-pills {
+    scrollbar-width: thin;
+  }
 }
 
 .recent-pill-btn {

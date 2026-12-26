@@ -1,0 +1,22 @@
+{
+  "id": "arcade-skee_Babin123456",
+  "title": "Arcade Skee",
+  "description": "Classic inertial ramp skee-ball alley with flick velocity physics, rebound bumpers, and 1000-pt bonus pockets",
+  "category": "sports",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "sports",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

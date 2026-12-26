@@ -1,0 +1,22 @@
+{
+  "id": "blade-disc_Babin123456",
+  "title": "Blade Disc",
+  "description": "Top-down cyber arena where one curved-throw energy disc ricochets off angled walls to shatter bot shields",
+  "category": "action",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "action",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

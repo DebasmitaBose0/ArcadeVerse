@@ -152,3 +152,167 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5302 (fluid-smoke-canvas)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-fluid-smoke-canvas-focus-color: #38bdf8;
+  --av-fluid-smoke-canvas-focus-offset: 2px;
+  --av-fluid-smoke-canvas-focus-width: 2px;
+  --av-fluid-smoke-canvas-min-target: 44px;
+  --av-fluid-smoke-canvas-high-contrast-border: 1px solid currentColor;
+  --av-fluid-smoke-canvas-surface-elevated: rgba(15, 23, 42, 0.92);
+  --av-fluid-smoke-canvas-text-primary: #f8fafc;
+  --av-fluid-smoke-canvas-text-muted: #cbd5e1;
+  --av-fluid-smoke-canvas-motion-duration: 150ms;
+  --av-fluid-smoke-canvas-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.av-fluid-smoke-canvas:focus-visible,
+.av-fluid-smoke-canvas button:focus-visible,
+.av-fluid-smoke-canvas a:focus-visible,
+.av-fluid-smoke-canvas input:focus-visible,
+.av-fluid-smoke-canvas select:focus-visible,
+.av-fluid-smoke-canvas textarea:focus-visible,
+.av-fluid-smoke-canvas [tabindex]:focus-visible,
+[data-feature="fluid-smoke-canvas"]:focus-visible,
+[data-feature="fluid-smoke-canvas"] button:focus-visible,
+[data-feature="fluid-smoke-canvas"] a:focus-visible,
+[data-feature="fluid-smoke-canvas"] [role="button"]:focus-visible {
+  outline: var(--av-fluid-smoke-canvas-focus-width) solid var(--av-fluid-smoke-canvas-focus-color);
+  outline-offset: var(--av-fluid-smoke-canvas-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-fluid-smoke-canvas:focus:not(:focus-visible),
+.av-fluid-smoke-canvas button:focus:not(:focus-visible),
+[data-feature="fluid-smoke-canvas"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.av-fluid-smoke-canvas button,
+.av-fluid-smoke-canvas [role="button"],
+.av-fluid-smoke-canvas [role="menuitem"],
+.av-fluid-smoke-canvas [role="tab"],
+[data-feature="fluid-smoke-canvas"] button,
+[data-feature="fluid-smoke-canvas"] [role="button"] {
+  min-width: var(--av-fluid-smoke-canvas-min-target);
+  min-height: var(--av-fluid-smoke-canvas-min-target);
+}
+
+.av-fluid-smoke-canvas-sr-only,
+[data-feature="fluid-smoke-canvas"] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.av-fluid-smoke-canvas-skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--av-fluid-smoke-canvas-surface-elevated);
+  color: var(--av-fluid-smoke-canvas-text-primary);
+  border: var(--av-fluid-smoke-canvas-high-contrast-border);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.av-fluid-smoke-canvas-skip-link:focus,
+.av-fluid-smoke-canvas-skip-link:focus-visible {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.av-fluid-smoke-canvas [aria-disabled="true"],
+.av-fluid-smoke-canvas button:disabled,
+[data-feature="fluid-smoke-canvas"] [aria-disabled="true"],
+[data-feature="fluid-smoke-canvas"] button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-fluid-smoke-canvas,
+  .av-fluid-smoke-canvas *,
+  .av-fluid-smoke-canvas *::before,
+  .av-fluid-smoke-canvas *::after,
+  [data-feature="fluid-smoke-canvas"],
+  [data-feature="fluid-smoke-canvas"] *,
+  [data-feature="fluid-smoke-canvas"] *::before,
+  [data-feature="fluid-smoke-canvas"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .av-fluid-smoke-canvas,
+  .av-fluid-smoke-canvas button,
+  .av-fluid-smoke-canvas [role="button"],
+  .av-fluid-smoke-canvas [role="dialog"],
+  .av-fluid-smoke-canvas [role="status"],
+  [data-feature="fluid-smoke-canvas"],
+  [data-feature="fluid-smoke-canvas"] button,
+  [data-feature="fluid-smoke-canvas"] [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .av-fluid-smoke-canvas:focus-visible,
+  .av-fluid-smoke-canvas button:focus-visible,
+  [data-feature="fluid-smoke-canvas"]:focus-visible,
+  [data-feature="fluid-smoke-canvas"] button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .av-fluid-smoke-canvas [aria-selected="true"],
+  .av-fluid-smoke-canvas [aria-pressed="true"],
+  [data-feature="fluid-smoke-canvas"] [aria-selected="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .av-fluid-smoke-canvas,
+  [data-feature="fluid-smoke-canvas"] {
+    --av-fluid-smoke-canvas-focus-width: 3px;
+    border-width: 2px;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-fluid-smoke-canvas-focus-color: #0369a1;
+    --av-fluid-smoke-canvas-surface-elevated: #f8fafc;
+    --av-fluid-smoke-canvas-text-primary: #0f172a;
+    --av-fluid-smoke-canvas-text-muted: #334155;
+  }
+}
+
+@media print {
+  .av-fluid-smoke-canvas button,
+  [data-feature="fluid-smoke-canvas"] button {
+    border: 1px solid #000000;
+    background: transparent;
+    color: #000000;
+  }
+}

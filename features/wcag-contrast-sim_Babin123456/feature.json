@@ -1,0 +1,16 @@
+{
+  "id": "wcag-contrast-sim_Babin123456",
+  "name": "WCAG Contrast Simulator",
+  "title": "WCAG Contrast Simulator",
+  "category": "A11y",
+  "description": "Live WCAG AAA contrast and color vision simulation overlay",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "all",
+  "enabled": true,
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}

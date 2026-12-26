@@ -137,3 +137,49 @@ button:hover {
   font-size: 1rem;
   color: #f0883e;
 }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5717 (gantry-crane)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-gantry-crane-focus-color: #38bdf8;
+  --av-gantry-crane-focus-offset: 2px;
+  --av-gantry-crane-focus-width: 2px;
+  --av-gantry-crane-min-target: 44px;
+}
+
+.av-gantry-crane:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-gantry-crane-focus-width) solid var(--av-gantry-crane-focus-color);
+  outline-offset: var(--av-gantry-crane-focus-offset);
+}
+
+.av-gantry-crane button,
+.av-gantry-crane [role="button"] {
+  min-width: var(--av-gantry-crane-min-target);
+  min-height: var(--av-gantry-crane-min-target);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

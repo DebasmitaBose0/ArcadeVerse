@@ -1,0 +1,22 @@
+{
+  "id": "orbital-salvage_Babin123456",
+  "title": "Orbital Salvage",
+  "description": "Newtonian thruster-vector rescue simulation towing station modules via spring-tether physics through asteroid belts",
+  "category": "simulation",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "simulation",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}
