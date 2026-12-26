@@ -16,6 +16,7 @@ features/<feature-slug>_<github-username>/
 ```
 
 - **Do NOT edit** `assets/js/games-registry.js`, `assets/js/leaderboard.js`, or root HTML files for standalone feature contributions.
+- **Keep everything inside `features/`:** Do NOT dump loose feature files into `assets/js/`, `assets/css/`, `scripts/`, `scripts/tests/test-issue-*.js`, or the repository root. Place optional unit tests directly inside your folder as `test.js`.
 - **Zero external dependencies:** Pure Vanilla HTML5 / CSS3 / JavaScript, SVG/Lucide icons only (zero Unicode emojis), zero external CDNs or Google Fonts.
 - **Accessibility:** Honor `prefers-reduced-motion: reduce` and expose a clean `stop()` / `destroy()` teardown API when using animations or listeners.
 
@@ -29,7 +30,8 @@ features/<feature-slug>_<github-username>/
   "author": "Your Name",
   "github": "your-github-username",
   "target": "hub",
-  "enabled": true
+  "enabled": true,
+  "autoload": true
 }
 ```
 
@@ -40,8 +42,9 @@ features/<feature-slug>_<github-username>/
 | `description` | Yes | Short summary of what the feature provides |
 | `author` | Yes | Contributor display name |
 | `github` | Yes | Canonical GitHub username (no `@` or full URL) |
-| `target` | Yes | Platform area (e.g., `hub`, `leaderboard`, `docs`, `modal`, `catalog`) |
+| `target` | Yes | Platform area (e.g., `hub`, `leaderboard`, `docs`, `modal`, `catalog`, `all`) |
 | `enabled` | No | Boolean flag (defaults to `true`) |
+| `autoload` | No | Set `true` if `assets/js/features-loader.js` should auto-inject `feature.css`/`feature.js` without editing root HTML files |
 
 ## Validation & Automatic Leaderboard Scoring
 
@@ -49,7 +52,8 @@ Run these checks locally before opening a Pull Request:
 
 ```bash
 node scripts/validate-features.js
-node --test scripts/test-features-registry.js
+node --test scripts/tests/test-features-registry.js
+node --test features/<feature-slug>_<github-username>/test.js
 node scripts/build-registry.js --check
 ```
 

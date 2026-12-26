@@ -7,7 +7,7 @@ label { display: block; margin: 12px 0; } textarea { display: block; width: 100%
 button { min-height: 46px; padding: 10px 18px; margin: 5px 5px 5px 0; border: 1px solid #aebaa9; border-radius: 6px; background: #223d44; color: #fff; font: inherit; cursor: pointer; }
 button:focus-visible, textarea:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid #ffd674; outline-offset: 3px; }
 input { min-height: 44px; width: min(100%, 360px); vertical-align: middle; } output { overflow-wrap: anywhere; }
-#key { width: 100%; min-height: 92px; border: 4px ridge #c3a15b; background: #413421; touch-action: none; user-select: none; }
+#key { width: 100%; min-height: 92px; border: 4px ridge #c3a15b; background: #413421; touch-action: none; -webkit-user-select: none; user-select: none; }
 #key[aria-pressed="true"] { background: #795816; border-style: inset; }
 canvas { width: 100%; height: 140px; background: #0b151d; border: 1px solid #627580; margin-top: 18px; }
 @media (max-width: 500px) { section { padding: 14px; } main { padding: 20px 12px; } button { width: 100%; } }

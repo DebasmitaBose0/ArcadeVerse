@@ -1,0 +1,22 @@
+{
+  "id": "meteor-catcher_Babin123456",
+  "title": "Meteor Catcher",
+  "description": "Orbital magnetic claw station swinging across a 180deg arc to snag falling ore meteors and deflect jagged debris",
+  "category": "arcade",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "arcade",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

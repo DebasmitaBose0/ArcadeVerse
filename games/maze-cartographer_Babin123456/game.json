@@ -1,0 +1,22 @@
+{
+  "id": "maze-cartographer_Babin123456",
+  "title": "Maze Cartographer",
+  "description": "Fog-of-war compass labyrinth where placing chalk breadcrumbs and mapping locked switches reveals the exit route",
+  "category": "puzzle",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "puzzle",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "drift-syndicate_Babin123456",
+  "title": "Drift Syndicate",
+  "description": "Multi-track top-down circuit racing championship against AI rivals with tire-wear pit lanes and slipstream drafting",
+  "category": "racing",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "racing",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

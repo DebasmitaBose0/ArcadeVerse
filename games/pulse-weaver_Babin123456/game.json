@@ -1,0 +1,22 @@
+{
+  "id": "pulse-weaver_Babin123456",
+  "title": "Pulse Weaver",
+  "description": "Dual-ring concentric synth beat-slicer where rotating gates align with polyrhythmic bass and treble pulses",
+  "category": "arcade",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "arcade",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

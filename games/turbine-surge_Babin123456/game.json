@@ -1,0 +1,22 @@
+{
+  "id": "turbine-surge_Babin123456",
+  "title": "Turbine Surge",
+  "description": "Hydroelectric dam sluice and turbine load balancer managing reservoir head pressure during monsoon flash floods",
+  "category": "simulation",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "simulation",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

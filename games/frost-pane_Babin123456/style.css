@@ -61,3 +61,49 @@ body {
   border: 1px solid rgba(56, 189, 248, 0.3);
 }
 .fp-modal-card h2 { margin-top: 0; }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5712 (frost-pane)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-frost-pane-focus-color: #38bdf8;
+  --av-frost-pane-focus-offset: 2px;
+  --av-frost-pane-focus-width: 2px;
+  --av-frost-pane-min-target: 44px;
+}
+
+.av-frost-pane:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-frost-pane-focus-width) solid var(--av-frost-pane-focus-color);
+  outline-offset: var(--av-frost-pane-focus-offset);
+}
+
+.av-frost-pane button,
+.av-frost-pane [role="button"] {
+  min-width: var(--av-frost-pane-min-target);
+  min-height: var(--av-frost-pane-min-target);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

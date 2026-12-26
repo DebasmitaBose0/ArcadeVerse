@@ -210,12 +210,17 @@
 .embed-page {
   margin: 0;
   height: 100vh;
-  height: 100dvh;
   display: flex;
   flex-direction: column;
   background: #0c0e14;
   color: #f8fafc;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@supports (height: 100dvh) {
+  .embed-page {
+    height: 100dvh;
+  }
 }
 
 .embed-stage { flex: 1; min-height: 0; display: flex; }

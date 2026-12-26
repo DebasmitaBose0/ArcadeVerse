@@ -11,6 +11,7 @@
 .role-pill-badge {
   cursor: pointer;
   position: relative;
+  -webkit-user-select: none;
   user-select: none;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
@@ -35,8 +36,8 @@
   max-width: 290px;
   width: max-content;
   background: rgba(13, 17, 28, 0.96);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid rgba(56, 189, 248, 0.4);
   border-radius: 8px;
   padding: 0.6rem 0.85rem;
@@ -169,8 +170,8 @@
   position: absolute;
   inset: 0;
   background: rgba(5, 7, 15, 0.85);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 .badge-legend-modal-window {

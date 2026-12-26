@@ -91,3 +91,49 @@ input[type="range"] { accent-color: var(--accent); cursor: pointer; }
 .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .modal-body { font-size: 0.9rem; line-height: 1.5; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
 .modal-body strong { color: var(--text); }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5713 (funicular-haul)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-funicular-haul-focus-color: #38bdf8;
+  --av-funicular-haul-focus-offset: 2px;
+  --av-funicular-haul-focus-width: 2px;
+  --av-funicular-haul-min-target: 44px;
+}
+
+.av-funicular-haul:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-funicular-haul-focus-width) solid var(--av-funicular-haul-focus-color);
+  outline-offset: var(--av-funicular-haul-focus-offset);
+}
+
+.av-funicular-haul button,
+.av-funicular-haul [role="button"] {
+  min-width: var(--av-funicular-haul-min-target);
+  min-height: var(--av-funicular-haul-min-target);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

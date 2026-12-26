@@ -84,3 +84,83 @@ body {
   border: 1px solid rgba(148, 163, 184, 0.3);
 }
 .ds-modal-card h2 { margin-top: 0; }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5686 (dry-stone)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-dry-stone-focus-color: #38bdf8;
+  --av-dry-stone-focus-offset: 2px;
+  --av-dry-stone-focus-width: 2px;
+  --av-dry-stone-min-target: 44px;
+  --av-dry-stone-surface: rgba(15, 23, 42, 0.92);
+  --av-dry-stone-text: #f8fafc;
+  --av-dry-stone-muted: #cbd5e1;
+}
+
+.av-dry-stone:focus-visible,
+.av-dry-stone button:focus-visible,
+.av-dry-stone a:focus-visible,
+.av-dry-stone [tabindex]:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-dry-stone-focus-width) solid var(--av-dry-stone-focus-color);
+  outline-offset: var(--av-dry-stone-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-dry-stone button,
+.av-dry-stone [role="button"],
+.av-dry-stone [role="tab"] {
+  min-width: var(--av-dry-stone-min-target);
+  min-height: var(--av-dry-stone-min-target);
+}
+
+.av-dry-stone-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"], [role="status"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root { --av-dry-stone-focus-width: 3px; }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-dry-stone-focus-color: #0369a1;
+    --av-dry-stone-surface: #f8fafc;
+    --av-dry-stone-text: #0f172a;
+    --av-dry-stone-muted: #334155;
+  }
+}

@@ -5,6 +5,7 @@
   font-family: system-ui, -apple-system, sans-serif;
   background: rgba(15, 23, 42, 0.85);
   color: #e2e8f0;
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid #334155;
   padding: 14px 18px;

@@ -1,0 +1,22 @@
+{
+  "id": "volt-breaker_Babin123456",
+  "title": "Volt Breaker",
+  "description": "8-stage magnetic paddle and turret brick-breaker featuring multi-ball portals, shield bosses, and magnet catch",
+  "category": "arcade",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "arcade",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

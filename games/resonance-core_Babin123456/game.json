@@ -1,0 +1,22 @@
+{
+  "id": "resonance-core_Babin123456",
+  "title": "Resonance Core",
+  "description": "Audio-synced multi-phase boss battle where players parry, dash, and trigger counter-chords to procedural Web Audio BPM patterns",
+  "category": "action",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "action",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

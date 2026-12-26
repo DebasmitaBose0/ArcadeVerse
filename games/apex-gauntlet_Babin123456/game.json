@@ -1,0 +1,22 @@
+{
+  "id": "apex-gauntlet_Babin123456",
+  "title": "Apex Gauntlet",
+  "description": "Precision momentum platformer across 6 themed sectors with coyote time, wall slides, and speedrun split timer",
+  "category": "action",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "action",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

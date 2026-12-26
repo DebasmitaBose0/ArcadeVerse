@@ -1,0 +1,22 @@
+{
+  "id": "signal-jammer_Babin123456",
+  "title": "Signal Jammer",
+  "description": "Tactical frequency-hopping stealth grid where directional jammer cones blind patrolling cyber drones",
+  "category": "strategy",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "strategy",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

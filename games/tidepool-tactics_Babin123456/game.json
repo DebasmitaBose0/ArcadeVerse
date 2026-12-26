@@ -1,0 +1,22 @@
+{
+  "id": "tidepool-tactics_Babin123456",
+  "title": "Tidepool Tactics",
+  "description": "Turn-based coastal tidepool puzzle where raising or lowering water depth frees trapped hermit crabs toward ocean channels",
+  "category": "puzzle",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "puzzle",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

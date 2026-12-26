@@ -636,7 +636,7 @@ jobs:
               <div class="docs-callout note" style="margin-top: 24px;">
                 <div class="docs-callout-icon"><i data-lucide="archive"></i></div>
                 <div>
-                  <h4 style="color: var(--accent-primary); margin-bottom: 8px; font-size: 1rem; font-weight: 700;">Atomic Save Backup Recovery & Corrupted JSON Protection (#495)</h4>
+                  <h4 style="color: var(--docs-link-color); margin-bottom: 8px; font-size: 1rem; font-weight: 700;">Atomic Save Backup Recovery & Corrupted JSON Protection (#495)</h4>
                   <p style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 12px;">
                     Users can export and restore their high scores, completed quest streaks, favorites, and settings via JSON backup archives in the Storage Manager. To protect against partial writes, network aborts, or corrupted JSON syntax:
                   </p>
@@ -1014,7 +1014,7 @@ arcadeverse.requestPause();
                       <div class="sdk-hud-stat-item">SCORE: <span id="sdk-hud-score">000000</span></div>
                       <div class="sdk-hud-stat-item">HIGH: <span id="sdk-hud-high">005000</span></div>
                     </div>
-                    <div id="sdk-hud-status" style="color:#10b981; font-weight:700;">LIVE PREVIEW</div>
+                    <div id="sdk-hud-status" style="color:var(--sdk-ready-color); font-weight:700;">LIVE PREVIEW</div>
                   </div>
                   <canvas id="sdk-preview-canvas" class="sdk-preview-canvas" width="480" height="180" role="img" aria-label="Interactive Game Preview Canvas"></canvas>
                   <div class="sdk-canvas-hint">
@@ -1553,12 +1553,12 @@ if (ArcadeVerse.a11y.isAudioBeaconEnabled()) {
                 <tr>
                   <td><code>Sprites &amp; Textures</code></td>
                   <td><code>&lt;img src&gt;</code> &amp; <code>new Image().src</code> parsing</td>
-                  <td><span style="color: #f59e0b; font-weight: 600;">Warning / Failure</span></td>
+                  <td><strong class="docs-build-warning">Warning / Failure</strong></td>
                 </tr>
                 <tr>
                   <td><code>Audio Effects (SFX)</code></td>
                   <td><code>new Audio("...")</code> &amp; <code>&lt;source src&gt;</code> audit</td>
-                  <td><span style="color: #3b82f6; font-weight: 600;">Soft Warning</span></td>
+                  <td><strong class="docs-build-warning">Soft Warning</strong></td>
                 </tr>
                 <tr>
                   <td><code>CSS Background Media</code></td>
@@ -1703,6 +1703,88 @@ const joints = chain.getPoints(); // independent snapshot for your renderer</cod
         </section>
 
       </article>
+
+      <footer class="footer">
+        <div class="footer-inner-wrap" style="max-width: 1280px; margin: 0 auto;">
+          <div class="footer-admin-strip">
+            <div class="footer-admin-left">
+              <span class="footer-admin-badge"><i data-lucide="shield-check" style="width: 13px; height: 13px;"></i> Project Administration</span>
+              <div class="footer-admin-details">
+                <strong class="footer-admin-name">Debasmita Bose</strong>
+                <span class="footer-admin-event">• NSOC Winter Edition 2026</span>
+              </div>
+            </div>
+            <div class="footer-admin-right">
+              <span class="footer-admin-status"><span class="status-dot"></span> Accepting Manual PRs</span>
+              <a href="contributing.html" class="btn btn-github-highlight btn-sm" style="padding: 0.35rem 0.85rem; font-size: 0.8rem;">
+                <i data-lucide="git-pull-request" style="width: 13px; height: 13px;"></i> Contribute
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-container">
+          <div class="footer-col">
+            <div class="logo">
+              <img src="assets/public/brand-logo.webp" alt="ArcadeVerse Logo" class="brand-logo-img" width="34" height="34">
+              <span class="logo-text">Arcade<span class="gradient-accent">Verse</span></span>
+            </div>
+            <p class="footer-desc">An open-source flagship gaming initiative for NSOC Winter Edition 2026. Designed for seamless, conflict-free manual open source contributions.</p>
+            <div class="footer-cta-wrapper" style="margin-top: 1.4rem;">
+              <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer" class="btn btn-github-highlight" title="Star and view ArcadeVerse on GitHub">
+                <span class="github-star-icon"><i data-lucide="star"></i></span>
+                <span class="github-btn-text">GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Explore Platform</h4>
+            <ul class="footer-list">
+              <li><a href="index.html"><i data-lucide="gamepad-2"></i> Explore All Games</a></li>
+              <li><a href="leaderboard.html"><i data-lucide="trophy"></i> Hall of Fame</a></li>
+              <li><a href="docs.html"><i data-lucide="file-code-2"></i> Documentation</a></li>
+              <li><a href="faqs.html"><i data-lucide="help-circle"></i> FAQs</a></li>
+              <li><a href="contributing.html"><i data-lucide="book-open"></i> Contributor Guidelines</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Legal &amp; Policies</h4>
+            <ul class="footer-list">
+              <li><a href="terms.html"><i data-lucide="file-text"></i> Terms of Service</a></li>
+              <li><a href="privacy.html"><i data-lucide="shield"></i> Privacy Policy</a></li>
+              <li><a href="code-of-conduct.html"><i data-lucide="heart-handshake"></i> Code of Conduct</a></li>
+              <li><a href="https://github.com/DebasmitaBose0/ArcadeVerse/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer"><i data-lucide="lock"></i> Security Policy</a></li>
+              <li><a href="https://github.com/DebasmitaBose0/ArcadeVerse/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><i data-lucide="file-check"></i> MIT License</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-bottom-content">
+            <p>© 2026 ArcadeVerse • Open Source under MIT License • NSOC Winter Edition 2026</p>
+            <div class="footer-bottom-links">
+              <a href="terms.html">Terms</a>
+              <span>•</span>
+              <a href="privacy.html">Privacy</a>
+              <span>•</span>
+              <a href="docs.html">Docs</a>
+              <span>•</span>
+              <a href="faqs.html">FAQs</a>
+              <span>•</span>
+              <a href="contributing.html">Contributing</a>
+              <span>•</span>
+              <a href="code-of-conduct.html">Code of Conduct</a>
+              <span>•</span>
+              <a href="index.html?open=synth-studio" id="footer-synth-studio-btn">Synth Studio</a>
+              <span>•</span>
+              <button type="button" class="footer-link-btn" id="footer-storage-manager-btn">Storage</button>
+              <span>•</span>
+              <a href="https://github.com/DebasmitaBose0/ArcadeVerse" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+            </div>
+          </div>
+        </div>
+      </footer>
       </div> <!-- End .docs-content-pane -->
     </div> <!-- End .docs-viewport-container -->
 
@@ -2182,7 +2264,7 @@ arcadeverse.audio("jump");`
         const code = codeInput.value;
         if (hudStatus) {
           hudStatus.textContent = "EXECUTING...";
-          hudStatus.style.color = "#3b82f6";
+          hudStatus.style.color = "var(--sdk-running-color)";
         }
 
         try {
@@ -2214,13 +2296,13 @@ arcadeverse.audio("jump");`
 
           if (hudStatus) {
             hudStatus.textContent = "LIVE PREVIEW";
-            hudStatus.style.color = "#10b981";
+            hudStatus.style.color = "var(--sdk-ready-color)";
           }
         } catch (err) {
           logEvent("ERROR", err.toString());
           if (hudStatus) {
             hudStatus.textContent = "RUNTIME ERROR";
-            hudStatus.style.color = "#f43f5e";
+            hudStatus.style.color = "var(--sdk-error-color)";
           }
         }
       }

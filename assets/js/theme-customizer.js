@@ -32,6 +32,13 @@
   const STORAGE_KEY_ACTIVE_THEME = 'arcadeverse_active_custom_theme';
   const STORAGE_KEY_DMG_GHOSTING = 'arcadeverse_dmg_ghosting_active';
 
+  function clearInlinePalette(rootEl) {
+    [
+      '--bg-main', '--bg-card', '--accent-primary', '--accent-secondary',
+      '--text-primary', '--text-secondary', '--border-focus'
+    ].forEach(prop => rootEl.style.removeProperty(prop));
+  }
+
   // Authentic 1982 Vector Green Palette (#1362)
   const VECTOR_GREEN_PALETTE = {
     id: 'vector_green',
@@ -379,6 +386,7 @@
 
     if (rootEl) {
       toggleHorizonGrid(false);
+      clearInlinePalette(rootEl);
       rootEl.setAttribute('data-theme', 'amber-terminal');
     }
 
@@ -409,6 +417,7 @@
 
     if (rootEl) {
       toggleHorizonGrid(false);
+      rootEl.style.removeProperty('--text-secondary');
       rootEl.setAttribute('data-theme', 'gameboy-dmg');
       rootEl.style.setProperty('--bg-main', palette.bgMain);
       rootEl.style.setProperty('--bg-card', palette.bgCard);
@@ -499,9 +508,7 @@
       rootEl.setAttribute('data-theme', baseMode);
       rootEl.removeAttribute('data-dmg-ghosting');
       rootEl.classList.remove('dmg-ghosting-active');
-      ['--bg-main', '--bg-card', '--accent-primary', '--accent-secondary', '--text-primary', '--border-focus'].forEach((prop) => {
-        rootEl.style.removeProperty(prop);
-      });
+      clearInlinePalette(rootEl);
     }
     if (persist && typeof localStorage !== 'undefined') {
       try {

@@ -26,8 +26,8 @@
   width: 100%;
   height: 100%;
   background: rgba(6, 10, 18, 0.88);
-  backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 
 /* Modal Container Window */

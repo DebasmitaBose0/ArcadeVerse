@@ -48,3 +48,49 @@ input[type="range"] { width: 100%; accent-color: var(--primary); }
 .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .modal-header h2 { margin: 0; font-size: 1.05rem; }
 @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5718 (gantry-trimmer)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-gantry-trimmer-focus-color: #38bdf8;
+  --av-gantry-trimmer-focus-offset: 2px;
+  --av-gantry-trimmer-focus-width: 2px;
+  --av-gantry-trimmer-min-target: 44px;
+}
+
+.av-gantry-trimmer:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-gantry-trimmer-focus-width) solid var(--av-gantry-trimmer-focus-color);
+  outline-offset: var(--av-gantry-trimmer-focus-offset);
+}
+
+.av-gantry-trimmer button,
+.av-gantry-trimmer [role="button"] {
+  min-width: var(--av-gantry-trimmer-min-target);
+  min-height: var(--av-gantry-trimmer-min-target);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

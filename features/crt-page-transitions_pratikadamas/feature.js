@@ -23,17 +23,30 @@
 
   var SESSION_FLAG = 'arcadeverse_crt_poweron';
   var TRANSITION_DURATION_MS = 250; // Strict <= 300ms cap
-  var HUB_PAGES = [
+  const HUB_PAGES = [
     'index.html',
     'leaderboard.html',
     'docs.html',
     'faqs.html',
     'contributing.html',
+    'code-of-conduct.html',
     'terms.html',
-    'privacy.html'
+    'privacy.html',
+    '404.html'
   ];
 
-  var isNavigating = false;
+  let isNavigating = false;
+  let fallbackTimer = null;
+
+  function normalizeHubPage(rawPath) {
+    if (!rawPath || typeof rawPath !== 'string') return '';
+    const cleaned = rawPath.split('#')[0].split('?')[0].trim().replace(/^\.\//, '').replace(/^\/+/, '');
+    if (cleaned === '') return 'index.html';
+    const seg = cleaned.split('/').pop() || 'index.html';
+    if (HUB_PAGES.indexOf(seg) !== -1) return seg;
+    if (!seg.includes('.') && HUB_PAGES.indexOf(seg + '.html') !== -1) return seg + '.html';
+    return seg;
+  }
 
   /**
    * Checks whether the user prefers reduced motion via media query or a11y engine class.
@@ -64,19 +77,35 @@
     if (!href || typeof href !== 'string') return false;
     var trimmed = href.trim();
     if (!trimmed || trimmed.charAt(0) === '#') return false;
-    if (/^(https?:|mailto:|tel:|javascript:)/i.test(trimmed)) return false;
+    if (/^(mailto:|tel:|javascript:)/i.test(trimmed)) return false;
 
-    var base = trimmed.split('#')[0].split('?')[0].replace(/^\.\//, '');
-    var targetFile = base === '' ? 'index.html' : base;
+    if (/^https?:/i.test(trimmed)) {
+      try {
+        if (typeof window === 'undefined' || !window.location) return false;
+        var parsed = new URL(trimmed, window.location.href);
+        if (parsed.origin !== window.location.origin) return false;
+        trimmed = parsed.pathname + parsed.search + parsed.hash;
+      } catch (_) {
+        return false;
+      }
+    }
 
+    var targetFile = normalizeHubPage(trimmed);
     if (HUB_PAGES.indexOf(targetFile) === -1) return false;
 
     var path = currentPathname !== undefined
       ? currentPathname
       : (typeof window !== 'undefined' && window.location ? window.location.pathname : '');
-    var currentFile = (path.split('/').pop() || 'index.html');
+    var currentFile = normalizeHubPage(path);
 
-    return targetFile !== currentFile;
+    if (targetFile === currentFile) {
+      // Allow query-string actions (e.g. index.html?open=synth-studio) if not handled elsewhere
+      var targetQuery = trimmed.split('#')[0].split('?')[1] || '';
+      var currQuery = (typeof window !== 'undefined' && window.location) ? (window.location.search || '').replace(/^\?/, '') : '';
+      return Boolean(targetQuery && targetQuery !== currQuery);
+    }
+
+    return true;
   }
 
   /**
@@ -99,6 +128,14 @@
     if (typeof link.hasAttribute === 'function' && link.hasAttribute('download')) return true;
 
     var href = typeof link.getAttribute === 'function' ? link.getAttribute('href') : link.href;
+    if (
+      link.id === 'footer-synth-studio-btn' &&
+      typeof window !== 'undefined' &&
+      window.location &&
+      normalizeHubPage(window.location.pathname) === 'index.html'
+    ) {
+      return true;
+    }
     return !isInternalHubLink(href);
   }
 
@@ -121,6 +158,10 @@
 
   function clearOverlay() {
     isNavigating = false;
+    if (fallbackTimer) {
+      clearTimeout(fallbackTimer);
+      fallbackTimer = null;
+    }
     if (typeof document === 'undefined') return;
     var overlay = document.getElementById('crt-transition-overlay');
     if (overlay) {
@@ -158,11 +199,12 @@
     overlay.classList.add('is-active', 'is-power-off');
 
     setTimeout(function () {
-      window.location.href = targetUrl;
+      window.location.assign(targetUrl);
     }, TRANSITION_DURATION_MS);
 
     // Safety fallback if navigation is aborted
-    setTimeout(clearOverlay, 2500);
+    if (fallbackTimer) clearTimeout(fallbackTimer);
+    fallbackTimer = setTimeout(clearOverlay, 1200);
   }
 
   /**
@@ -197,13 +239,14 @@
 
     // Ensure clean overlay state on browser back/forward bfcache restoration
     window.addEventListener('pageshow', clearOverlay);
+    window.addEventListener('pagehide', clearOverlay);
 
     // Override global transition helper used by navbar.js & keyboard-shortcuts.js
     window.triggerPageTransition = function (url) {
       triggerShutdownNavigation(url);
     };
 
-    // Capture-phase delegation for all hub navigation links
+    // Bubble-phase delegation so inline modal/button triggers (e.g. #footer-synth-studio-btn) run first
     document.addEventListener('click', function (e) {
       var link = e.target && typeof e.target.closest === 'function' ? e.target.closest('a[href]') : null;
       if (!link) return;
@@ -212,7 +255,7 @@
       e.preventDefault();
       e.stopImmediatePropagation();
       triggerShutdownNavigation(link.getAttribute('href'));
-    }, true);
+    }, false);
   }
 
   if (typeof window !== 'undefined' && typeof document !== 'undefined') {
