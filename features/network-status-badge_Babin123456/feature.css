@@ -45,3 +45,167 @@
   color: #8b949e;
   font-size: 0.72rem;
 }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5308 (network-status-badge)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-network-status-badge-focus-color: #38bdf8;
+  --av-network-status-badge-focus-offset: 2px;
+  --av-network-status-badge-focus-width: 2px;
+  --av-network-status-badge-min-target: 44px;
+  --av-network-status-badge-high-contrast-border: 1px solid currentColor;
+  --av-network-status-badge-surface-elevated: rgba(15, 23, 42, 0.92);
+  --av-network-status-badge-text-primary: #f8fafc;
+  --av-network-status-badge-text-muted: #cbd5e1;
+  --av-network-status-badge-motion-duration: 150ms;
+  --av-network-status-badge-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.av-network-status-badge:focus-visible,
+.av-network-status-badge button:focus-visible,
+.av-network-status-badge a:focus-visible,
+.av-network-status-badge input:focus-visible,
+.av-network-status-badge select:focus-visible,
+.av-network-status-badge textarea:focus-visible,
+.av-network-status-badge [tabindex]:focus-visible,
+[data-feature="network-status-badge"]:focus-visible,
+[data-feature="network-status-badge"] button:focus-visible,
+[data-feature="network-status-badge"] a:focus-visible,
+[data-feature="network-status-badge"] [role="button"]:focus-visible {
+  outline: var(--av-network-status-badge-focus-width) solid var(--av-network-status-badge-focus-color);
+  outline-offset: var(--av-network-status-badge-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-network-status-badge:focus:not(:focus-visible),
+.av-network-status-badge button:focus:not(:focus-visible),
+[data-feature="network-status-badge"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.av-network-status-badge button,
+.av-network-status-badge [role="button"],
+.av-network-status-badge [role="menuitem"],
+.av-network-status-badge [role="tab"],
+[data-feature="network-status-badge"] button,
+[data-feature="network-status-badge"] [role="button"] {
+  min-width: var(--av-network-status-badge-min-target);
+  min-height: var(--av-network-status-badge-min-target);
+}
+
+.av-network-status-badge-sr-only,
+[data-feature="network-status-badge"] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.av-network-status-badge-skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--av-network-status-badge-surface-elevated);
+  color: var(--av-network-status-badge-text-primary);
+  border: var(--av-network-status-badge-high-contrast-border);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.av-network-status-badge-skip-link:focus,
+.av-network-status-badge-skip-link:focus-visible {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.av-network-status-badge [aria-disabled="true"],
+.av-network-status-badge button:disabled,
+[data-feature="network-status-badge"] [aria-disabled="true"],
+[data-feature="network-status-badge"] button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-network-status-badge,
+  .av-network-status-badge *,
+  .av-network-status-badge *::before,
+  .av-network-status-badge *::after,
+  [data-feature="network-status-badge"],
+  [data-feature="network-status-badge"] *,
+  [data-feature="network-status-badge"] *::before,
+  [data-feature="network-status-badge"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .av-network-status-badge,
+  .av-network-status-badge button,
+  .av-network-status-badge [role="button"],
+  .av-network-status-badge [role="dialog"],
+  .av-network-status-badge [role="status"],
+  [data-feature="network-status-badge"],
+  [data-feature="network-status-badge"] button,
+  [data-feature="network-status-badge"] [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .av-network-status-badge:focus-visible,
+  .av-network-status-badge button:focus-visible,
+  [data-feature="network-status-badge"]:focus-visible,
+  [data-feature="network-status-badge"] button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .av-network-status-badge [aria-selected="true"],
+  .av-network-status-badge [aria-pressed="true"],
+  [data-feature="network-status-badge"] [aria-selected="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .av-network-status-badge,
+  [data-feature="network-status-badge"] {
+    --av-network-status-badge-focus-width: 3px;
+    border-width: 2px;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-network-status-badge-focus-color: #0369a1;
+    --av-network-status-badge-surface-elevated: #f8fafc;
+    --av-network-status-badge-text-primary: #0f172a;
+    --av-network-status-badge-text-muted: #334155;
+  }
+}
+
+@media print {
+  .av-network-status-badge button,
+  [data-feature="network-status-badge"] button {
+    border: 1px solid #000000;
+    background: transparent;
+    color: #000000;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "tunnel-driller_Babin123456",
+  "title": "Tunnel Driller",
+  "description": "Real-time subterranean laser-drill digger managing drill bit cooling, oxygen canisters, and collapsing boulder ceilings",
+  "category": "arcade",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "arcade",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

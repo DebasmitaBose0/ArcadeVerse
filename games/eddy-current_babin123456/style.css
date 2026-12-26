@@ -15,3 +15,83 @@ button { display: inline-flex; align-items: center; gap: 6px; background: #1a2c4
 .modal-card { max-width: 460px; width: 100%; background: #122233; border: 1px solid #2e4866; border-radius: 12px; padding: 18px; }
 .modal-head { display: flex; justify-content: space-between; align-items: center; }
 .modal-head h2 { margin: 0; font-size: 1rem; color: #58a6ff; }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5692 (eddy-current)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-eddy-current-focus-color: #38bdf8;
+  --av-eddy-current-focus-offset: 2px;
+  --av-eddy-current-focus-width: 2px;
+  --av-eddy-current-min-target: 44px;
+  --av-eddy-current-surface: rgba(15, 23, 42, 0.92);
+  --av-eddy-current-text: #f8fafc;
+  --av-eddy-current-muted: #cbd5e1;
+}
+
+.av-eddy-current:focus-visible,
+.av-eddy-current button:focus-visible,
+.av-eddy-current a:focus-visible,
+.av-eddy-current [tabindex]:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-eddy-current-focus-width) solid var(--av-eddy-current-focus-color);
+  outline-offset: var(--av-eddy-current-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-eddy-current button,
+.av-eddy-current [role="button"],
+.av-eddy-current [role="tab"] {
+  min-width: var(--av-eddy-current-min-target);
+  min-height: var(--av-eddy-current-min-target);
+}
+
+.av-eddy-current-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"], [role="status"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root { --av-eddy-current-focus-width: 3px; }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-eddy-current-focus-color: #0369a1;
+    --av-eddy-current-surface: #f8fafc;
+    --av-eddy-current-text: #0f172a;
+    --av-eddy-current-muted: #334155;
+  }
+}

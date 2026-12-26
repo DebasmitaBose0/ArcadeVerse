@@ -37,6 +37,168 @@
   color: #94a3b8;
 }
 
+   WCAG 2.2 AA Accessibility Architecture - Issue #5298 (catalog-tag-affinity)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-catalog-tag-affinity-focus-color: #38bdf8;
+  --av-catalog-tag-affinity-focus-offset: 2px;
+  --av-catalog-tag-affinity-focus-width: 2px;
+  --av-catalog-tag-affinity-min-target: 44px;
+  --av-catalog-tag-affinity-high-contrast-border: 1px solid currentColor;
+  --av-catalog-tag-affinity-surface-elevated: rgba(15, 23, 42, 0.92);
+  --av-catalog-tag-affinity-text-primary: #f8fafc;
+  --av-catalog-tag-affinity-text-muted: #cbd5e1;
+  --av-catalog-tag-affinity-motion-duration: 150ms;
+  --av-catalog-tag-affinity-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.av-catalog-tag-affinity:focus-visible,
+.av-catalog-tag-affinity button:focus-visible,
+.av-catalog-tag-affinity a:focus-visible,
+.av-catalog-tag-affinity input:focus-visible,
+.av-catalog-tag-affinity select:focus-visible,
+.av-catalog-tag-affinity textarea:focus-visible,
+.av-catalog-tag-affinity [tabindex]:focus-visible,
+[data-feature="catalog-tag-affinity"]:focus-visible,
+[data-feature="catalog-tag-affinity"] button:focus-visible,
+[data-feature="catalog-tag-affinity"] a:focus-visible,
+[data-feature="catalog-tag-affinity"] [role="button"]:focus-visible {
+  outline: var(--av-catalog-tag-affinity-focus-width) solid var(--av-catalog-tag-affinity-focus-color);
+  outline-offset: var(--av-catalog-tag-affinity-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-catalog-tag-affinity:focus:not(:focus-visible),
+.av-catalog-tag-affinity button:focus:not(:focus-visible),
+[data-feature="catalog-tag-affinity"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.av-catalog-tag-affinity button,
+.av-catalog-tag-affinity [role="button"],
+.av-catalog-tag-affinity [role="menuitem"],
+.av-catalog-tag-affinity [role="tab"],
+[data-feature="catalog-tag-affinity"] button,
+[data-feature="catalog-tag-affinity"] [role="button"] {
+  min-width: var(--av-catalog-tag-affinity-min-target);
+  min-height: var(--av-catalog-tag-affinity-min-target);
+}
+
+.av-catalog-tag-affinity-sr-only,
+[data-feature="catalog-tag-affinity"] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.av-catalog-tag-affinity-skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--av-catalog-tag-affinity-surface-elevated);
+  color: var(--av-catalog-tag-affinity-text-primary);
+  border: var(--av-catalog-tag-affinity-high-contrast-border);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.av-catalog-tag-affinity-skip-link:focus,
+.av-catalog-tag-affinity-skip-link:focus-visible {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.av-catalog-tag-affinity [aria-disabled="true"],
+.av-catalog-tag-affinity button:disabled,
+[data-feature="catalog-tag-affinity"] [aria-disabled="true"],
+[data-feature="catalog-tag-affinity"] button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-catalog-tag-affinity,
+  .av-catalog-tag-affinity *,
+  .av-catalog-tag-affinity *::before,
+  .av-catalog-tag-affinity *::after,
+  [data-feature="catalog-tag-affinity"],
+  [data-feature="catalog-tag-affinity"] *,
+  [data-feature="catalog-tag-affinity"] *::before,
+  [data-feature="catalog-tag-affinity"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .av-catalog-tag-affinity,
+  .av-catalog-tag-affinity button,
+  .av-catalog-tag-affinity [role="button"],
+  .av-catalog-tag-affinity [role="dialog"],
+  .av-catalog-tag-affinity [role="status"],
+  [data-feature="catalog-tag-affinity"],
+  [data-feature="catalog-tag-affinity"] button,
+  [data-feature="catalog-tag-affinity"] [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .av-catalog-tag-affinity:focus-visible,
+  .av-catalog-tag-affinity button:focus-visible,
+  [data-feature="catalog-tag-affinity"]:focus-visible,
+  [data-feature="catalog-tag-affinity"] button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .av-catalog-tag-affinity [aria-selected="true"],
+  .av-catalog-tag-affinity [aria-pressed="true"],
+  [data-feature="catalog-tag-affinity"] [aria-selected="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .av-catalog-tag-affinity,
+  [data-feature="catalog-tag-affinity"] {
+    --av-catalog-tag-affinity-focus-width: 3px;
+    border-width: 2px;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-catalog-tag-affinity-focus-color: #0369a1;
+    --av-catalog-tag-affinity-surface-elevated: #f8fafc;
+    --av-catalog-tag-affinity-text-primary: #0f172a;
+    --av-catalog-tag-affinity-text-muted: #334155;
+  }
+}
+
+@media print {
+  .av-catalog-tag-affinity button,
+  [data-feature="catalog-tag-affinity"] button {
+    border: 1px solid #000000;
+    background: transparent;
+    color: #000000;
+  }
+=======
 /* Issue #5316: [data-theme="light"] WCAG AA Contrast Overrides (catalog-tag-affinity) */
 [data-theme="light"] .cta-carousel { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
 [data-theme="light"] .cta-carousel:hover { background-color: #f8fafc; border-color: #94a3b8; }
@@ -55,4 +217,6 @@
   [data-theme="light"] .cta-card { color: #000000; border-color: #0f172a; }
   [data-theme="light"] .cta-title { color: #000000; border-color: #0f172a; }
   [data-theme="light"] .cta-meta { color: #000000; border-color: #0f172a; }
+
+/* ===================================================================
 }

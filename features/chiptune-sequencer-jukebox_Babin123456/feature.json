@@ -1,0 +1,16 @@
+{
+  "id": "chiptune-sequencer-jukebox_Babin123456",
+  "name": "Chiptune Sequencer Jukebox",
+  "title": "Chiptune Sequencer Jukebox",
+  "category": "Audio",
+  "description": "Multi-voice Web Audio chiptune sequencer and dynamic jukebox",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "all",
+  "enabled": true,
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}

@@ -541,3 +541,191 @@
   .ascii-topbar-title:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
   .ascii-brand-icon:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
 }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5297 (ascii-art-converter)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-ascii-art-converter-focus-color: #38bdf8;
+  --av-ascii-art-converter-focus-offset: 2px;
+  --av-ascii-art-converter-focus-width: 2px;
+  --av-ascii-art-converter-min-target: 44px;
+  --av-ascii-art-converter-high-contrast-border: 1px solid currentColor;
+  --av-ascii-art-converter-surface-elevated: rgba(15, 23, 42, 0.92);
+  --av-ascii-art-converter-text-primary: #f8fafc;
+  --av-ascii-art-converter-text-muted: #cbd5e1;
+  --av-ascii-art-converter-motion-duration: 150ms;
+  --av-ascii-art-converter-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Focus-visible high-contrast keyboard ring */
+.av-ascii-art-converter:focus-visible,
+.av-ascii-art-converter button:focus-visible,
+.av-ascii-art-converter a:focus-visible,
+.av-ascii-art-converter input:focus-visible,
+.av-ascii-art-converter select:focus-visible,
+.av-ascii-art-converter textarea:focus-visible,
+.av-ascii-art-converter [tabindex]:focus-visible,
+[data-feature="ascii-art-converter"]:focus-visible,
+[data-feature="ascii-art-converter"] button:focus-visible,
+[data-feature="ascii-art-converter"] a:focus-visible,
+[data-feature="ascii-art-converter"] [role="button"]:focus-visible {
+  outline: var(--av-ascii-art-converter-focus-width) solid var(--av-ascii-art-converter-focus-color);
+  outline-offset: var(--av-ascii-art-converter-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+/* Remove default browser ring only when :focus-visible is supported */
+.av-ascii-art-converter:focus:not(:focus-visible),
+.av-ascii-art-converter button:focus:not(:focus-visible),
+[data-feature="ascii-art-converter"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* WCAG 2.2 Target Size (Minimum 2.5.8) */
+.av-ascii-art-converter button,
+.av-ascii-art-converter [role="button"],
+.av-ascii-art-converter [role="menuitem"],
+.av-ascii-art-converter [role="tab"],
+[data-feature="ascii-art-converter"] button,
+[data-feature="ascii-art-converter"] [role="button"] {
+  min-width: var(--av-ascii-art-converter-min-target);
+  min-height: var(--av-ascii-art-converter-min-target);
+}
+
+/* Screen-reader only utility */
+.av-ascii-art-converter-sr-only,
+[data-feature="ascii-art-converter"] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link visibility on focus */
+.av-ascii-art-converter-skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--av-ascii-art-converter-surface-elevated);
+  color: var(--av-ascii-art-converter-text-primary);
+  border: var(--av-ascii-art-converter-high-contrast-border);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.av-ascii-art-converter-skip-link:focus,
+.av-ascii-art-converter-skip-link:focus-visible {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+/* Disabled control clarity */
+.av-ascii-art-converter [aria-disabled="true"],
+.av-ascii-art-converter button:disabled,
+[data-feature="ascii-art-converter"] [aria-disabled="true"],
+[data-feature="ascii-art-converter"] button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Live region announcement container */
+.av-ascii-art-converter-live-region,
+[data-feature="ascii-art-converter"] [aria-live] {
+  min-height: 1px;
+}
+
+/* Prefers Reduced Motion (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  .av-ascii-art-converter,
+  .av-ascii-art-converter *,
+  .av-ascii-art-converter *::before,
+  .av-ascii-art-converter *::after,
+  [data-feature="ascii-art-converter"],
+  [data-feature="ascii-art-converter"] *,
+  [data-feature="ascii-art-converter"] *::before,
+  [data-feature="ascii-art-converter"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Forced Colors Mode / Windows High Contrast (WCAG 1.4.11) */
+@media (forced-colors: active) {
+  .av-ascii-art-converter,
+  .av-ascii-art-converter button,
+  .av-ascii-art-converter [role="button"],
+  .av-ascii-art-converter [role="dialog"],
+  .av-ascii-art-converter [role="status"],
+  [data-feature="ascii-art-converter"],
+  [data-feature="ascii-art-converter"] button,
+  [data-feature="ascii-art-converter"] [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .av-ascii-art-converter:focus-visible,
+  .av-ascii-art-converter button:focus-visible,
+  [data-feature="ascii-art-converter"]:focus-visible,
+  [data-feature="ascii-art-converter"] button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .av-ascii-art-converter [aria-selected="true"],
+  .av-ascii-art-converter [aria-pressed="true"],
+  [data-feature="ascii-art-converter"] [aria-selected="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* Increased Contrast Preference */
+@media (prefers-contrast: more) {
+  .av-ascii-art-converter,
+  [data-feature="ascii-art-converter"] {
+    --av-ascii-art-converter-focus-width: 3px;
+    border-width: 2px;
+  }
+
+  .av-ascii-art-converter button,
+  .av-ascii-art-converter a,
+  [data-feature="ascii-art-converter"] button,
+  [data-feature="ascii-art-converter"] a {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Light Color Scheme Readability */
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-ascii-art-converter-focus-color: #0369a1;
+    --av-ascii-art-converter-surface-elevated: #f8fafc;
+    --av-ascii-art-converter-text-primary: #0f172a;
+    --av-ascii-art-converter-text-muted: #334155;
+  }
+}
+
+/* Print readability */
+@media print {
+  .av-ascii-art-converter button,
+  [data-feature="ascii-art-converter"] button {
+    border: 1px solid #000000;
+    background: transparent;
+    color: #000000;
+  }
+}

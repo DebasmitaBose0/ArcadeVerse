@@ -12,46 +12,45 @@
 /* Dynamic CSS Variable Mappings for Game Card Category Badges */
 .game-category-tag[data-category-key="action"],
 .category-pills .pill[data-category="Action"] {
-  border-color: var(--category-action) !important;
-  color: var(--category-action) !important;
-  background: color-mix(in srgb, var(--category-action) 14%, rgba(15, 23, 42, 0.85)) !important;
+  --category-tint: var(--category-action);
 }
 
 .game-category-tag[data-category-key="puzzle"],
 .category-pills .pill[data-category="Puzzle"] {
-  border-color: var(--category-puzzle) !important;
-  color: var(--category-puzzle) !important;
-  background: color-mix(in srgb, var(--category-puzzle) 14%, rgba(15, 23, 42, 0.85)) !important;
+  --category-tint: var(--category-puzzle);
 }
 
 .game-category-tag[data-category-key="arcade"],
 .category-pills .pill[data-category="Arcade"] {
-  border-color: var(--category-arcade) !important;
-  color: var(--category-arcade) !important;
-  background: color-mix(in srgb, var(--category-arcade) 14%, rgba(15, 23, 42, 0.85)) !important;
+  --category-tint: var(--category-arcade);
 }
 
 .game-category-tag[data-category-key="strategy"],
 .category-pills .pill[data-category="Strategy"] {
-  border-color: var(--category-strategy) !important;
-  color: var(--category-strategy) !important;
-  background: color-mix(in srgb, var(--category-strategy) 14%, rgba(15, 23, 42, 0.85)) !important;
+  --category-tint: var(--category-strategy);
 }
 
 .game-category-tag[data-category-key="retro"],
 .category-pills .pill[data-category="Retro"] {
-  border-color: var(--category-retro) !important;
-  color: var(--category-retro) !important;
-  background: color-mix(in srgb, var(--category-retro) 14%, rgba(15, 23, 42, 0.85)) !important;
+  --category-tint: var(--category-retro);
 }
 
 .game-category-tag[data-category-key="rhythm"],
 .category-pills .pill[data-category="Rhythm"] {
-  border-color: var(--category-rhythm) !important;
-  color: var(--category-rhythm) !important;
-  background: color-mix(in srgb, var(--category-rhythm) 14%, rgba(15, 23, 42, 0.85)) !important;
+  --category-tint: var(--category-rhythm);
 }
 
+.game-category-tag[data-category-key],
+.category-pills .pill:is([data-category="Action"], [data-category="Puzzle"], [data-category="Arcade"],
+                         [data-category="Strategy"], [data-category="Retro"], [data-category="Rhythm"]) {
+  border-color: var(--category-tint) !important;
+  color: var(--text-primary) !important;
+  background: color-mix(in srgb, var(--category-tint) 12%, var(--bg-surface)) !important;
+}
+
+.category-pills .pill[data-category]:is(.active, :hover) {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
 /* Badge Color Studio Settings Panel */
 .badge-studio-panel {
   margin-top: 16px;

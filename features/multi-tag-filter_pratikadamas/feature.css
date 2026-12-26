@@ -242,3 +242,167 @@
   [data-theme="light"] .mtf-title-group { color: #000000; border-color: #0f172a; }
   [data-theme="light"] .mtf-label { color: #000000; border-color: #0f172a; }
 }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5306 (multi-tag-filter)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-multi-tag-filter-focus-color: #38bdf8;
+  --av-multi-tag-filter-focus-offset: 2px;
+  --av-multi-tag-filter-focus-width: 2px;
+  --av-multi-tag-filter-min-target: 44px;
+  --av-multi-tag-filter-high-contrast-border: 1px solid currentColor;
+  --av-multi-tag-filter-surface-elevated: rgba(15, 23, 42, 0.92);
+  --av-multi-tag-filter-text-primary: #f8fafc;
+  --av-multi-tag-filter-text-muted: #cbd5e1;
+  --av-multi-tag-filter-motion-duration: 150ms;
+  --av-multi-tag-filter-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.av-multi-tag-filter:focus-visible,
+.av-multi-tag-filter button:focus-visible,
+.av-multi-tag-filter a:focus-visible,
+.av-multi-tag-filter input:focus-visible,
+.av-multi-tag-filter select:focus-visible,
+.av-multi-tag-filter textarea:focus-visible,
+.av-multi-tag-filter [tabindex]:focus-visible,
+[data-feature="multi-tag-filter"]:focus-visible,
+[data-feature="multi-tag-filter"] button:focus-visible,
+[data-feature="multi-tag-filter"] a:focus-visible,
+[data-feature="multi-tag-filter"] [role="button"]:focus-visible {
+  outline: var(--av-multi-tag-filter-focus-width) solid var(--av-multi-tag-filter-focus-color);
+  outline-offset: var(--av-multi-tag-filter-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-multi-tag-filter:focus:not(:focus-visible),
+.av-multi-tag-filter button:focus:not(:focus-visible),
+[data-feature="multi-tag-filter"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.av-multi-tag-filter button,
+.av-multi-tag-filter [role="button"],
+.av-multi-tag-filter [role="menuitem"],
+.av-multi-tag-filter [role="tab"],
+[data-feature="multi-tag-filter"] button,
+[data-feature="multi-tag-filter"] [role="button"] {
+  min-width: var(--av-multi-tag-filter-min-target);
+  min-height: var(--av-multi-tag-filter-min-target);
+}
+
+.av-multi-tag-filter-sr-only,
+[data-feature="multi-tag-filter"] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.av-multi-tag-filter-skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--av-multi-tag-filter-surface-elevated);
+  color: var(--av-multi-tag-filter-text-primary);
+  border: var(--av-multi-tag-filter-high-contrast-border);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.av-multi-tag-filter-skip-link:focus,
+.av-multi-tag-filter-skip-link:focus-visible {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.av-multi-tag-filter [aria-disabled="true"],
+.av-multi-tag-filter button:disabled,
+[data-feature="multi-tag-filter"] [aria-disabled="true"],
+[data-feature="multi-tag-filter"] button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-multi-tag-filter,
+  .av-multi-tag-filter *,
+  .av-multi-tag-filter *::before,
+  .av-multi-tag-filter *::after,
+  [data-feature="multi-tag-filter"],
+  [data-feature="multi-tag-filter"] *,
+  [data-feature="multi-tag-filter"] *::before,
+  [data-feature="multi-tag-filter"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .av-multi-tag-filter,
+  .av-multi-tag-filter button,
+  .av-multi-tag-filter [role="button"],
+  .av-multi-tag-filter [role="dialog"],
+  .av-multi-tag-filter [role="status"],
+  [data-feature="multi-tag-filter"],
+  [data-feature="multi-tag-filter"] button,
+  [data-feature="multi-tag-filter"] [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .av-multi-tag-filter:focus-visible,
+  .av-multi-tag-filter button:focus-visible,
+  [data-feature="multi-tag-filter"]:focus-visible,
+  [data-feature="multi-tag-filter"] button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .av-multi-tag-filter [aria-selected="true"],
+  .av-multi-tag-filter [aria-pressed="true"],
+  [data-feature="multi-tag-filter"] [aria-selected="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .av-multi-tag-filter,
+  [data-feature="multi-tag-filter"] {
+    --av-multi-tag-filter-focus-width: 3px;
+    border-width: 2px;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-multi-tag-filter-focus-color: #0369a1;
+    --av-multi-tag-filter-surface-elevated: #f8fafc;
+    --av-multi-tag-filter-text-primary: #0f172a;
+    --av-multi-tag-filter-text-muted: #334155;
+  }
+}
+
+@media print {
+  .av-multi-tag-filter button,
+  [data-feature="multi-tag-filter"] button {
+    border: 1px solid #000000;
+    background: transparent;
+    color: #000000;
+  }
+}

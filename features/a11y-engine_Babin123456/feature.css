@@ -459,3 +459,191 @@ html.light-mode .a11y-drawer {
   color: #0f172a;
   border-color: #cbd5e1;
 }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5294 (a11y-engine)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-a11y-engine-focus-color: #38bdf8;
+  --av-a11y-engine-focus-offset: 2px;
+  --av-a11y-engine-focus-width: 2px;
+  --av-a11y-engine-min-target: 44px;
+  --av-a11y-engine-high-contrast-border: 1px solid currentColor;
+  --av-a11y-engine-surface-elevated: rgba(15, 23, 42, 0.92);
+  --av-a11y-engine-text-primary: #f8fafc;
+  --av-a11y-engine-text-muted: #cbd5e1;
+  --av-a11y-engine-motion-duration: 150ms;
+  --av-a11y-engine-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Focus-visible high-contrast keyboard ring */
+.av-a11y-engine:focus-visible,
+.av-a11y-engine button:focus-visible,
+.av-a11y-engine a:focus-visible,
+.av-a11y-engine input:focus-visible,
+.av-a11y-engine select:focus-visible,
+.av-a11y-engine textarea:focus-visible,
+.av-a11y-engine [tabindex]:focus-visible,
+[data-feature="a11y-engine"]:focus-visible,
+[data-feature="a11y-engine"] button:focus-visible,
+[data-feature="a11y-engine"] a:focus-visible,
+[data-feature="a11y-engine"] [role="button"]:focus-visible {
+  outline: var(--av-a11y-engine-focus-width) solid var(--av-a11y-engine-focus-color);
+  outline-offset: var(--av-a11y-engine-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+/* Remove default browser ring only when :focus-visible is supported */
+.av-a11y-engine:focus:not(:focus-visible),
+.av-a11y-engine button:focus:not(:focus-visible),
+[data-feature="a11y-engine"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* WCAG 2.2 Target Size (Minimum 2.5.8) */
+.av-a11y-engine button,
+.av-a11y-engine [role="button"],
+.av-a11y-engine [role="menuitem"],
+.av-a11y-engine [role="tab"],
+[data-feature="a11y-engine"] button,
+[data-feature="a11y-engine"] [role="button"] {
+  min-width: var(--av-a11y-engine-min-target);
+  min-height: var(--av-a11y-engine-min-target);
+}
+
+/* Screen-reader only utility */
+.av-a11y-engine-sr-only,
+[data-feature="a11y-engine"] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link visibility on focus */
+.av-a11y-engine-skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--av-a11y-engine-surface-elevated);
+  color: var(--av-a11y-engine-text-primary);
+  border: var(--av-a11y-engine-high-contrast-border);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.av-a11y-engine-skip-link:focus,
+.av-a11y-engine-skip-link:focus-visible {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+/* Disabled control clarity */
+.av-a11y-engine [aria-disabled="true"],
+.av-a11y-engine button:disabled,
+[data-feature="a11y-engine"] [aria-disabled="true"],
+[data-feature="a11y-engine"] button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Live region announcement container */
+.av-a11y-engine-live-region,
+[data-feature="a11y-engine"] [aria-live] {
+  min-height: 1px;
+}
+
+/* Prefers Reduced Motion (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  .av-a11y-engine,
+  .av-a11y-engine *,
+  .av-a11y-engine *::before,
+  .av-a11y-engine *::after,
+  [data-feature="a11y-engine"],
+  [data-feature="a11y-engine"] *,
+  [data-feature="a11y-engine"] *::before,
+  [data-feature="a11y-engine"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Forced Colors Mode / Windows High Contrast (WCAG 1.4.11) */
+@media (forced-colors: active) {
+  .av-a11y-engine,
+  .av-a11y-engine button,
+  .av-a11y-engine [role="button"],
+  .av-a11y-engine [role="dialog"],
+  .av-a11y-engine [role="status"],
+  [data-feature="a11y-engine"],
+  [data-feature="a11y-engine"] button,
+  [data-feature="a11y-engine"] [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .av-a11y-engine:focus-visible,
+  .av-a11y-engine button:focus-visible,
+  [data-feature="a11y-engine"]:focus-visible,
+  [data-feature="a11y-engine"] button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .av-a11y-engine [aria-selected="true"],
+  .av-a11y-engine [aria-pressed="true"],
+  [data-feature="a11y-engine"] [aria-selected="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* Increased Contrast Preference */
+@media (prefers-contrast: more) {
+  .av-a11y-engine,
+  [data-feature="a11y-engine"] {
+    --av-a11y-engine-focus-width: 3px;
+    border-width: 2px;
+  }
+
+  .av-a11y-engine button,
+  .av-a11y-engine a,
+  [data-feature="a11y-engine"] button,
+  [data-feature="a11y-engine"] a {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Light Color Scheme Readability */
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-a11y-engine-focus-color: #0369a1;
+    --av-a11y-engine-surface-elevated: #f8fafc;
+    --av-a11y-engine-text-primary: #0f172a;
+    --av-a11y-engine-text-muted: #334155;
+  }
+}
+
+/* Print readability */
+@media print {
+  .av-a11y-engine button,
+  [data-feature="a11y-engine"] button {
+    border: 1px solid #000000;
+    background: transparent;
+    color: #000000;
+  }
+}

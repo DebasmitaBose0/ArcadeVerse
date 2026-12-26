@@ -1,0 +1,16 @@
+{
+  "id": "input-profile-editor_Babin123456",
+  "name": "Input Profile Editor",
+  "title": "Input Profile Editor",
+  "category": "UX",
+  "description": "Per-game input profile and virtual touch layout editor",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true,
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}

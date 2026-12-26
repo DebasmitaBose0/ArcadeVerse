@@ -613,28 +613,23 @@
     })();
 
     // Ensure active navbar pill matches the current active page
-    const currentPath = (window.location.pathname || "").toLowerCase();
-    const pageName = currentPath.split("/").pop() || "index.html";
+    const normalizePageToken = (p) => {
+      const cleaned = String(p || "").toLowerCase().split("#")[0].split("?")[0].replace(/^\.\//, "").replace(/^\/+/, "");
+      const seg = cleaned.split("/").pop() || "index.html";
+      return seg.includes(".") ? seg : seg + ".html";
+    };
+    const pageName = normalizePageToken(window.location.pathname || "index.html");
 
     document.querySelectorAll(".nav-item, .mobile-nav-item").forEach((link) => {
       const href = (link.getAttribute("href") || "").toLowerCase();
       if (!href || href.startsWith("http") || href.startsWith("#")) return;
-      const targetPage = href.split("#")[0].split("/").pop() || "index.html";
+      const targetPage = normalizePageToken(href);
 
-      let isActive = false;
-      if (pageName === "leaderboard.html" && targetPage === "leaderboard.html") {
-        isActive = true;
-      } else if (pageName === "docs.html" && targetPage === "docs.html") {
-        isActive = true;
-      } else if (pageName === "faqs.html" && targetPage === "faqs.html") {
-        isActive = true;
-      } else if (pageName === "terms.html" && targetPage === "terms.html") {
-        isActive = true;
-      } else if (pageName === "privacy.html" && targetPage === "privacy.html") {
-        isActive = true;
-      } else if ((pageName === "index.html" || pageName === "" || pageName === "/") && (targetPage === "index.html" || targetPage === "")) {
-        isActive = true;
-      }
+      const knownPages = new Set([
+        "index.html", "leaderboard.html", "docs.html", "faqs.html",
+        "contributing.html", "code-of-conduct.html", "terms.html", "privacy.html"
+      ]);
+      const isActive = knownPages.has(pageName) && pageName === targetPage;
 
       if (isActive) {
         link.classList.add("active");
@@ -644,6 +639,85 @@
         link.removeAttribute("aria-current");
       }
     });
+
+    const footerSynthBtn = document.getElementById("footer-synth-studio-btn");
+    if (footerSynthBtn) {
+      footerSynthBtn.addEventListener("click", (e) => {
+        if (window.ArcadeOtomataGridSynth && typeof window.ArcadeOtomataGridSynth.openModal === "function") {
+          e.preventDefault();
+          e.stopPropagation();
+          window.ArcadeOtomataGridSynth.openModal();
+          return;
+        }
+        const otmTrigger = document.getElementById("otm-trigger-btn");
+        if (otmTrigger) {
+          e.preventDefault();
+          e.stopPropagation();
+          otmTrigger.click();
+          return;
+        }
+        if (pageName !== "index.html") {
+          e.preventDefault();
+          window.location.assign("index.html?open=synth-studio");
+        }
+      });
+    }
+
+    const footerStorageBtn = document.getElementById("footer-storage-manager-btn");
+    if (footerStorageBtn) {
+      footerStorageBtn.addEventListener("click", () => {
+        setTimeout(() => {
+          const modal = document.getElementById("storage-manager-modal");
+          if (!modal && pageName !== "index.html") {
+            window.location.assign("index.html?open=storage-manager");
+          }
+        }, 40);
+      });
+    }
+
+    if (pageName === "index.html") {
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        const openParam = params.get("open");
+        const pollOpen = (fn, attempts = 12) => {
+          if (fn() || attempts <= 0) return;
+          setTimeout(() => pollOpen(fn, attempts - 1), 120);
+        };
+        if (openParam === "synth-studio") {
+          const tryOpenSynth = () => {
+            if (window.ArcadeOtomataGridSynth && typeof window.ArcadeOtomataGridSynth.openModal === "function") {
+              window.ArcadeOtomataGridSynth.openModal();
+              return true;
+            }
+            const t = document.getElementById("otm-trigger-btn");
+            if (t) { t.click(); return true; }
+            return false;
+          };
+          pollOpen(tryOpenSynth);
+          if (window.history && window.history.replaceState) {
+            params.delete("open");
+            const qs = params.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } else if (openParam === "storage-manager") {
+          const tryOpenStorage = () => {
+            const btn = document.getElementById("footer-storage-manager-btn");
+            const modal = document.getElementById("storage-manager-modal");
+            if (btn && modal) {
+              btn.click();
+              return !modal.classList.contains("hidden");
+            }
+            return false;
+          };
+          pollOpen(tryOpenStorage);
+          if (window.history && window.history.replaceState) {
+            params.delete("open");
+            const qs = params.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        }
+      } catch (_) {}
+    }
 
     // Smooth In-Page Anchor Scrolling with Fixed Navbar Offset (Redirect to Top of Section)
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -673,40 +747,48 @@
     const loader = document.getElementById('page-transition-loader');
     if (!loader) return;
 
-    // Smoothly hide on page load & back-forward navigation cache restore
+    // Smooth hide on page load & back-forward navigation cache restore
     const hideLoader = () => loader.classList.remove('active');
     hideLoader();
     window.addEventListener('pageshow', hideLoader);
+    window.addEventListener('pagehide', hideLoader);
 
     // Global helper to trigger page transition programmatically
     window.triggerPageTransition = function (url) {
       if (!url) return;
       loader.classList.add('active');
-      setTimeout(hideLoader, 2500);
+      setTimeout(hideLoader, 1500);
       setTimeout(() => {
-        window.location.href = url;
+        window.location.assign(url);
       }, 140);
+    };
+
+    const normalizeTarget = (raw) => {
+      const seg = String(raw || '').split('#')[0].split('?')[0].replace(/^\.\//, '').replace(/^\/+/, '').split('/').pop() || 'index.html';
+      return seg.includes('.') ? seg : seg + '.html';
     };
 
     // Intercept clicks on links specifically moving from ONE PAGE TO ANOTHER
     document.querySelectorAll('a[href]').forEach((link) => {
       const href = link.getAttribute('href');
       if (!href) return;
-      if (link.target === '_blank') return;
+      if (link.target === '_blank' || link.id === 'footer-synth-studio-btn') return;
 
       // Never show loader for in-page anchors / subsections
-      if (href.startsWith('#')) return;
+      if (href.startsWith('#') || /^(?:https?:|mailto:|tel:|javascript:)/i.test(href)) return;
 
-      const currentFile = window.location.pathname.split('/').pop() || 'index.html';
-      const targetBase = href.split('#')[0].replace(/^\.\//, '');
-      const targetFile = targetBase === '' ? 'index.html' : targetBase;
+      const currentFile = normalizeTarget(window.location.pathname || 'index.html');
+      const targetFile = normalizeTarget(href);
 
-      const platformPages = ['index.html', 'leaderboard.html', 'docs.html', 'faqs.html', 'terms.html', 'privacy.html'];
+      const platformPages = [
+        'index.html', 'leaderboard.html', 'docs.html', 'faqs.html',
+        'contributing.html', 'code-of-conduct.html', 'terms.html', 'privacy.html', '404.html'
+      ];
 
       // Only trigger loader when genuinely navigating to a DIFFERENT platform page
       if (platformPages.includes(targetFile) && targetFile !== currentFile) {
         link.addEventListener('click', (e) => {
-          if (e.metaKey || e.ctrlKey || e.button !== 0) return;
+          if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
           e.preventDefault();
           window.triggerPageTransition(href);
         });

@@ -1,0 +1,22 @@
+{
+  "id": "rocket-tether_Babin123456",
+  "title": "Rocket Tether",
+  "description": "Twin-thruster lunar salvage lander hauling swinging cargo pods via spring-damped cable physics through crater cliffs",
+  "category": "simulation",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "simulation",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

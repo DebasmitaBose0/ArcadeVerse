@@ -28,8 +28,8 @@ html[data-theme="gameboy-dmg"] {
   --accent-warm: var(--dmg-dark);
 
   --text-primary: var(--dmg-darkest);
-  --text-secondary: var(--dmg-dark);
-  --text-muted: var(--dmg-dark);
+  --text-secondary: var(--dmg-darkest);
+  --text-muted: var(--dmg-darkest);
   --text-inverse: var(--dmg-lightest);
 
   --border-subtle: var(--dmg-dark);
@@ -110,7 +110,7 @@ html[data-theme="gameboy-dmg"][data-dmg-ghosting="true"] * {
 [data-theme="gameboy-dmg"] .game-desc,
 [data-theme="gameboy-dmg"] .stat-label,
 [data-theme="gameboy-dmg"] p {
-  color: var(--dmg-dark) !important;
+  color: var(--text-secondary) !important;
 }
 
 /* Game Boy DMG Tactical 4-Shade Buttons */
@@ -147,8 +147,8 @@ html[data-theme="gameboy-dmg"][data-dmg-ghosting="true"] * {
 [data-theme="gameboy-dmg"] .filter-chip.active:hover,
 [data-theme="gameboy-dmg"] .btn.btn-primary:hover,
 [data-theme="gameboy-dmg"] .btn-play:hover {
-  background-color: var(--dmg-dark) !important;
-  color: var(--dmg-lightest) !important;
+  background-color: var(--action-hover) !important;
+  color: var(--action-text) !important;
 }
 
 /* Badges and Tag Pills */
@@ -227,8 +227,8 @@ html[data-theme="gameboy-dmg"][data-dmg-ghosting="true"] * {
 
 [data-theme="gameboy-dmg"] input::placeholder,
 [data-theme="gameboy-dmg"] textarea::placeholder {
-  color: var(--dmg-dark) !important;
-  opacity: 0.8 !important;
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
 }
 
 /* Ghosting decay switch toggle button styles */

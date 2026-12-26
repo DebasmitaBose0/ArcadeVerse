@@ -42,3 +42,83 @@ canvas { width: 100%; height: auto; display: block; }
 .modal-header { display: flex; justify-content: space-between; align-items: center; }
 .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: var(--muted); }
 @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5693 (electromagnet-crane)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-electromagnet-crane-focus-color: #38bdf8;
+  --av-electromagnet-crane-focus-offset: 2px;
+  --av-electromagnet-crane-focus-width: 2px;
+  --av-electromagnet-crane-min-target: 44px;
+  --av-electromagnet-crane-surface: rgba(15, 23, 42, 0.92);
+  --av-electromagnet-crane-text: #f8fafc;
+  --av-electromagnet-crane-muted: #cbd5e1;
+}
+
+.av-electromagnet-crane:focus-visible,
+.av-electromagnet-crane button:focus-visible,
+.av-electromagnet-crane a:focus-visible,
+.av-electromagnet-crane [tabindex]:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-electromagnet-crane-focus-width) solid var(--av-electromagnet-crane-focus-color);
+  outline-offset: var(--av-electromagnet-crane-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-electromagnet-crane button,
+.av-electromagnet-crane [role="button"],
+.av-electromagnet-crane [role="tab"] {
+  min-width: var(--av-electromagnet-crane-min-target);
+  min-height: var(--av-electromagnet-crane-min-target);
+}
+
+.av-electromagnet-crane-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"], [role="status"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root { --av-electromagnet-crane-focus-width: 3px; }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-electromagnet-crane-focus-color: #0369a1;
+    --av-electromagnet-crane-surface: #f8fafc;
+    --av-electromagnet-crane-text: #0f172a;
+    --av-electromagnet-crane-muted: #334155;
+  }
+}

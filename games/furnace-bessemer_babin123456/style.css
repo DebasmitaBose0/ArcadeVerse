@@ -43,3 +43,49 @@ canvas { width: 100%; height: auto; display: block; }
 .modal-header { display: flex; justify-content: space-between; align-items: center; }
 .modal-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: var(--muted); }
 @media (max-width: 900px) { .workspace { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5715 (furnace-bessemer)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-furnace-bessemer-focus-color: #38bdf8;
+  --av-furnace-bessemer-focus-offset: 2px;
+  --av-furnace-bessemer-focus-width: 2px;
+  --av-furnace-bessemer-min-target: 44px;
+}
+
+.av-furnace-bessemer:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: var(--av-furnace-bessemer-focus-width) solid var(--av-furnace-bessemer-focus-color);
+  outline-offset: var(--av-furnace-bessemer-focus-offset);
+}
+
+.av-furnace-bessemer button,
+.av-furnace-bessemer [role="button"] {
+  min-width: var(--av-furnace-bessemer-min-target);
+  min-height: var(--av-furnace-bessemer-min-target);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  button, [role="button"], [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+  button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

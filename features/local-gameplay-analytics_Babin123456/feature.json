@@ -1,0 +1,16 @@
+{
+  "id": "local-gameplay-analytics_Babin123456",
+  "name": "Local Gameplay Analytics",
+  "title": "Local Gameplay Analytics",
+  "category": "Tools",
+  "description": "Privacy-first local gameplay analytics and SVG chart dashboard",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true,
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}

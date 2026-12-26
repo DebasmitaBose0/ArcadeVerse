@@ -184,3 +184,167 @@
   background: rgba(0, 0, 0, 0.08);
   color: #0f172a;
 }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5307 (network-detector)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-network-detector-focus-color: #38bdf8;
+  --av-network-detector-focus-offset: 2px;
+  --av-network-detector-focus-width: 2px;
+  --av-network-detector-min-target: 44px;
+  --av-network-detector-high-contrast-border: 1px solid currentColor;
+  --av-network-detector-surface-elevated: rgba(15, 23, 42, 0.92);
+  --av-network-detector-text-primary: #f8fafc;
+  --av-network-detector-text-muted: #cbd5e1;
+  --av-network-detector-motion-duration: 150ms;
+  --av-network-detector-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.av-network-detector:focus-visible,
+.av-network-detector button:focus-visible,
+.av-network-detector a:focus-visible,
+.av-network-detector input:focus-visible,
+.av-network-detector select:focus-visible,
+.av-network-detector textarea:focus-visible,
+.av-network-detector [tabindex]:focus-visible,
+[data-feature="network-detector"]:focus-visible,
+[data-feature="network-detector"] button:focus-visible,
+[data-feature="network-detector"] a:focus-visible,
+[data-feature="network-detector"] [role="button"]:focus-visible {
+  outline: var(--av-network-detector-focus-width) solid var(--av-network-detector-focus-color);
+  outline-offset: var(--av-network-detector-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-network-detector:focus:not(:focus-visible),
+.av-network-detector button:focus:not(:focus-visible),
+[data-feature="network-detector"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.av-network-detector button,
+.av-network-detector [role="button"],
+.av-network-detector [role="menuitem"],
+.av-network-detector [role="tab"],
+[data-feature="network-detector"] button,
+[data-feature="network-detector"] [role="button"] {
+  min-width: var(--av-network-detector-min-target);
+  min-height: var(--av-network-detector-min-target);
+}
+
+.av-network-detector-sr-only,
+[data-feature="network-detector"] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.av-network-detector-skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--av-network-detector-surface-elevated);
+  color: var(--av-network-detector-text-primary);
+  border: var(--av-network-detector-high-contrast-border);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.av-network-detector-skip-link:focus,
+.av-network-detector-skip-link:focus-visible {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.av-network-detector [aria-disabled="true"],
+.av-network-detector button:disabled,
+[data-feature="network-detector"] [aria-disabled="true"],
+[data-feature="network-detector"] button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-network-detector,
+  .av-network-detector *,
+  .av-network-detector *::before,
+  .av-network-detector *::after,
+  [data-feature="network-detector"],
+  [data-feature="network-detector"] *,
+  [data-feature="network-detector"] *::before,
+  [data-feature="network-detector"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .av-network-detector,
+  .av-network-detector button,
+  .av-network-detector [role="button"],
+  .av-network-detector [role="dialog"],
+  .av-network-detector [role="status"],
+  [data-feature="network-detector"],
+  [data-feature="network-detector"] button,
+  [data-feature="network-detector"] [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .av-network-detector:focus-visible,
+  .av-network-detector button:focus-visible,
+  [data-feature="network-detector"]:focus-visible,
+  [data-feature="network-detector"] button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .av-network-detector [aria-selected="true"],
+  .av-network-detector [aria-pressed="true"],
+  [data-feature="network-detector"] [aria-selected="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .av-network-detector,
+  [data-feature="network-detector"] {
+    --av-network-detector-focus-width: 3px;
+    border-width: 2px;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-network-detector-focus-color: #0369a1;
+    --av-network-detector-surface-elevated: #f8fafc;
+    --av-network-detector-text-primary: #0f172a;
+    --av-network-detector-text-muted: #334155;
+  }
+}
+
+@media print {
+  .av-network-detector button,
+  [data-feature="network-detector"] button {
+    border: 1px solid #000000;
+    background: transparent;
+    color: #000000;
+  }
+}

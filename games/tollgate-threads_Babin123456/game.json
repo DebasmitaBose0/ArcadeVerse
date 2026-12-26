@@ -1,0 +1,22 @@
+{
+  "id": "tollgate-threads_Babin123456",
+  "title": "Tollgate Threads",
+  "description": "Thread-routing tollgate puzzle balancing lane queues, switch timing, and priority clearance",
+  "category": "puzzle",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "puzzle",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

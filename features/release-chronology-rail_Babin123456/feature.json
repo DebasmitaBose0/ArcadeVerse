@@ -1,0 +1,16 @@
+{
+  "id": "release-chronology-rail_Babin123456",
+  "name": "Release Chronology Rail",
+  "title": "Release Chronology Rail",
+  "category": "UI",
+  "description": "Interactive ArcadeVerse release chronology and milestone rail",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true,
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}

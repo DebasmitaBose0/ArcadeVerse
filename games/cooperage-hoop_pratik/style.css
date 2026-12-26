@@ -180,3 +180,191 @@ body {
   line-height: 1.5;
   color: #cbd5e1;
 }
+
+/* ==========================================================================
+   WCAG 2.2 AA Accessibility Architecture - Issue #5263 (cooperage-hoop)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-cooperage-hoop-focus-color: #38bdf8;
+  --av-cooperage-hoop-focus-offset: 2px;
+  --av-cooperage-hoop-focus-width: 2px;
+  --av-cooperage-hoop-min-target: 44px;
+  --av-cooperage-hoop-high-contrast-border: 1px solid currentColor;
+  --av-cooperage-hoop-surface-elevated: rgba(15, 23, 42, 0.92);
+  --av-cooperage-hoop-text-primary: #f8fafc;
+  --av-cooperage-hoop-text-muted: #cbd5e1;
+  --av-cooperage-hoop-motion-duration: 150ms;
+  --av-cooperage-hoop-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Focus-visible high-contrast keyboard ring */
+.av-cooperage-hoop:focus-visible,
+.av-cooperage-hoop button:focus-visible,
+.av-cooperage-hoop a:focus-visible,
+.av-cooperage-hoop input:focus-visible,
+.av-cooperage-hoop select:focus-visible,
+.av-cooperage-hoop textarea:focus-visible,
+.av-cooperage-hoop [tabindex]:focus-visible,
+[data-feature="cooperage-hoop"]:focus-visible,
+[data-feature="cooperage-hoop"] button:focus-visible,
+[data-feature="cooperage-hoop"] a:focus-visible,
+[data-feature="cooperage-hoop"] [role="button"]:focus-visible {
+  outline: var(--av-cooperage-hoop-focus-width) solid var(--av-cooperage-hoop-focus-color);
+  outline-offset: var(--av-cooperage-hoop-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+/* Remove default browser ring only when :focus-visible is supported */
+.av-cooperage-hoop:focus:not(:focus-visible),
+.av-cooperage-hoop button:focus:not(:focus-visible),
+[data-feature="cooperage-hoop"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* WCAG 2.2 Target Size (Minimum 2.5.8) */
+.av-cooperage-hoop button,
+.av-cooperage-hoop [role="button"],
+.av-cooperage-hoop [role="menuitem"],
+.av-cooperage-hoop [role="tab"],
+[data-feature="cooperage-hoop"] button,
+[data-feature="cooperage-hoop"] [role="button"] {
+  min-width: var(--av-cooperage-hoop-min-target);
+  min-height: var(--av-cooperage-hoop-min-target);
+}
+
+/* Screen-reader only utility */
+.av-cooperage-hoop-sr-only,
+[data-feature="cooperage-hoop"] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link visibility on focus */
+.av-cooperage-hoop-skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--av-cooperage-hoop-surface-elevated);
+  color: var(--av-cooperage-hoop-text-primary);
+  border: var(--av-cooperage-hoop-high-contrast-border);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.av-cooperage-hoop-skip-link:focus,
+.av-cooperage-hoop-skip-link:focus-visible {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+/* Disabled control clarity */
+.av-cooperage-hoop [aria-disabled="true"],
+.av-cooperage-hoop button:disabled,
+[data-feature="cooperage-hoop"] [aria-disabled="true"],
+[data-feature="cooperage-hoop"] button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Live region announcement container */
+.av-cooperage-hoop-live-region,
+[data-feature="cooperage-hoop"] [aria-live] {
+  min-height: 1px;
+}
+
+/* Prefers Reduced Motion (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  .av-cooperage-hoop,
+  .av-cooperage-hoop *,
+  .av-cooperage-hoop *::before,
+  .av-cooperage-hoop *::after,
+  [data-feature="cooperage-hoop"],
+  [data-feature="cooperage-hoop"] *,
+  [data-feature="cooperage-hoop"] *::before,
+  [data-feature="cooperage-hoop"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Forced Colors Mode / Windows High Contrast (WCAG 1.4.11) */
+@media (forced-colors: active) {
+  .av-cooperage-hoop,
+  .av-cooperage-hoop button,
+  .av-cooperage-hoop [role="button"],
+  .av-cooperage-hoop [role="dialog"],
+  .av-cooperage-hoop [role="status"],
+  [data-feature="cooperage-hoop"],
+  [data-feature="cooperage-hoop"] button,
+  [data-feature="cooperage-hoop"] [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .av-cooperage-hoop:focus-visible,
+  .av-cooperage-hoop button:focus-visible,
+  [data-feature="cooperage-hoop"]:focus-visible,
+  [data-feature="cooperage-hoop"] button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .av-cooperage-hoop [aria-selected="true"],
+  .av-cooperage-hoop [aria-pressed="true"],
+  [data-feature="cooperage-hoop"] [aria-selected="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* Increased Contrast Preference */
+@media (prefers-contrast: more) {
+  .av-cooperage-hoop,
+  [data-feature="cooperage-hoop"] {
+    --av-cooperage-hoop-focus-width: 3px;
+    border-width: 2px;
+  }
+
+  .av-cooperage-hoop button,
+  .av-cooperage-hoop a,
+  [data-feature="cooperage-hoop"] button,
+  [data-feature="cooperage-hoop"] a {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Light Color Scheme Readability */
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-cooperage-hoop-focus-color: #0369a1;
+    --av-cooperage-hoop-surface-elevated: #f8fafc;
+    --av-cooperage-hoop-text-primary: #0f172a;
+    --av-cooperage-hoop-text-muted: #334155;
+  }
+}
+
+/* Print readability */
+@media print {
+  .av-cooperage-hoop button,
+  [data-feature="cooperage-hoop"] button {
+    border: 1px solid #000000;
+    background: transparent;
+    color: #000000;
+  }
+}

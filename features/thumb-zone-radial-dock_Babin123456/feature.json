@@ -1,0 +1,16 @@
+{
+  "id": "thumb-zone-radial-dock_Babin123456",
+  "name": "Thumb-Zone Radial Dock",
+  "title": "Thumb-Zone Radial Dock",
+  "category": "A11y",
+  "description": "Mobile thumb-zone radial quick-dial and ergonomic dock",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "all",
+  "enabled": true,
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}

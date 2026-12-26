@@ -36,7 +36,7 @@
 
   --text-primary: #ffd266;         /* Bright Highlight on Deep Dark */
   --text-secondary: #ffb000;       /* Warm Amber Glow */
-  --text-muted: #996600;           /* Muted Ochre */
+  --text-muted: #d6a24d;
 
   --grid-line-color: rgba(153, 102, 0, 0.15);
   --dot-pattern-color: rgba(255, 176, 0, 0.08);

@@ -9,7 +9,7 @@
  */
 
 // Bump when required shell content changes. Scope keeps sibling installations isolated.
-const CACHE_VERSION = 'arcadeverse-v12';
+const CACHE_VERSION = 'arcadeverse-v15';
 const APP_CACHE_PREFIX = `arcadeverse:${encodeURIComponent(new URL(self.registration.scope).pathname)}:`;
 const SHELL_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${APP_CACHE_PREFIX}${CACHE_VERSION}-runtime`;
@@ -20,8 +20,18 @@ const GAME_CACHE_PREFIX = 'arcadeverse-game-';
 const SHELL_ASSETS = [
   './',
   './index.html',
+  './leaderboard.html',
+  './docs.html',
+  './faqs.html',
+  './contributing.html',
+  './code-of-conduct.html',
+  './privacy.html',
+  './terms.html',
+  './404.html',
   './manifest.webmanifest',
   './assets/css/style.css',
+  './assets/css/pages.css',
+  './assets/css/mobile-dock.css',
   './assets/css/network-detector.css',
   './features/trophy-card_Babin123456/feature.css',
   './assets/css/sound-engine.css',
@@ -30,6 +40,7 @@ const SHELL_ASSETS = [
   './assets/js/navbar.js',
   './assets/js/virtual-grid.js',
   './assets/js/app.js',
+  './assets/js/mobile-dock.js',
   './assets/js/network-detector.js',
   './assets/js/pwa-cache-prewarmer.js',
   './assets/js/leaderboard.js',
@@ -185,9 +196,16 @@ self.addEventListener('fetch', (event) => {
           }
 
           if (request.mode === 'navigate') {
-            const offlineIndex = await (await caches.open(SHELL_CACHE)).match(shellUrl('./index.html'));
+            const shellCache = await caches.open(SHELL_CACHE);
+            const runtimeCache = await caches.open(RUNTIME_CACHE);
+            const reqName = pathname.split('/').pop() || 'index.html';
+            const cleanCandidate = reqName.includes('.') ? './' + reqName : './' + reqName + '.html';
+            const exactMatch = (await shellCache.match(shellUrl(cleanCandidate), { ignoreSearch: true }))
+              || (await runtimeCache.match(request, { ignoreSearch: true }));
+            if (exactMatch) return exactMatch;
+            const offlineIndex = await shellCache.match(shellUrl('./index.html'));
             if (offlineIndex) return offlineIndex;
-            const offline404 = await (await caches.open(RUNTIME_CACHE)).match(shellUrl('./404.html'));
+            const offline404 = await shellCache.match(shellUrl('./404.html')) || await runtimeCache.match(shellUrl('./404.html'));
             if (offline404) return offline404;
           }
 

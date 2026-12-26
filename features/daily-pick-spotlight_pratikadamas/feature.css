@@ -39,6 +39,168 @@
   color: #94a3b8;
 }
 
+   WCAG 2.2 AA Accessibility Architecture - Issue #5299 (daily-pick-spotlight)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-daily-pick-spotlight-focus-color: #38bdf8;
+  --av-daily-pick-spotlight-focus-offset: 2px;
+  --av-daily-pick-spotlight-focus-width: 2px;
+  --av-daily-pick-spotlight-min-target: 44px;
+  --av-daily-pick-spotlight-high-contrast-border: 1px solid currentColor;
+  --av-daily-pick-spotlight-surface-elevated: rgba(15, 23, 42, 0.92);
+  --av-daily-pick-spotlight-text-primary: #f8fafc;
+  --av-daily-pick-spotlight-text-muted: #cbd5e1;
+  --av-daily-pick-spotlight-motion-duration: 150ms;
+  --av-daily-pick-spotlight-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.av-daily-pick-spotlight:focus-visible,
+.av-daily-pick-spotlight button:focus-visible,
+.av-daily-pick-spotlight a:focus-visible,
+.av-daily-pick-spotlight input:focus-visible,
+.av-daily-pick-spotlight select:focus-visible,
+.av-daily-pick-spotlight textarea:focus-visible,
+.av-daily-pick-spotlight [tabindex]:focus-visible,
+[data-feature="daily-pick-spotlight"]:focus-visible,
+[data-feature="daily-pick-spotlight"] button:focus-visible,
+[data-feature="daily-pick-spotlight"] a:focus-visible,
+[data-feature="daily-pick-spotlight"] [role="button"]:focus-visible {
+  outline: var(--av-daily-pick-spotlight-focus-width) solid var(--av-daily-pick-spotlight-focus-color);
+  outline-offset: var(--av-daily-pick-spotlight-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-daily-pick-spotlight:focus:not(:focus-visible),
+.av-daily-pick-spotlight button:focus:not(:focus-visible),
+[data-feature="daily-pick-spotlight"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.av-daily-pick-spotlight button,
+.av-daily-pick-spotlight [role="button"],
+.av-daily-pick-spotlight [role="menuitem"],
+.av-daily-pick-spotlight [role="tab"],
+[data-feature="daily-pick-spotlight"] button,
+[data-feature="daily-pick-spotlight"] [role="button"] {
+  min-width: var(--av-daily-pick-spotlight-min-target);
+  min-height: var(--av-daily-pick-spotlight-min-target);
+}
+
+.av-daily-pick-spotlight-sr-only,
+[data-feature="daily-pick-spotlight"] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.av-daily-pick-spotlight-skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--av-daily-pick-spotlight-surface-elevated);
+  color: var(--av-daily-pick-spotlight-text-primary);
+  border: var(--av-daily-pick-spotlight-high-contrast-border);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.av-daily-pick-spotlight-skip-link:focus,
+.av-daily-pick-spotlight-skip-link:focus-visible {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.av-daily-pick-spotlight [aria-disabled="true"],
+.av-daily-pick-spotlight button:disabled,
+[data-feature="daily-pick-spotlight"] [aria-disabled="true"],
+[data-feature="daily-pick-spotlight"] button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-daily-pick-spotlight,
+  .av-daily-pick-spotlight *,
+  .av-daily-pick-spotlight *::before,
+  .av-daily-pick-spotlight *::after,
+  [data-feature="daily-pick-spotlight"],
+  [data-feature="daily-pick-spotlight"] *,
+  [data-feature="daily-pick-spotlight"] *::before,
+  [data-feature="daily-pick-spotlight"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .av-daily-pick-spotlight,
+  .av-daily-pick-spotlight button,
+  .av-daily-pick-spotlight [role="button"],
+  .av-daily-pick-spotlight [role="dialog"],
+  .av-daily-pick-spotlight [role="status"],
+  [data-feature="daily-pick-spotlight"],
+  [data-feature="daily-pick-spotlight"] button,
+  [data-feature="daily-pick-spotlight"] [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .av-daily-pick-spotlight:focus-visible,
+  .av-daily-pick-spotlight button:focus-visible,
+  [data-feature="daily-pick-spotlight"]:focus-visible,
+  [data-feature="daily-pick-spotlight"] button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .av-daily-pick-spotlight [aria-selected="true"],
+  .av-daily-pick-spotlight [aria-pressed="true"],
+  [data-feature="daily-pick-spotlight"] [aria-selected="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .av-daily-pick-spotlight,
+  [data-feature="daily-pick-spotlight"] {
+    --av-daily-pick-spotlight-focus-width: 3px;
+    border-width: 2px;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-daily-pick-spotlight-focus-color: #0369a1;
+    --av-daily-pick-spotlight-surface-elevated: #f8fafc;
+    --av-daily-pick-spotlight-text-primary: #0f172a;
+    --av-daily-pick-spotlight-text-muted: #334155;
+  }
+}
+
+@media print {
+  .av-daily-pick-spotlight button,
+  [data-feature="daily-pick-spotlight"] button {
+    border: 1px solid #000000;
+    background: transparent;
+    color: #000000;
+  }
+=======
 /* Issue #5319: [data-theme="light"] WCAG AA Contrast Overrides (daily-pick-spotlight) */
 [data-theme="light"] .dps-badge { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
 [data-theme="light"] .dps-badge:hover { background-color: #f8fafc; border-color: #94a3b8; }
@@ -60,4 +222,6 @@
   [data-theme="light"] .dps-icon { color: #000000; border-color: #0f172a; }
   [data-theme="light"] .dps-tag { color: #000000; border-color: #0f172a; }
   [data-theme="light"] .dps-title { color: #000000; border-color: #0f172a; }
+
+/* ===================================================================
 }

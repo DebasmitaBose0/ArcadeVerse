@@ -20,10 +20,174 @@
   transform: translateY(-1px);
 }
 
+   WCAG 2.2 AA Accessibility Architecture - Issue #5300 (discovery-unplayed-spin)
+   Pure Vanilla CSS | Zero external CDNs | Zero Unicode emojis
+   ========================================================================== */
+
+:root {
+  --av-discovery-unplayed-spin-focus-color: #38bdf8;
+  --av-discovery-unplayed-spin-focus-offset: 2px;
+  --av-discovery-unplayed-spin-focus-width: 2px;
+  --av-discovery-unplayed-spin-min-target: 44px;
+  --av-discovery-unplayed-spin-high-contrast-border: 1px solid currentColor;
+  --av-discovery-unplayed-spin-surface-elevated: rgba(15, 23, 42, 0.92);
+  --av-discovery-unplayed-spin-text-primary: #f8fafc;
+  --av-discovery-unplayed-spin-text-muted: #cbd5e1;
+  --av-discovery-unplayed-spin-motion-duration: 150ms;
+  --av-discovery-unplayed-spin-motion-easing: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.av-discovery-unplayed-spin:focus-visible,
+.av-discovery-unplayed-spin button:focus-visible,
+.av-discovery-unplayed-spin a:focus-visible,
+.av-discovery-unplayed-spin input:focus-visible,
+.av-discovery-unplayed-spin select:focus-visible,
+.av-discovery-unplayed-spin textarea:focus-visible,
+.av-discovery-unplayed-spin [tabindex]:focus-visible,
+[data-feature="discovery-unplayed-spin"]:focus-visible,
+[data-feature="discovery-unplayed-spin"] button:focus-visible,
+[data-feature="discovery-unplayed-spin"] a:focus-visible,
+[data-feature="discovery-unplayed-spin"] [role="button"]:focus-visible {
+  outline: var(--av-discovery-unplayed-spin-focus-width) solid var(--av-discovery-unplayed-spin-focus-color);
+  outline-offset: var(--av-discovery-unplayed-spin-focus-offset);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+}
+
+.av-discovery-unplayed-spin:focus:not(:focus-visible),
+.av-discovery-unplayed-spin button:focus:not(:focus-visible),
+[data-feature="discovery-unplayed-spin"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.av-discovery-unplayed-spin button,
+.av-discovery-unplayed-spin [role="button"],
+.av-discovery-unplayed-spin [role="menuitem"],
+.av-discovery-unplayed-spin [role="tab"],
+[data-feature="discovery-unplayed-spin"] button,
+[data-feature="discovery-unplayed-spin"] [role="button"] {
+  min-width: var(--av-discovery-unplayed-spin-min-target);
+  min-height: var(--av-discovery-unplayed-spin-min-target);
+}
+
+.av-discovery-unplayed-spin-sr-only,
+[data-feature="discovery-unplayed-spin"] .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.av-discovery-unplayed-spin-skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  background: var(--av-discovery-unplayed-spin-surface-elevated);
+  color: var(--av-discovery-unplayed-spin-text-primary);
+  border: var(--av-discovery-unplayed-spin-high-contrast-border);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.av-discovery-unplayed-spin-skip-link:focus,
+.av-discovery-unplayed-spin-skip-link:focus-visible {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.av-discovery-unplayed-spin [aria-disabled="true"],
+.av-discovery-unplayed-spin button:disabled,
+[data-feature="discovery-unplayed-spin"] [aria-disabled="true"],
+[data-feature="discovery-unplayed-spin"] button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-discovery-unplayed-spin,
+  .av-discovery-unplayed-spin *,
+  .av-discovery-unplayed-spin *::before,
+  .av-discovery-unplayed-spin *::after,
+  [data-feature="discovery-unplayed-spin"],
+  [data-feature="discovery-unplayed-spin"] *,
+  [data-feature="discovery-unplayed-spin"] *::before,
+  [data-feature="discovery-unplayed-spin"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .av-discovery-unplayed-spin,
+  .av-discovery-unplayed-spin button,
+  .av-discovery-unplayed-spin [role="button"],
+  .av-discovery-unplayed-spin [role="dialog"],
+  .av-discovery-unplayed-spin [role="status"],
+  [data-feature="discovery-unplayed-spin"],
+  [data-feature="discovery-unplayed-spin"] button,
+  [data-feature="discovery-unplayed-spin"] [role="dialog"] {
+    forced-color-adjust: auto;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .av-discovery-unplayed-spin:focus-visible,
+  .av-discovery-unplayed-spin button:focus-visible,
+  [data-feature="discovery-unplayed-spin"]:focus-visible,
+  [data-feature="discovery-unplayed-spin"] button:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .av-discovery-unplayed-spin [aria-selected="true"],
+  .av-discovery-unplayed-spin [aria-pressed="true"],
+  [data-feature="discovery-unplayed-spin"] [aria-selected="true"] {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .av-discovery-unplayed-spin,
+  [data-feature="discovery-unplayed-spin"] {
+    --av-discovery-unplayed-spin-focus-width: 3px;
+    border-width: 2px;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --av-discovery-unplayed-spin-focus-color: #0369a1;
+    --av-discovery-unplayed-spin-surface-elevated: #f8fafc;
+    --av-discovery-unplayed-spin-text-primary: #0f172a;
+    --av-discovery-unplayed-spin-text-muted: #334155;
+  }
+}
+
+@media print {
+  .av-discovery-unplayed-spin button,
+  [data-feature="discovery-unplayed-spin"] button {
+    border: 1px solid #000000;
+    background: transparent;
+    color: #000000;
+  }
+=======
 /* Issue #5320: [data-theme="light"] WCAG AA Contrast Overrides (discovery-unplayed-spin) */
 [data-theme="light"] .dus-btn { background-color: #ffffff; color: #0f172a; border-color: #cbd5e1; }
 [data-theme="light"] .dus-btn:hover { background-color: #f8fafc; border-color: #94a3b8; }
 [data-theme="light"] .dus-btn:focus-visible { outline: 2px solid #0369a1; outline-offset: 2px; }
 @media (prefers-contrast: more) {
   [data-theme="light"] .dus-btn { color: #000000; border-color: #0f172a; }
+
+/* ===================================================================
 }

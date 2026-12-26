@@ -1,0 +1,22 @@
+{
+  "id": "skyrail-express_Babin123456",
+  "title": "Skyrail Express",
+  "description": "Elevated city monorail switchboard where players toggle track junctions and station signals to prevent express gridlock",
+  "category": "strategy",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "strategy",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

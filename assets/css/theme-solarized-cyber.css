@@ -84,7 +84,7 @@
 
   --text-primary: #002b36;         /* Base03: Mathematically Guaranteed WCAG 2.1 AAA (13.92:1 on Base3, 12.25:1 on Base2) */
   --text-secondary: #073642;       /* Base02: Guaranteed WCAG 2.1 AAA (12.05:1 on Base3, 10.61:1 on Base2) */
-  --text-muted: #586e75;           /* Base01: Guaranteed WCAG AA 4.99:1 Legible Muted */
+  --text-muted: #455b61;
 
   --grid-line-color: rgba(7, 54, 66, 0.05);
   --dot-pattern-color: rgba(7, 54, 66, 0.07);
@@ -239,16 +239,16 @@ body[data-theme="solarized-light"] {
 /* Buttons with WCAG AAA Contrast */
 [data-theme="solarized-light"] .btn-primary,
 [data-theme="solarized-light"] .btn-play {
-  background: #cb4b16;
-  border-color: #cb4b16;
+  background: var(--action-bg);
+  border-color: var(--action-bg);
   color: #ffffff;
   font-weight: 700;
 }
 
 [data-theme="solarized-light"] .btn-primary:hover,
 [data-theme="solarized-light"] .btn-play:hover {
-  background: #b03e0e;
-  border-color: #b03e0e;
+  background: var(--action-hover);
+  border-color: var(--action-hover);
   color: #ffffff;
   box-shadow: 0 0 16px rgba(203, 75, 22, 0.35);
 }

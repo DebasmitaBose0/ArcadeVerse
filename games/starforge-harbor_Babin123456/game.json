@@ -1,0 +1,22 @@
+{
+  "id": "starforge-harbor_Babin123456",
+  "title": "Starforge Harbor",
+  "description": "Zero-gravity orbital dockyard dispatcher guiding thruster tugs to dock incoming freighters without cross-lane collisions",
+  "category": "simulation",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "simulation",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

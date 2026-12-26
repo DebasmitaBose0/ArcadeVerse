@@ -223,7 +223,7 @@ html.a11y-reduced-motion [data-theme="synthwave-outrun"] .synthwave-grid-plane {
    ========================================================================== */
 [data-theme="synthwave-outrun"] .btn-primary,
 [data-theme="synthwave-outrun"] .btn-play {
-  background: linear-gradient(135deg, #ff007f 0%, #ff7b00 100%);
+  background: linear-gradient(135deg, var(--action-bg), #a13b12);
   border: 1px solid #ff7b00;
   color: #ffffff;
   font-weight: 700;
@@ -240,7 +240,7 @@ html.a11y-reduced-motion [data-theme="synthwave-outrun"] .synthwave-grid-plane {
 
 [data-theme="synthwave-outrun"] .btn-primary:hover,
 [data-theme="synthwave-outrun"] .btn-play:hover {
-  background: linear-gradient(135deg, #ff1a8c 0%, #ff8c1a 100%);
+  background: linear-gradient(135deg, var(--action-hover), #832f0e);
   border-color: #00f0ff;
   box-shadow: 0 0 25px rgba(255, 0, 127, 0.7), 0 0 15px rgba(0, 240, 255, 0.5);
   color: #ffffff;

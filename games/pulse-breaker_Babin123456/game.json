@@ -1,0 +1,22 @@
+{
+  "id": "pulse-breaker_Babin123456",
+  "title": "Pulse Breaker",
+  "description": "360-degree radial beat-ring parrier rotating four quadrant shields to shatter incoming synth notes on rhythm",
+  "category": "arcade",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "arcade",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

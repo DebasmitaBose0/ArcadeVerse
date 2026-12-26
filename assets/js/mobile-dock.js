@@ -23,7 +23,7 @@
         icon: 'gamepad-2',
         label: 'Home',
         action: () => {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0 });
           MobileDock.announce('Home');
         }
       },
@@ -34,8 +34,8 @@
         action: () => {
           const input = document.getElementById('game-search-input');
           if (input) {
-            input.focus();
-            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            input.focus({ preventScroll: true });
+            input.scrollIntoView({ block: 'center' });
           }
           MobileDock.announce('Search');
         }
@@ -61,7 +61,7 @@
         action: () => {
           const mount = document.getElementById('daily-challenge-mount');
           if (mount) {
-            mount.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            mount.scrollIntoView({ block: 'center' });
           }
           MobileDock.announce('Daily Streak');
         }
@@ -141,7 +141,9 @@
       const dock = document.getElementById('mobile-dock');
       if (!dock) return;
       const isMobile = window.innerWidth < MOBILE_BREAKPOINT;
+      dock.hidden = !isMobile;
       dock.style.display = isMobile ? 'flex' : 'none';
+      dock.style.pointerEvents = isMobile ? 'auto' : 'none';
     },
 
     announce(text) {

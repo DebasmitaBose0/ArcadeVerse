@@ -48,6 +48,12 @@ function validateFeatureFolder(folderPath) {
     }
   }
 
+  for (const optBool of ['enabled', 'autoload']) {
+    if (meta[optBool] !== undefined && typeof meta[optBool] !== 'boolean') {
+      errors.push(`Optional field "${optBool}" must be a boolean in ${name}/feature.json.`);
+    }
+  }
+
   for (const file of entries) {
     if (file === 'feature.js' || file === 'feature.css' || file === 'feature.html' || file === 'test.js') {
       const content = fs.readFileSync(path.join(folderPath, file), 'utf8');

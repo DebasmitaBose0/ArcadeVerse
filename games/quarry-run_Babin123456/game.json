@@ -1,0 +1,22 @@
+{
+  "id": "quarry-run_Babin123456",
+  "title": "Quarry Run",
+  "description": "Endless procedural minecart and ceiling-grapple canyon runner with 3-rail switching and thermal fever mode",
+  "category": "arcade",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "controls": [
+    "Arrow Keys / WASD to move",
+    "Space to action / pulse",
+    "P to pause",
+    "R to restart"
+  ],
+  "tags": [
+    "arcade",
+    "canvas",
+    "vanilla-js",
+    "retro"
+  ]
+}

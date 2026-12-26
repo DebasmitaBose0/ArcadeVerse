@@ -1,0 +1,16 @@
+{
+  "id": "tournament-bracket-8p_Babin123456",
+  "name": "8-Player Tournament Bracket",
+  "title": "8-Player Tournament Bracket",
+  "category": "UI",
+  "description": "8-player local single-elimination tournament bracket engine",
+  "author": "Babin Bid",
+  "github": "Babin123456",
+  "target": "hub",
+  "enabled": true,
+  "version": "1.0.0",
+  "hasJs": true,
+  "hasCss": true,
+  "hasHtml": true,
+  "hasTest": true
+}
