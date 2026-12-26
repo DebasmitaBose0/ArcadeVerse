@@ -174,7 +174,24 @@ To keep this project scalable and prevent hundreds of merge conflicts, I have es
 > The root directory must remain clean and pristine:
 >
 > - All game submissions must live strictly inside `games/<game-name_your-name>/`.
+> - All new standalone features, tools, UI/UX widgets, VFX labs, animations, and logic modules must live strictly inside `features/<feature-slug>_<your-github-username>/` (see [FEATURES.md](FEATURES.md)).
 > - Core platform assets remain centralized in `assets/`.
+>
+> ---
+>
+> **🚨 3b. NEW STANDALONE FEATURES & LOGIC MODULES (`features/<feature-slug>_<your-github-username>/`)**
+>
+> Whenever you build a **new standalone feature, UI enhancement, audio/physics/VFX lab, accessibility add-on, or logic module** (unless your assigned issue explicitly specifies editing existing core hub files in `assets/js/` or `assets/css/`):
+>
+> - Create your module inside **`features/<feature-slug>_<your-github-username>/`** containing only:
+>   1. `feature.json` (**Required**: `title`, `category`, `description`, `author`, `github`, `target`, `enabled: true`; add `"autoload": true` when `assets/js/features-loader.js` should auto-inject it into the target page without editing root HTML)
+>   2. `feature.js` (Pure Vanilla JS UMD module exposing clean `init()` and `destroy()` / `stop()` teardown hooks)
+>   3. `feature.css` (Optional pure CSS3 styles supporting Dark, `[data-theme="light"]`, and `prefers-reduced-motion: reduce`)
+>   4. `feature.html` (Optional pure HTML5 preview/markup)
+>   5. `test.js` (Optional `node:test` unit & teardown tests runnable via `node --test features/<feature-slug>_<your-github-username>/test.js`)
+> - **Do NOT create loose `.js`, `.css`, or numbered `test-issue-*.js` files** in `assets/js/`, `assets/css/`, `scripts/`, or the repository root for new features — keep everything self-contained in your `features/` folder!
+> - **Do NOT edit `assets/js/games-registry.js` or root HTML files manually** for standalone features; CI runs `scripts/build-registry.js` to register `FEATURES_REGISTRY` and award `+50 pts` automatically on merge!
+> - Validate locally before pushing: `node scripts/validate-features.js`, `node --test features/<feature-slug>_<your-github-username>/test.js`, `node scripts/build-registry.js --check`, and `npm test`.
 >
 > ---
 >
@@ -273,16 +290,26 @@ ArcadeVerse/
 │
 ├── index.html                           # 🎮 Central Arcade Station (Linked by PA)
 ├── CONTRIBUTING.md                      # 📖 This Guide (PA Advice & Rules - READ FIRST)
+├── FEATURES.md                          # 🧩 Modular Features Guide (`features/` convention & schema)
 ├── README.md                            # 🌟 Project Overview
 ├── LICENSE                              # 📜 MIT License
 ├── leaderboard.html                     # 🏆 Live Hall of Fame Leaderboard
 │
 ├── assets/
-│   ├── css/style.css                    # Theme Stylesheet
+│   ├── css/style.css                    # Core Hub Stylesheet
 │   └── js/
 │       ├── app.js                       # Platform Engine, Filter & Dynamic Loader
+│       ├── features-loader.js           # Dynamic Loader for autoload features in `features/`
 │       ├── leaderboard.js               # Live GitHub API Sync Engine
-│       └── games-registry.js            # Auto-compiled from game.json by GitHub Actions
+│       └── games-registry.js            # Auto-compiled games + features registry by CI
+│
+├── features/                            # 🧩 MANDATORY Standalone Features & Logic Modules
+│   └── <feature-slug>_<your-github>/    # 🚀 Self-contained Feature Folder (NO loose files in root/assets/scripts)
+│       ├── feature.json                 # Required manifest (`autoload: true` if injected into hub UI)
+│       ├── feature.js                   # Pure Vanilla JS (UMD + `init()` / `destroy()` teardown)
+│       ├── feature.css                  # Optional pure CSS3 (Dark/Light + reduced-motion)
+│       ├── feature.html                 # Optional HTML5 preview/markup
+│       └── test.js                      # Optional `node:test` unit test suite
 │
 └── games/                               # 🕹️ MANDATORY Games Directory (Games ONLY!)
     └── <game-name_your-name>/           # 🚀 Isolated Game Folder (Strictly 4 files)
@@ -417,6 +444,7 @@ As your Project Admin, here is what I expect from every contributor:
 > - ❌ **Adding README or documentation files inside game folders** — no `README.md` or doc files are allowed in `games/<game-name_your-name>/`. Describe your changes in your PR description.
 > - ❌ **Loose files or individual folders in the home/root directory** — creating or dumping any files or folders directly in the root directory.
 > - ❌ **Creating games outside `games/`** — games must STRICTLY and MANDATORILY be placed under `games/<game-name_your-name>/` (games folder ei game create mandatory!).
+> - ❌ **Creating new standalone features outside `features/`** — new feature/tool/UI/VFX/a11y modules must live strictly in `features/<feature-slug>_<your-github-username>/` (`feature.json` + allowed files per [FEATURES.md](FEATURES.md)), NEVER as loose files dumped into `assets/js/`, `assets/css/`, or numbered `scripts/tests/test-issue-*.js` scripts.
 > - ❌ **Non-compliant folder paths** — all game submissions must be inside `games/<game-name_your-name>/` within the `games/` folder.
 > - ❌ **Exceeding the 7-day inactivity threshold** without opening a PR or communicating progress.
 > - ❌ **Working directly on the `main` branch** — contributions must come from a separate feature/fix branch.
@@ -469,12 +497,13 @@ Before submitting your PR to me, make sure every box is checked:
 - [ ] **No files or folders were created directly in the home/root directory**
 - [ ] **I have NOT modified `assets/js/games-registry.js` manually** (and for game submissions, root files like `index.html` were not touched)
 - [ ] Games are strictly and mandatorily inside `games/<game-name_your-name>/` *(games folder ei game create mandatory)*
+- [ ] New standalone features/modules are strictly inside `features/<feature-slug>_<your-github-username>/` with valid `feature.json` (NO loose files in `assets/js/`, `assets/css/`, or numbered `scripts/tests/test-issue-*.js`)
 - [ ] Game contains **ONLY** `index.html`, `style.css`, `game.js`, and `game.json` (strictly 4 files — no `README.md`, no documentation files, and no extraneous assets/binaries)
 - [ ] Used **icons only (SVG / Lucide)** in the game UI — **NO emojis**
 - [ ] Verified that save keys adhere to primitive serialization (valid string/number/boolean) compatible with the Atomic Save Backup schema
 - [ ] Game canvases must respond cleanly to AV_RESIZE postMessage events without aspect ratio distortion or coordinate drift
-- [ ] Added `game.json` (I have **NOT** edited `assets/js/games-registry.js` or `index.html`)
-- [ ] I ran `node scripts/validate-games.js` (or `npm run validate`) locally and confirmed zero errors
+- [ ] Added `game.json` (or `feature.json` for features) and did **NOT** manually edit `assets/js/games-registry.js`
+- [ ] I ran `node scripts/validate-games.js` and/or `node scripts/validate-features.js` + `npm test` locally and confirmed zero errors
 - [ ] The PR says `Closes #issue-number` with a short summary
 - [ ] I understand that the Project Admin will add the `nsoc26` and level labels during review
 - [ ] I am not submitting multiple PRs at once

@@ -132,6 +132,14 @@ html.a11y-reduced-motion #mobile-dock button.dock-btn.dock-bounce {
   body {
     padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
   }
+  .footer {
+    padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
+  }
+  .footer a,
+  .footer button,
+  .footer-bottom-links {
+    scroll-margin-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
+  }
   #back-to-top-btn,
   .back-to-top-btn {
     bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));

@@ -375,3 +375,74 @@ describe('Core Favorites & Card Controls Regressions', () => {
     assert.ok(styleCss.includes('.game-compare-drawer.visible'));
   });
 });
+
+describe('Footer & Cross-Page Navigation Regressions', () => {
+  const ROOT_HTML_PAGES = [
+    'index.html',
+    'leaderboard.html',
+    'docs.html',
+    'faqs.html',
+    'contributing.html',
+    'code-of-conduct.html',
+    'privacy.html',
+    'terms.html',
+    '404.html'
+  ];
+
+  it('gives every root page a complete footer whose internal links point to local HTML pages', () => {
+    for (const page of ROOT_HTML_PAGES) {
+      const html = readRepoFile(page);
+      const footerMatch = html.match(/<footer\s+class="footer"[\s\S]*?<\/footer>/i);
+      assert.ok(footerMatch, `${page}: missing <footer class="footer">`);
+      const footerHtml = footerMatch[0];
+
+      assert.ok(footerHtml.includes('<div class="footer-bottom-links">'), `${page}: missing .footer-bottom-links`);
+      assert.ok(footerHtml.includes('id="footer-synth-studio-btn"'), `${page}: missing #footer-synth-studio-btn`);
+      assert.ok(footerHtml.includes('href="index.html?open=synth-studio"'), `${page}: #footer-synth-studio-btn must link to index.html?open=synth-studio`);
+      assert.ok(footerHtml.includes('id="footer-storage-manager-btn"'), `${page}: missing #footer-storage-manager-btn`);
+      assert.ok(footerHtml.includes('href="contributing.html"'), `${page}: missing local contributing.html link`);
+      assert.ok(footerHtml.includes('href="code-of-conduct.html"'), `${page}: missing local code-of-conduct.html link`);
+      assert.ok(!/href="[^"]*\/(CONTRIBUTING|CODE_OF_CONDUCT)\.md"/i.test(footerHtml), `${page}: external Markdown doc link found in footer`);
+      assert.ok(!/href="#"/i.test(footerHtml), `${page}: dead href="#" found in footer`);
+
+      const hrefMatches = [...footerHtml.matchAll(/href="([^"]+)"/gi)].map((m) => m[1]);
+      for (const href of hrefMatches) {
+        if (/^https?:\/\//i.test(href)) continue;
+        const cleanFile = href.split(/[?#]/)[0];
+        assert.ok(cleanFile && fs.existsSync(path.join(REPO_ROOT, cleanFile)), `${page}: broken internal footer target "${href}"`);
+      }
+    }
+  });
+
+  it('clears mobile dock overlap over footers and wires footer action & hub transitions cleanly', () => {
+    const mobileDockCss = readRepoFile('assets/css/mobile-dock.css');
+    const featureMobileDockCss = readRepoFile('features/mobile-dock_khushishah0307/feature.css');
+    const styleCss = readRepoFile('assets/css/style.css');
+    const pagesCss = readRepoFile('assets/css/pages.css');
+    const navbarJs = readRepoFile('assets/js/navbar.js');
+    const featureNavbarJs = readRepoFile('features/navbar_hrshjswniii/feature.js');
+    const crtJs = readRepoFile('features/crt-page-transitions_pratikadamas/feature.js');
+    const swJs = readRepoFile('sw.js');
+
+    assert.ok(mobileDockCss.includes('padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));'));
+    assert.ok(featureMobileDockCss.includes('padding-bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));'));
+    assert.ok(styleCss.includes('padding: 3rem 1rem calc(6.75rem + env(safe-area-inset-bottom, 0px));'));
+    assert.ok(pagesCss.includes('.docs-content-pane .footer'));
+
+    for (const js of [navbarJs, featureNavbarJs]) {
+      assert.ok(js.includes('footer-synth-studio-btn'));
+      assert.ok(js.includes('footer-storage-manager-btn'));
+      assert.ok(js.includes("'code-of-conduct.html'"));
+      assert.ok(js.includes('pagehide'));
+    }
+
+    assert.ok(crtJs.includes("'code-of-conduct.html'"));
+    assert.ok(crtJs.includes("'404.html'"));
+    assert.ok(crtJs.includes('normalizeHubPage'));
+    assert.ok(crtJs.includes("link.id === 'footer-synth-studio-btn'"));
+
+    for (const page of ROOT_HTML_PAGES) {
+      assert.ok(swJs.includes(`'./${page}'`), `sw.js SHELL_ASSETS missing ./${page}`);
+    }
+  });
+});

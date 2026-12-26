@@ -1736,7 +1736,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         const catalogEl = document.getElementById("games-catalog") || document.getElementById("games");
         if (catalogEl) {
-          catalogEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          catalogEl.scrollIntoView({ block: "start" });
         }
       });
     }
@@ -2231,25 +2231,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     updateFacetSummaryUI();
-
-    // Lightweight DOM Windowing / Virtualization for Catalog Cards (#590)
-    // Ensures silky 60 FPS scrolling on mobile devices by checking IntersectionObserver
-    if (window.IntersectionObserver) {
-      const cardObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          const el = entry.target;
-          if (entry.isIntersecting) {
-            el.classList.remove("card-virtual-hidden");
-          } else {
-            // Keep height spacer for off-screen cards
-            el.classList.add("card-virtual-hidden");
-          }
-        });
-      }, { rootMargin: "250px 0px" });
-
-      const allCards = gamesGrid.querySelectorAll(".game-card");
-      allCards.forEach((c) => cardObserver.observe(c));
-    }
 
     // Assistive Screen Reader Notification for Catalog Filter/Search Updates (#513)
     if (typeof announceToScreenReader === "function") {
@@ -5154,7 +5135,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const gamesSection = document.getElementById("games");
       if (gamesSection) {
-        gamesSection.scrollIntoView({ behavior: "smooth" });
+        gamesSection.scrollIntoView();
       }
     });
   }
@@ -8430,6 +8411,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const touchPointer = window.matchMedia("(pointer: coarse)");
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -8473,7 +8455,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const rect = hero.getBoundingClientRect();
       width = Math.max(320, Math.round(rect.width || window.innerWidth));
       height = Math.max(360, Math.round(rect.height || 520));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, touchPointer.matches ? 1.5 : 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -8490,6 +8472,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function drawFrame(now) {
       rafId = 0;
       if (!shouldAnimate()) return;
+      if (touchPointer.matches && lastTime && now - lastTime < 32) {
+        rafId = requestAnimationFrame(drawFrame);
+        return;
+      }
 
       const dt = lastTime ? Math.min(48, now - lastTime) : 16;
       lastTime = now;
@@ -8728,35 +8714,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function initScrollReveal() {
-    const selectors = [
-      ".daily-challenge-section",
-      ".games-section-header",
-      ".footer-admin-strip",
-    ];
-    const nodes = [];
-    selectors.forEach((sel) => {
-      document.querySelectorAll(sel).forEach((el) => nodes.push(el));
-    });
-    if (!nodes.length) return;
-
-    if (isReducedMotionActive() || typeof IntersectionObserver !== "function") {
-      nodes.forEach((el) => el.classList.add("av-revealed"));
-      return;
-    }
+    if (typeof IntersectionObserver !== "function") return;
+    const nodes = document.querySelectorAll(
+      ".daily-challenge-section, .games-header-left, .tools-showcase-section .section-header, .tool-portal-card, .footer-admin-strip"
+    );
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("av-revealed");
-          observer.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        if (!isReducedMotionActive()) entry.target.classList.add("av-reveal");
       });
-    }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+    }, { rootMargin: "0px 0px -24px 0px" });
 
-    nodes.forEach((el) => {
-      el.classList.add("av-reveal");
-      observer.observe(el);
-    });
+    nodes.forEach((el) => observer.observe(el));
   }
 
   function boot() {

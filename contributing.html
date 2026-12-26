@@ -625,6 +625,62 @@
 
             <div
               class="storage-manager-card"
+              style="border-left: 4px solid #38bdf8; margin-bottom: 1.25rem"
+            >
+              <h4 style="margin: 0 0 0.5rem; color: var(--text-primary)">
+                2b. Standalone Feature &amp; Logic Modules — Strictly Under <code>features/</code>
+              </h4>
+              <p
+                style="
+                  margin: 0 0 0.5rem;
+                  font-size: 0.9rem;
+                  color: var(--text-secondary);
+                "
+              >
+                All new standalone tools, UI widgets, VFX/audio labs, animations, and logic
+                modules must live inside
+                <code>features/&lt;feature-slug&gt;_&lt;your-github-username&gt;/</code>
+                (see <code>FEATURES.md</code>) using only these allowed files:
+              </p>
+              <ul class="legal-list" style="margin: 0">
+                <li>
+                  <code>feature.json</code> — Required manifest (<code>title</code>,
+                  <code>category</code>, <code>description</code>, <code>author</code>,
+                  <code>github</code>, <code>target</code>, <code>enabled</code>; add
+                  <code>"autoload": true</code> if loaded automatically by
+                  <code>assets/js/features-loader.js</code>)
+                </li>
+                <li>
+                  <code>feature.js</code> — Pure Vanilla JS (UMD export + clean
+                  <code>init()</code> / <code>destroy()</code> teardown)
+                </li>
+                <li>
+                  <code>feature.css</code> &amp; <code>feature.html</code> — Optional theme-aware
+                  styles &amp; markup (zero emojis, zero external CDNs)
+                </li>
+                <li>
+                  <code>test.js</code> — Optional <code>node:test</code> unit &amp; teardown suite
+                </li>
+              </ul>
+              <p
+                style="
+                  margin: 0.75rem 0 0;
+                  font-size: 0.9rem;
+                  color: var(--text-secondary);
+                "
+              >
+                <strong
+                  >Do NOT dump loose feature files into <code>assets/js/</code>,
+                  <code>assets/css/</code>, <code>scripts/tests/test-issue-*.js</code>, or the
+                  root directory.</strong
+                >
+                Validate locally with <code>node scripts/validate-features.js</code> and
+                <code>node scripts/build-registry.js --check</code>.
+              </p>
+            </div>
+
+            <div
+              class="storage-manager-card"
               style="border-left: 4px solid #eab308; margin-bottom: 1.25rem"
             >
               <h4 style="margin: 0 0 0.5rem; color: var(--text-primary)">
@@ -710,6 +766,11 @@
               <li>Adding README or documentation files inside game folders</li>
               <li>Creating files or folders in the repository root</li>
               <li>Creating games outside the <code>games/</code> directory</li>
+              <li>
+                Creating loose feature files in <code>assets/js/</code>, <code>assets/css/</code>,
+                or numbered <code>scripts/tests/test-issue-*.js</code> instead of
+                <code>features/&lt;feature-slug&gt;_&lt;your-github-username&gt;/</code>
+              </li>
               <li>Working directly on the <code>main</code> branch</li>
               <li>
                 Using frameworks (React, Vue, Angular, jQuery) or Python
@@ -749,6 +810,12 @@
               <li>
                 Game lives in <code>games/game-name_your-name/</code> with
                 exactly 4 files
+              </li>
+              <li>
+                New standalone features live in
+                <code>features/&lt;feature-slug&gt;_&lt;your-github-username&gt;/</code> with
+                valid <code>feature.json</code> and pass
+                <code>node scripts/validate-features.js</code>
               </li>
               <li>Used SVG / Lucide icons only — no emojis</li>
               <li>Added a clear in-game “How to Play” section</li>
@@ -933,6 +1000,14 @@
             <a href="docs.html">Docs</a>
             <span>•</span>
             <a href="faqs.html">FAQs</a>
+            <span>•</span>
+            <a href="contributing.html">Contributing</a>
+            <span>•</span>
+            <a href="code-of-conduct.html">Code of Conduct</a>
+            <span>•</span>
+            <a href="index.html?open=synth-studio" id="footer-synth-studio-btn">Synth Studio</a>
+            <span>•</span>
+            <button type="button" class="footer-link-btn" id="footer-storage-manager-btn">Storage</button>
             <span>•</span>
             <a
               href="https://github.com/DebasmitaBose0/ArcadeVerse"

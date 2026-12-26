@@ -547,6 +547,56 @@
     window.dispatchEvent(new CustomEvent('arcadeverse:theme-customized', { detail: p }));
   }
 
+  function syncChristmasStudioState() {
+    const active = (typeof window !== 'undefined' && window.ArcadeChristmas && window.ArcadeChristmas.isActive()) ||
+      (typeof document !== 'undefined' && document.documentElement && document.documentElement.getAttribute('data-seasonal') === 'christmas');
+    const activateBtn = document.getElementById('studio-christmas-activate-btn');
+    const deactivateBtn = document.getElementById('studio-christmas-deactivate-btn');
+    const badge = document.getElementById('studio-christmas-badge');
+    if (activateBtn) {
+      activateBtn.classList.toggle('active', active);
+      activateBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+    if (deactivateBtn) {
+      deactivateBtn.style.display = active ? 'inline-flex' : 'none';
+    }
+    if (badge) {
+      const now = new Date();
+      const isDec25 = now.getMonth() === 11 && now.getDate() === 25;
+      badge.textContent = active ? (isDec25 ? 'DEC 25 ACTIVE' : 'ACTIVE') : 'OPTIONAL';
+    }
+  }
+
+  function ensureChristmasSpecialLoaded(callback) {
+    if (typeof window !== 'undefined' && window.ArcadeChristmas) {
+      callback(window.ArcadeChristmas);
+      return;
+    }
+    if (typeof document === 'undefined') return;
+    const cssHref = 'features/christmas-special_DebasmitaBose0/feature.css?v=20261225f';
+    const jsSrc = 'features/christmas-special_DebasmitaBose0/feature.js?v=20261225f';
+    if (document.head && !document.querySelector('link[href^="features/christmas-special_DebasmitaBose0/feature.css"]')) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = cssHref;
+      document.head.appendChild(link);
+    }
+    let script = document.querySelector('script[src^="features/christmas-special_DebasmitaBose0/feature.js"]');
+    if (!script) {
+      script = document.createElement('script');
+      script.src = jsSrc;
+      script.defer = true;
+      script.addEventListener('load', () => {
+        if (window.ArcadeChristmas) callback(window.ArcadeChristmas);
+      }, { once: true });
+      document.body.appendChild(script);
+    } else {
+      script.addEventListener('load', () => {
+        if (window.ArcadeChristmas) callback(window.ArcadeChristmas);
+      }, { once: true });
+    }
+  }
+
   function applyThemeById(id) {
     if (id === 'christmas_special') {
       const found = PRESET_PALETTES.find(p => p.id === 'christmas_special');
@@ -560,7 +610,9 @@
       });
       return true;
     }
-    const found = PRESET_PALETTES.find(p => p.id === id);
+    const found = id === 'default_dark'
+      ? { ...DEFAULT_THEME, id, name: 'Dark' }
+      : PRESET_PALETTES.find(p => p.id === id);
     if (!found) return false;
     syncPaletteToControls(found);
     updateStudioAudit();
@@ -1142,56 +1194,6 @@
     }
 
     // Christmas Special Seasonal Theme Integration
-    function syncChristmasStudioState() {
-      const active = (typeof window !== 'undefined' && window.ArcadeChristmas && window.ArcadeChristmas.isActive()) ||
-        (typeof document !== 'undefined' && document.documentElement && document.documentElement.getAttribute('data-seasonal') === 'christmas');
-      const activateBtn = document.getElementById('studio-christmas-activate-btn');
-      const deactivateBtn = document.getElementById('studio-christmas-deactivate-btn');
-      const badge = document.getElementById('studio-christmas-badge');
-      if (activateBtn) {
-        activateBtn.classList.toggle('active', active);
-        activateBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      }
-      if (deactivateBtn) {
-        deactivateBtn.style.display = active ? 'inline-flex' : 'none';
-      }
-      if (badge) {
-        const now = new Date();
-        const isDec25 = now.getMonth() === 11 && now.getDate() === 25;
-        badge.textContent = active ? (isDec25 ? 'DEC 25 ACTIVE' : 'ACTIVE') : 'OPTIONAL';
-      }
-    }
-
-    function ensureChristmasSpecialLoaded(callback) {
-      if (typeof window !== 'undefined' && window.ArcadeChristmas) {
-        callback(window.ArcadeChristmas);
-        return;
-      }
-      if (typeof document === 'undefined') return;
-      const cssHref = 'features/christmas-special_DebasmitaBose0/feature.css?v=20261225f';
-      const jsSrc = 'features/christmas-special_DebasmitaBose0/feature.js?v=20261225f';
-      if (document.head && !document.querySelector('link[href^="features/christmas-special_DebasmitaBose0/feature.css"]')) {
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = cssHref;
-        document.head.appendChild(link);
-      }
-      let script = document.querySelector('script[src^="features/christmas-special_DebasmitaBose0/feature.js"]');
-      if (!script) {
-        script = document.createElement('script');
-        script.src = jsSrc;
-        script.defer = true;
-        script.addEventListener('load', () => {
-          if (window.ArcadeChristmas) callback(window.ArcadeChristmas);
-        }, { once: true });
-        document.body.appendChild(script);
-      } else {
-        script.addEventListener('load', () => {
-          if (window.ArcadeChristmas) callback(window.ArcadeChristmas);
-        }, { once: true });
-      }
-    }
-
     const xmasActivateBtn = document.getElementById('studio-christmas-activate-btn');
     const xmasDeactivateBtn = document.getElementById('studio-christmas-deactivate-btn');
     const xmasChimeBtn = document.getElementById('studio-christmas-chime-btn');
