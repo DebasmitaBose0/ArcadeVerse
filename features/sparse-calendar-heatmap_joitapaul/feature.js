@@ -127,6 +127,7 @@
     if (previous) previous.destroy();
 
     var document = container.ownerDocument;
+    var originalChildren = Array.prototype.slice.call(container.childNodes);
     var hadClass = container.classList.contains('sparse-calendar-heatmap');
     container.classList.add('sparse-calendar-heatmap');
     var listeners = [];
@@ -255,7 +256,7 @@
       destroy: function () {
         if (destroyed) return;
         removeListeners();
-        container.replaceChildren();
+        container.replaceChildren.apply(container, originalChildren);
         if (!hadClass) container.classList.remove('sparse-calendar-heatmap');
         if (instances.get(container) === instance) instances.delete(container);
         destroyed = true;
